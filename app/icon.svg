@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
   <rect width="48" height="48" rx="10" fill="#0b1729"/>
-  <g transform="translate(24 24) rotate(30) scale(.85) translate(-14.5 -14.5)" fill="#58d9ea">
+  <g transform="translate(24 24) rotate(30) scale(.85) translate(-14.5 -14.5)" fill="#77a6ff">
     <path d="M0 6h7v23H0z" transform="skewY(-30)"/>
     <path d="M11 1h7v23h-7z" transform="skewY(-30)"/>
     <path d="M22 6h7v23h-7z" transform="skewY(-30)"/>

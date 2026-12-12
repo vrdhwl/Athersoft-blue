@@ -18,7 +18,7 @@ const orbits: OrbitConfig[] = [
   { radius: 0.72, inclination: 48, node: 150, speed: -0.38, actions: ["Support chat", "New lead"] },
 ];
 
-const gold = "201, 169, 106";
+const gold = "119, 166, 255";
 const degrees = (value: number) => (value * Math.PI) / 180;
 const clamp = (value: number, min: number, max: number) =>
   Math.min(max, Math.max(min, value));
@@ -53,6 +53,9 @@ function AtomCanvas() {
     const context = canvas?.getContext("2d");
     if (!wrap || !canvas || !context) return;
     const pointerTarget = wrap.closest<HTMLElement>(".hero") ?? wrap;
+    const displayFont = getComputedStyle(
+      pointerTarget.querySelector("h1") ?? wrap,
+    ).fontFamily;
 
     const electrons = createElectrons();
     let width = 0;
@@ -67,20 +70,22 @@ function AtomCanvas() {
 
     const frame = (time: number) => {
       const radius = Math.min(width, height) / 2;
+      const orbitScale = 1 + 0.3 * clamp((width - 380) / 100, 0, 1);
+      const orbitRadius = radius * orbitScale;
       const yaw = current.yaw + time * 0.16;
-      const pitch = current.pitch + 0.28;
+      const pitch = current.pitch + 0.55;
       const cosYaw = Math.cos(yaw);
       const sinYaw = Math.sin(yaw);
       const cosPitch = Math.cos(pitch);
       const sinPitch = Math.sin(pitch);
-      const focalLength = radius * 4;
+      const focalLength = orbitRadius * 4;
       const centerX = width / 2;
       const centerY = height / 2;
 
       const point = (orbit: OrbitConfig, angle: number) => {
-        const orbitRadius = orbit.radius * radius;
-        let x = Math.cos(angle) * orbitRadius;
-        let y = Math.sin(angle) * orbitRadius;
+        const orbitExtent = orbit.radius * orbitRadius;
+        let x = Math.cos(angle) * orbitExtent;
+        let y = Math.sin(angle) * orbitExtent;
         let z = 0;
         const cosInclination = Math.cos(degrees(orbit.inclination));
         const sinInclination = Math.sin(degrees(orbit.inclination));
@@ -100,7 +105,7 @@ function AtomCanvas() {
           y: centerY + y * scale,
           z,
           scale,
-          depth: clamp((z / (0.75 * radius) + 1) / 2, 0, 1),
+          depth: clamp((z / (0.75 * orbitRadius) + 1) / 2, 0, 1),
         };
       };
 
@@ -143,11 +148,11 @@ function AtomCanvas() {
           })
           .filter(({ position }) => (position.z >= 0) === front)
           .sort((a, b) => a.position.z - b.position.z);
-        const fontSize = Math.max(9, radius * 0.036);
+        const fontSize = Math.max(9, radius * 0.036) * 1.15;
 
         for (const { electron, angle, position } of items) {
           const direction = Math.sign(electron.orbit.speed);
-          const dotRadius = (2.6 + 2.2 * position.depth) * position.scale * (radius / 290);
+          const dotRadius = (2.6 + 2.2 * position.depth) * position.scale * (radius / 290) * 1.15;
 
           if (front) {
             const tether = context.createLinearGradient(centerX, centerY, position.x, position.y);
@@ -217,7 +222,7 @@ function AtomCanvas() {
           badgeX = clamp(badgeX, 6, width - badgeWidth - 6);
           const badgeY = clamp(position.y - badgeHeight / 2, 6, height - badgeHeight - 6);
 
-          context.globalAlpha = 0.28 + 0.72 * position.depth;
+          context.globalAlpha = 0.4 + 0.6 * position.depth;
           context.fillStyle = "rgba(7, 13, 28, 0.88)";
           context.strokeStyle = `rgba(${gold}, 0.45)`;
           context.lineWidth = 1;
@@ -241,14 +246,14 @@ function AtomCanvas() {
           0,
           centerX,
           centerY,
-          radius * 0.42 * breathe,
+          radius * 0.48 * breathe,
         );
         halo.addColorStop(0, "rgba(201, 169, 106, 0.2)");
         halo.addColorStop(0.55, "rgba(150, 115, 58, 0.08)");
         halo.addColorStop(1, "rgba(150, 115, 58, 0)");
         context.fillStyle = halo;
         context.beginPath();
-        context.arc(centerX, centerY, radius * 0.42 * breathe, 0, Math.PI * 2);
+        context.arc(centerX, centerY, radius * 0.48 * breathe, 0, Math.PI * 2);
         context.fill();
 
         context.save();
@@ -258,15 +263,15 @@ function AtomCanvas() {
         context.strokeStyle = `rgba(${gold}, 0.4)`;
         context.lineWidth = 1;
         context.beginPath();
-        context.arc(0, 0, radius * 0.19 * breathe, 0, Math.PI * 2);
+        context.arc(0, 0, radius * 0.22 * breathe, 0, Math.PI * 2);
         context.stroke();
         context.restore();
 
         context.save();
         context.shadowColor = "rgba(201, 169, 106, 0.38)";
         context.shadowBlur = radius * 0.09;
-        context.fillStyle = "#c9a96a";
-        context.font = `800 ${radius * 0.34 * breathe}px ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif`;
+        context.fillStyle = "#77a6ff";
+        context.font = `700 ${radius * 0.39 * breathe}px ${displayFont}`;
         context.textAlign = "center";
         context.textBaseline = "middle";
         context.fillText("A", centerX, centerY + radius * 0.015);
@@ -360,7 +365,6 @@ function AtomCanvas() {
         role="img"
         aria-label="Athersoft as the nucleus of a digital business, with site visits, sign-ups, orders, payments, emails, app installs, support chats and new leads orbiting as electrons."
       />
-      <div className={styles.caption}><span aria-hidden="true" /> Connected by Design</div>
     </div>
   );
 }
@@ -376,21 +380,23 @@ export default function AboutAthersoft() {
         <div className={styles.copy}>
           <p className={styles.eyebrow}>
             <span className={styles.eyebrowLine} aria-hidden="true" />
-            About Athersoft
+            Built around the way you work
           </p>
           <h2 id="about-athersoft-title" className={styles.title}>
-            Athersoft is the nucleus of your digital presence.
+            The best solution starts by understanding your business.
           </h2>
           <p className={styles.body}>
-            We help your business operate, connect and grow across the digital front. Athersoft
-            brings your websites, applications, design systems and infrastructure together in one
-            reliable foundation.
+            Every business has its own way of doing things—and its own little workarounds. We take
+            time to understand both: where customers get stuck, where work gets repeated, and what
+            your team wishes happened more smoothly.
             <br />
-            Like a nucleus, it is the central point that keeps everything connected—giving your
-            business the structure, support and momentum to move forward.
+            Then we bring the right pieces together into a solution made for you. Not technology for
+            its own sake, and not a template with your logo on it. Just thoughtful, practical work
+            that helps the whole experience feel easier, with support from the first conversation
+            through launch and beyond.
           </p>
           <a href="#contact" className={styles.cta}>
-            Work with us
+            Tell us what could work better
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path
                 d="M5 12h14M13 6l6 6-6 6"

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Geist } from "next/font/google";
+import { Geist } from "next/font/google";
 import MotionEffects from "../components/MotionEffects";
 import SmoothScroll from "../components/SmoothScroll";
 import "./globals.css";
@@ -9,12 +9,6 @@ const geistSans = Geist({
   subsets: ["latin"],
 });
 
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-});
-
 export const metadata: Metadata = {
   metadataBase: new URL("https://athersoft.vercel.app"),
   title: {
@@ -22,7 +16,7 @@ export const metadata: Metadata = {
     template: "%s | Athersoft",
   },
   description:
-    "Athersoft builds modern websites, custom web applications and digital solutions for businesses in India. Your Vision, Engineered.",
+    "Custom digital solutions built around how your business actually works. We listen, find the friction and bring the right pieces together—from first conversation through launch and support.",
   applicationName: "Athersoft",
   keywords: [
     "Athersoft",
@@ -42,24 +36,24 @@ export const metadata: Metadata = {
     type: "website",
     url: "/",
     siteName: "Athersoft",
-    title: "Athersoft | Your Vision, Engineered.",
+    title: "Athersoft | Software that fits your business.",
     description:
-      "Building Digital Experiences. Engineering Possibilities. Websites, web applications and digital solutions for businesses in India.",
+      "Custom digital solutions, thoughtfully shaped around how your business works.",
     locale: "en_IN",
     images: [
       {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Athersoft — Building Digital Experiences. Engineering Possibilities.",
+        alt: "Athersoft — Software that fits your business.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Athersoft | Your Vision, Engineered.",
+    title: "Athersoft | Software that fits your business.",
     description:
-      "Modern websites, web applications and digital solutions for businesses in India.",
+      "We listen, find the friction and build custom digital solutions around your business.",
     images: ["/opengraph-image"],
   },
   robots: {
@@ -79,7 +73,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${cormorant.variable} h-full antialiased`}
+      className={`${geistSans.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <MotionEffects />

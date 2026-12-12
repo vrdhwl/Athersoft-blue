@@ -1,50 +1,51 @@
 import Reveal from "../components/Reveal";
 import AboutAthersoft, { AtomVisual } from "../components/AboutAthersoft";
+import { workProjects } from "./work/work-data";
 
 const services = [
   {
     number: "01",
     title: "Website Development",
-    description: "Distinctive, responsive websites designed around the way your business works.",
+    description: "A website shaped around your customers, your goals and the way your business works.",
     items: ["Business websites", "E-commerce", "CMS websites", "Portals & landing pages"],
   },
   {
     number: "02",
     title: "Web Application Development",
-    description: "Purpose-built software that brings clarity to complex business workflows.",
+    description: "Custom applications that take the busywork out of the steps your team repeats every day.",
     items: ["Custom applications", "Business platforms", "Backend systems", "REST API integration"],
   },
   {
     number: "03",
     title: "UI/UX & Brand Design",
-    description: "A considered visual language, shaped around usability and your identity.",
+    description: "Clear, thoughtful design that feels like your business and makes sense to your customers.",
     items: ["UI/UX design", "Wireframes & prototypes", "Logo design", "Brand identity"],
   },
   {
     number: "04",
     title: "Hosting & Deployment",
-    description: "Careful setup and deployment for a dependable online presence.",
+    description: "The practical setup that gets your solution online and keeps it accessible.",
     items: ["Hosting setup", "Domain configuration", "Deployment", "Server setup"],
   },
   {
     number: "05",
     title: "Security & Performance",
-    description: "Thoughtful safeguards and tuning for speed, stability and resilience.",
+    description: "The quiet, essential work that helps your digital tools stay safe, quick and dependable.",
     items: ["SSL certificates", "Security hardening", "Backup & recovery", "Performance tuning"],
   },
   {
     number: "06",
     title: "Maintenance & Technical Support",
-    description: "Steady technical care to keep your digital tools working as they should.",
+    description: "A real person to help with fixes, updates and the things that come up after launch.",
     items: ["Ongoing maintenance", "Bug fixes", "Updates & improvements", "Technical support"],
   },
 ] as const;
 
 const process = [
-  ["Discovery", "We clarify the goals, people and requirements behind the work."],
-  ["Design", "We shape a clear experience and a visual language with purpose."],
-  ["Development", "We engineer a considered, dependable digital solution."],
-  ["Launch", "We test, deploy and support a confident handover."],
+  ["Listen first", "We learn how your business works today, where things get stuck and what you want to make easier."],
+  ["Join the dots", "Together, we map the important steps and shape a solution around the people who will use it."],
+  ["Build together", "You can see the work taking shape, try it out and tell us what needs to feel better."],
+  ["Stay alongside", "We help test, launch and hand things over clearly, with support available as your needs change."],
 ] as const;
 
 const structuredData = {
@@ -56,7 +57,7 @@ const structuredData = {
       name: "Athersoft",
       url: "https://athersoft.vercel.app",
       description:
-        "Athersoft delivers modern digital solutions, website development and software services for businesses in India.",
+        "Athersoft works with businesses to understand day-to-day friction and build custom digital solutions around how they actually work.",
       slogan: "Your Vision, Engineered.",
       areaServed: { "@type": "Country", name: "India" },
       knowsAbout: services.map(({ title }) => title),
@@ -83,27 +84,6 @@ const structuredData = {
     },
   ],
 };
-
-const contactBody = `Hello Athersoft,
-
-I would like to discuss a digital project.
-
-Name:
-Business:
-Email:
-What would you like to build or improve?
-Services of interest:
-Goals or requirements:
-Preferred timeline:
-
-Kind regards,`;
-const contactUrl = `https://mail.google.com/mail/?${new URLSearchParams({
-  view: "cm",
-  fs: "1",
-  to: "vrdhwl@gmail.com",
-  su: "Project enquiry for Athersoft",
-  body: contactBody,
-})}`;
 
 function ArrowIcon() {
   return (
@@ -136,7 +116,7 @@ export default function Home() {
           <div className="nav-links">
             <a href="#services">Services</a>
             <a href="#approach">Approach</a>
-            <a href="#work">Selected work</a>
+            <a href="/work">Our work</a>
             <a href="#about">About</a>
           </div>
           <a className="nav-cta" href="#contact">Start a project <ArrowIcon /></a>
@@ -148,13 +128,16 @@ export default function Home() {
         <div className="container hero-inner">
           <Reveal>
             <div className="hero-copy-column">
-              <div className="eyebrow"><span /> Digital architecture for ambitious businesses</div>
-              <h1>Building Digital Experiences.<br /><em>Engineering Possibilities.</em></h1>
+              <div className="eyebrow"><span /> Thoughtful software for the way your business works</div>
+              <h1>Your business is one of a kind.<br /><em>Your software should be too.</em></h1>
               <p className="hero-copy">
-                Websites, applications and digital systems—designed to bring your business together online.
+                We take time to understand the work behind your business, spot where things feel harder than they should, and build a connected solution around you—from the first customer interaction to the everyday details behind the scenes.
               </p>
+              <div className="hero-capabilities" aria-label="Core capabilities">
+                <span>Made for your business</span><span>Joined-up by design</span><span>People-first support</span>
+              </div>
               <div className="hero-actions">
-                <a className="button button-gold" href="#contact">Begin a conversation <ArrowIcon /></a>
+                <a className="button button-gold" href="#contact">Tell us what’s getting in the way <ArrowIcon /></a>
                 <a className="text-link" href="#services">Explore services <span>↓</span></a>
               </div>
             </div>
@@ -166,9 +149,9 @@ export default function Home() {
 
       <section className="proof-strip" aria-label="Athersoft at a glance">
         <div className="container proof-grid">
-          <div><strong>Six disciplines</strong><span>From websites to ongoing care</span></div>
-          <div><strong>One partner</strong><span>Design through deployment</span></div>
-          <div><strong>Made for business</strong><span>Solutions shaped around your needs</span></div>
+          <div><strong>Start with your reality</strong><span>We learn the people, steps and systems involved</span></div>
+          <div><strong>One joined-up solution</strong><span>From what customers see to the work behind it</span></div>
+          <div><strong>Made to fit</strong><span>No off-the-shelf process forced onto your business</span></div>
         </div>
       </section>
 
@@ -178,9 +161,9 @@ export default function Home() {
             <div className="section-heading">
               <div>
                 <div className="eyebrow"><span /> What we do</div>
-                <h2>Digital craft,<br />from first thought to launch.</h2>
+                <h2>From “this is a hassle”<br />to “that just works.”</h2>
               </div>
-              <p>Six connected disciplines. One considered digital foundation for your business.</p>
+              <p>We bring the right pieces together for your needs. You don’t have to arrive knowing the technical answer—that’s something we can work out together.</p>
             </div>
           </Reveal>
           <div className="services-list">
@@ -207,7 +190,7 @@ export default function Home() {
           <Reveal>
             <div className="approach-heading">
               <div className="eyebrow"><span /> Our approach</div>
-              <h2>Considered at every stage.</h2>
+              <h2>Thoughtful work. No black box.</h2>
             </div>
           </Reveal>
           <div className="process-grid">
@@ -230,29 +213,33 @@ export default function Home() {
           <Reveal>
             <div className="section-heading">
               <div>
-                <div className="eyebrow"><span /> Selected work</div>
-                <h2>Our own digital<br />presence, in practice.</h2>
+                <div className="eyebrow"><span /> Example projects</div>
+                <h2>Different businesses.<br />Different answers.</h2>
               </div>
-              <p>A self-initiated build exploring how a connected digital identity can come to life.</p>
+              <p>There isn’t one template for every business. These fictional concepts show how the right solution can start with a very specific day-to-day problem.</p>
             </div>
           </Reveal>
-          <Reveal>
-            <article className="work-feature">
-              <div className="work-art" aria-label="Abstract preview of the Athersoft website">
-                <div className="work-art-top"><span>ATHER<span>SOFT</span></span><i /><i /><i /></div>
-                <div className="work-art-orbit work-art-orbit-one" />
-                <div className="work-art-orbit work-art-orbit-two" />
-                <div className="work-art-core">A</div>
-                <div className="work-art-caption">YOUR VISION, ENGINEERED.</div>
-              </div>
-              <div className="work-copy">
-                <span className="work-kicker">In-house build · 2026</span>
-                <h3>Athersoft digital presence</h3>
-                <p>A living brand experience centred on Athersoft as the nucleus connecting a business’s digital front.</p>
-                <a className="text-link" href="#about">Explore the thinking <ArrowIcon /></a>
-              </div>
-            </article>
-          </Reveal>
+          <p className="work-disclosure">
+            Demonstration content only: all client names, projects, results, and testimonials are fictional examples,
+            not real Athersoft engagements or verified outcomes.
+          </p>
+          <div className="work-teaser-grid">
+            {workProjects.slice(0, 3).map((project, index) => (
+              <Reveal key={project.id} delay={index * 70}>
+                <article className="work-teaser">
+                  <p className="work-teaser-meta">{project.category} <span>·</span> Illustrative concept</p>
+                  <h3>{project.title}</h3>
+                  <p className="work-teaser-client">{project.client} · {project.city}</p>
+                  <p className="work-teaser-description">{project.description}</p>
+                  <p className="work-teaser-stack"><span>Sample stack</span>{project.stack.join(" · ")}</p>
+                  <a className="text-link" href={`/work#${project.id}`}>
+                    Explore concept <ArrowIcon />
+                  </a>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+          <a className="work-all-link" href="/work">Explore all six concepts <ArrowIcon /></a>
         </div>
       </section>
 
@@ -263,9 +250,9 @@ export default function Home() {
         <Reveal>
           <div className="container cta-inner">
             <div className="eyebrow"><span /> Contact Athersoft</div>
-            <h2>Begin a conversation.</h2>
-            <p>Tell us what you are building. We will start with a discovery call.</p>
-            <a className="button button-gold" href={contactUrl} target="_blank" rel="noopener noreferrer">
+            <h2>Tell us what feels harder than it should.</h2>
+            <p>No polished brief needed. A few honest details are enough to start figuring out what would help.</p>
+            <a className="button button-gold" href="/contact">
               Send a project enquiry <ArrowIcon />
             </a>
             <small>Project pricing is discussed after discovery.</small>
@@ -283,7 +270,11 @@ export default function Home() {
           <div className="footer-links">
             <a href="#services">Services</a>
             <a href="#approach">Approach</a>
-            <a href={contactUrl} target="_blank" rel="noopener noreferrer">Email</a>
+            <a href="/work">Our work</a>
+            <a href="/faq">FAQ</a>
+            <a href="/terms">Terms</a>
+            <a href="/privacy">Privacy</a>
+            <a href="/contact">Contact</a>
           </div>
         </div>
       </footer>

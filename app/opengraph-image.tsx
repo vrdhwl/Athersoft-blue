@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const alt =
-  "Athersoft — Building Digital Experiences. Engineering Possibilities.";
+  "Athersoft — Thoughtful software, made for your business.";
 export const size = {
   width: 1200,
   height: 630,
@@ -21,7 +21,7 @@ export default function OpenGraphImage() {
           padding: "72px 82px",
           color: "#ffffff",
           background:
-            "radial-gradient(circle at 78% 45%, rgba(38,112,238,.35), transparent 30%), #0b1729",
+            "radial-gradient(circle at 78% 45%, rgba(77,128,223,.36), transparent 34%), #080e1b",
           fontFamily: "Arial, Helvetica, sans-serif",
         }}
       >
@@ -34,9 +34,9 @@ export default function OpenGraphImage() {
               transform: "skewY(-24deg)",
             }}
           >
-            <div style={{ width: 9, height: 32, background: "#58d9ea" }} />
-            <div style={{ width: 9, height: 32, background: "#58d9ea" }} />
-            <div style={{ width: 9, height: 32, background: "#58d9ea" }} />
+            <div style={{ width: 9, height: 32, background: "#77a6ff" }} />
+            <div style={{ width: 9, height: 32, background: "#77a6ff" }} />
+            <div style={{ width: 9, height: 32, background: "#77a6ff" }} />
           </div>
           <div style={{ fontSize: 28, fontWeight: 800, letterSpacing: 2 }}>
             ATHERSOFT
@@ -52,7 +52,7 @@ export default function OpenGraphImage() {
               textTransform: "uppercase",
             }}
           >
-            Your Vision, Engineered.
+            SOFTWARE ENGINEERING · INDIA
           </div>
           <div
             style={{
@@ -65,17 +65,17 @@ export default function OpenGraphImage() {
               letterSpacing: -2,
             }}
           >
-            Building Digital Experiences.
-            <span style={{ color: "#58d9ea" }}>
-              {" "}Engineering Possibilities.
+            Software that fits
+            <span style={{ color: "#77a6ff" }}>
+              {" "}your business.
             </span>
           </div>
           <div style={{ color: "#bbc5d3", fontSize: 22 }}>
-            Websites · Web Applications · Digital Solutions
+            Custom digital solutions · Built around how you work
           </div>
         </div>
         <div style={{ color: "#91a8c8", fontSize: 18 }}>
-          Digital solutions for businesses in India
+          Start with the problem. Build what actually helps.
         </div>
       </div>
     ),
