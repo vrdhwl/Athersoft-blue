@@ -46,6 +46,48 @@ const capabilities = [
   ["Launch", "We test, deploy and ensure everything is ready for real-world use."],
 ] as const;
 
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["Organization", "ProfessionalService"],
+      "@id": "https://athersoft.vercel.app/#organization",
+      name: "Athersoft",
+      url: "https://athersoft.vercel.app",
+      description:
+        "Athersoft delivers modern digital solutions, website development and software services for businesses in India.",
+      slogan: "Your Vision, Engineered.",
+      areaServed: {
+        "@type": "Country",
+        name: "India",
+      },
+      knowsAbout: services.map(({ title }) => title),
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Digital solutions and software development services",
+        itemListElement: services.map((service) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: service.title,
+            description: service.description,
+          },
+        })),
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://athersoft.vercel.app/#website",
+      url: "https://athersoft.vercel.app",
+      name: "Athersoft",
+      publisher: {
+        "@id": "https://athersoft.vercel.app/#organization",
+      },
+      inLanguage: "en-IN",
+    },
+  ],
+};
+
 function ArrowIcon() {
   return (
     <svg viewBox="0 0 20 20" aria-hidden="true">
@@ -57,6 +99,10 @@ function ArrowIcon() {
 export default function Home() {
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
       <nav className="nav" aria-label="Main navigation">
         <div className="nav-inner">
           <a className="brand" href="#top" aria-label="Athersoft home">
@@ -93,10 +139,10 @@ export default function Home() {
 
       <section className="proof-strip" aria-label="Company strengths">
         <div className="container proof-grid">
-          <div><strong>82</strong><span>Happy clients this year</span></div>
-          <div><strong>₹4999/-</strong><span>Pricing starting from as low as</span></div>
-          <div><strong>India</strong><span>Built in India for Indian businesses</span></div>
-          <div><strong>100%</strong><span>Refund guarantee no questions asked</span></div>
+          <div><strong>6 services</strong><span>From websites to ongoing support</span></div>
+          <div><strong>End-to-end</strong><span>Design through deployment</span></div>
+          <div><strong>India</strong><span>Solutions for Indian businesses</span></div>
+          <div><strong>Purpose-built</strong><span>Shaped around your business needs</span></div>
         </div>
       </section>
 
