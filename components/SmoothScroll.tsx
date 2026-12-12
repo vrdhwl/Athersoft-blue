@@ -5,29 +5,15 @@ import Lenis from "lenis";
 
 export default function SmoothScroll() {
   useEffect(() => {
-    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let lenis: Lenis | undefined;
-
-    const syncMotionPreference = () => {
-      if (motionPreference.matches) {
-        lenis?.destroy();
-        lenis = undefined;
-      } else if (!lenis) {
-        lenis = new Lenis({
-          autoRaf: true,
-          anchors: { offset: -24 },
-          lerp: 0.075,
-          wheelMultiplier: 0.8,
-        });
-      }
-    };
-
-    syncMotionPreference();
-    motionPreference.addEventListener("change", syncMotionPreference);
+    const lenis = new Lenis({
+      autoRaf: true,
+      anchors: { offset: -24 },
+      lerp: 0.01,
+      wheelMultiplier: 0.7,
+    });
 
     return () => {
-      motionPreference.removeEventListener("change", syncMotionPreference);
-      lenis?.destroy();
+      lenis.destroy();
     };
   }, []);
 
