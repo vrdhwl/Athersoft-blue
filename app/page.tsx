@@ -1,5 +1,6 @@
 import Reveal from "../components/Reveal";
 
+
 const services = [
   {
     number: "01",
@@ -87,6 +88,27 @@ const structuredData = {
     },
   ],
 };
+
+const contactBody = `Hi Athersoft,
+
+I'd like to discuss a digital project.
+
+Name:
+Business name:
+Email address:
+What would you like to build or improve?
+Services you're interested in:
+Goals or key requirements:
+Preferred timeline:
+
+Thanks!`;
+const contactUrl = `https://mail.google.com/mail/?${new URLSearchParams({
+  view: "cm",
+  fs: "1",
+  to: "vrdhwl@gmail.com",
+  su: "Project enquiry for Athersoft",
+  body: contactBody,
+})}`;
 
 function ArrowIcon() {
   return (
@@ -243,7 +265,7 @@ export default function Home() {
             <div className="eyebrow"><span /> Start a conversation</div>
             <h2>Let&apos;s Build Something Great.</h2>
             <p>Have an idea? Let&apos;s turn it into a digital solution.</p>
-            <a className="button button-primary" href="mailto:hello@athersoft.com?subject=Project%20enquiry">
+            <a className="button button-primary" href={contactUrl} target="_blank" rel="noopener noreferrer">
               Talk to Athersoft <ArrowIcon />
             </a>
             <small>Pricing is agreed with each client after a discovery call.</small>
@@ -261,7 +283,7 @@ export default function Home() {
           <div className="footer-links">
             <a href="#services">Services</a>
             <a href="#approach">Approach</a>
-            <a href="mailto:hello@athersoft.com">Email</a>
+            <a href={contactUrl} target="_blank" rel="noopener noreferrer">Email</a>
           </div>
         </div>
       </footer>
