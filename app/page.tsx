@@ -1,4 +1,5 @@
 import Reveal from "../components/Reveal";
+import AboutAthersoft from "../components/AboutAthersoft";
 
 const services = [
   {
@@ -228,34 +229,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section about" id="about">
-        <div className="container about-grid">
-          <Reveal>
-            <div className="about-panel">
-              <div className="nucleus" aria-label="Athersoft as the central digital nucleus">
-                <div className="nucleus-ring ring-one" />
-                <div className="nucleus-ring ring-two" />
-                <div className="nucleus-ring ring-three" />
-                <div className="electron-orbit orbit-a"><i /></div>
-                <div className="electron-orbit orbit-b"><i /></div>
-                <div className="electron-orbit orbit-c"><i /></div>
-                <div className="electron-orbit orbit-d"><i /></div>
-                <span>A</span>
-              </div>
-              <div className="panel-label">Built with intention</div>
-            </div>
-          </Reveal>
-          <Reveal delay={100}>
-            <div className="about-copy">
-              <div className="eyebrow"><span /> About Athersoft</div>
-              <h2>Athersoft is the nucleus of your digital presence.</h2>
-              <p>We help your business operate, connect and grow across the digital front. Athersoft brings your websites, applications, design systems and infrastructure together in one reliable foundation.</p>
-              <p>Like a nucleus, it is the central point that keeps everything connected—giving your business the structure, support and momentum to move forward.</p>
-              <a className="text-link" href="#contact">Work with us <ArrowIcon /></a>
-            </div>
-          </Reveal>
-        </div>
-      </section>
+      <AboutAthersoft />
 
       <section className="cta-section" id="contact">
         <div className="cta-grid" aria-hidden="true" />
