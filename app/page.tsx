@@ -1,6 +1,5 @@
 import Reveal from "../components/Reveal";
 
-
 const services = [
   {
     number: "01",

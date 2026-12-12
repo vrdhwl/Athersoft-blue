@@ -8,8 +8,9 @@ export default function SmoothScroll() {
     const lenis = new Lenis({
       autoRaf: true,
       anchors: { offset: -24 },
-      lerp: 0.01,
-      wheelMultiplier: 0.7,
+      lerp: 0.075,
+      wheelMultiplier: 0.8,
+      respectReducedMotion: false,
     });
 
     return () => {
