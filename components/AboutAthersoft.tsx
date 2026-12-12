@@ -18,7 +18,7 @@ const orbits: OrbitConfig[] = [
   { radius: 0.72, inclination: 48, node: 150, speed: -0.38, actions: ["Support chat", "New lead"] },
 ];
 
-const cyan = "127, 220, 245";
+const gold = "201, 169, 106";
 const degrees = (value: number) => (value * Math.PI) / 180;
 const clamp = (value: number, min: number, max: number) =>
   Math.min(max, Math.max(min, value));
@@ -52,6 +52,7 @@ function AtomCanvas() {
     const canvas = canvasRef.current;
     const context = canvas?.getContext("2d");
     if (!wrap || !canvas || !context) return;
+    const pointerTarget = wrap.closest<HTMLElement>(".hero") ?? wrap;
 
     const electrons = createElectrons();
     let width = 0;
@@ -121,7 +122,7 @@ function AtomCanvas() {
 
             if (isFront === front) {
               const depth = (next.depth + previous.depth) / 2;
-              context.strokeStyle = `rgba(${cyan}, ${0.07 + 0.2 * depth})`;
+              context.strokeStyle = `rgba(${gold}, ${0.07 + 0.2 * depth})`;
               context.lineWidth = 0.8 + 0.6 * depth;
               context.beginPath();
               context.moveTo(previous.x, previous.y);
@@ -150,8 +151,8 @@ function AtomCanvas() {
 
           if (front) {
             const tether = context.createLinearGradient(centerX, centerY, position.x, position.y);
-            tether.addColorStop(0, `rgba(${cyan}, 0)`);
-            tether.addColorStop(1, `rgba(${cyan}, ${0.05 + 0.12 * position.depth})`);
+            tether.addColorStop(0, `rgba(${gold}, 0)`);
+            tether.addColorStop(1, `rgba(${gold}, ${0.05 + 0.12 * position.depth})`);
             context.strokeStyle = tether;
             context.lineWidth = 1;
             context.beginPath();
@@ -163,7 +164,7 @@ function AtomCanvas() {
           for (let trailIndex = 14; trailIndex >= 1; trailIndex -= 1) {
             const trail = point(electron.orbit, angle - direction * trailIndex * 0.045);
             const fade = 1 - trailIndex / 15;
-            context.fillStyle = `rgba(${cyan}, ${0.32 * fade * (0.4 + 0.6 * trail.depth)})`;
+            context.fillStyle = `rgba(${gold}, ${0.32 * fade * (0.4 + 0.6 * trail.depth)})`;
             context.beginPath();
             context.arc(trail.x, trail.y, dotRadius * fade * 0.85, 0, Math.PI * 2);
             context.fill();
@@ -177,20 +178,20 @@ function AtomCanvas() {
             position.y,
             dotRadius * 5,
           );
-          glow.addColorStop(0, `rgba(${cyan}, ${0.45 * (0.4 + 0.6 * position.depth)})`);
-          glow.addColorStop(1, `rgba(${cyan}, 0)`);
+          glow.addColorStop(0, `rgba(${gold}, ${0.45 * (0.4 + 0.6 * position.depth)})`);
+          glow.addColorStop(1, `rgba(${gold}, 0)`);
           context.fillStyle = glow;
           context.beginPath();
           context.arc(position.x, position.y, dotRadius * 5, 0, Math.PI * 2);
           context.fill();
 
-          context.fillStyle = `rgba(190, 240, 255, ${0.55 + 0.45 * position.depth})`;
+          context.fillStyle = `rgba(244, 239, 227, ${0.55 + 0.45 * position.depth})`;
           context.beginPath();
           context.arc(position.x, position.y, dotRadius, 0, Math.PI * 2);
           context.fill();
 
           if (electron.ping > 0) {
-            context.strokeStyle = `rgba(${cyan}, ${electron.ping * 0.7})`;
+            context.strokeStyle = `rgba(${gold}, ${electron.ping * 0.7})`;
             context.lineWidth = 1.2;
             context.beginPath();
             context.arc(
@@ -217,14 +218,14 @@ function AtomCanvas() {
           const badgeY = clamp(position.y - badgeHeight / 2, 6, height - badgeHeight - 6);
 
           context.globalAlpha = 0.28 + 0.72 * position.depth;
-          context.fillStyle = "rgba(8, 18, 44, 0.78)";
-          context.strokeStyle = `rgba(${cyan}, 0.45)`;
+          context.fillStyle = "rgba(7, 13, 28, 0.88)";
+          context.strokeStyle = `rgba(${gold}, 0.45)`;
           context.lineWidth = 1;
           context.beginPath();
           context.roundRect(badgeX, badgeY, badgeWidth, badgeHeight, badgeHeight / 2);
           context.fill();
           context.stroke();
-          context.fillStyle = "#d6f6ff";
+          context.fillStyle = "#f4efe3";
           context.textBaseline = "middle";
           context.textAlign = "left";
           context.fillText(electron.label, badgeX + paddingX, badgeY + badgeHeight / 2 + 0.5);
@@ -242,9 +243,9 @@ function AtomCanvas() {
           centerY,
           radius * 0.42 * breathe,
         );
-        halo.addColorStop(0, "rgba(50, 105, 205, 0.4)");
-        halo.addColorStop(0.55, "rgba(33, 75, 160, 0.12)");
-        halo.addColorStop(1, "rgba(40, 100, 220, 0)");
+        halo.addColorStop(0, "rgba(201, 169, 106, 0.2)");
+        halo.addColorStop(0.55, "rgba(150, 115, 58, 0.08)");
+        halo.addColorStop(1, "rgba(150, 115, 58, 0)");
         context.fillStyle = halo;
         context.beginPath();
         context.arc(centerX, centerY, radius * 0.42 * breathe, 0, Math.PI * 2);
@@ -254,7 +255,7 @@ function AtomCanvas() {
         context.translate(centerX, centerY);
         context.rotate(clock * 0.12);
         context.setLineDash([1.5, 4.5]);
-        context.strokeStyle = `rgba(${cyan}, 0.5)`;
+        context.strokeStyle = `rgba(${gold}, 0.4)`;
         context.lineWidth = 1;
         context.beginPath();
         context.arc(0, 0, radius * 0.19 * breathe, 0, Math.PI * 2);
@@ -262,9 +263,9 @@ function AtomCanvas() {
         context.restore();
 
         context.save();
-        context.shadowColor = "rgba(79, 216, 234, 0.55)";
+        context.shadowColor = "rgba(201, 169, 106, 0.38)";
         context.shadowBlur = radius * 0.09;
-        context.fillStyle = "#4fd8ea";
+        context.fillStyle = "#c9a96a";
         context.font = `800 ${radius * 0.34 * breathe}px ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif`;
         context.textAlign = "center";
         context.textBaseline = "middle";
@@ -299,8 +300,8 @@ function AtomCanvas() {
       const delta = Math.min((now - lastFrame) / 1000, 0.05);
       lastFrame = now;
       clock += delta;
-      current.yaw += (target.yaw - current.yaw) * 0.06;
-      current.pitch += (target.pitch - current.pitch) * 0.06;
+      current.yaw += (target.yaw - current.yaw) * 0.10;
+      current.pitch += (target.pitch - current.pitch) * 0.10;
 
       const { point } = frame(clock);
       for (const electron of electrons) {
@@ -318,7 +319,7 @@ function AtomCanvas() {
     };
 
     const onPointerMove = (event: PointerEvent) => {
-      const bounds = wrap.getBoundingClientRect();
+      const bounds = pointerTarget.getBoundingClientRect();
       const normalizedX = (event.clientX - bounds.left) / bounds.width - 0.5;
       const normalizedY = (event.clientY - bounds.top) / bounds.height - 0.5;
       target.yaw = normalizedX * 0.9;
@@ -338,16 +339,16 @@ function AtomCanvas() {
     visibilityObserver.observe(wrap);
 
     resize();
-    wrap.addEventListener("pointermove", onPointerMove);
-    wrap.addEventListener("pointerleave", onPointerLeave);
+    pointerTarget.addEventListener("pointermove", onPointerMove);
+    pointerTarget.addEventListener("pointerleave", onPointerLeave);
     animationFrame = requestAnimationFrame(tick);
 
     return () => {
       cancelAnimationFrame(animationFrame);
       resizeObserver.disconnect();
       visibilityObserver.disconnect();
-      wrap.removeEventListener("pointermove", onPointerMove);
-      wrap.removeEventListener("pointerleave", onPointerLeave);
+      pointerTarget.removeEventListener("pointermove", onPointerMove);
+      pointerTarget.removeEventListener("pointerleave", onPointerLeave);
     };
   }, []);
 
@@ -359,20 +360,23 @@ function AtomCanvas() {
         role="img"
         aria-label="Athersoft as the nucleus of a digital business, with site visits, sign-ups, orders, payments, emails, app installs, support chats and new leads orbiting as electrons."
       />
-      <span className={styles.caption}>BUILT WITH INTENTION</span>
+      <div className={styles.caption}><span aria-hidden="true" /> Connected by Design</div>
     </div>
   );
+}
+
+export function AtomVisual() {
+  return <AtomCanvas />;
 }
 
 export default function AboutAthersoft() {
   return (
     <section className={styles.section} id="about" aria-labelledby="about-athersoft-title">
       <div className={styles.inner}>
-        <AtomCanvas />
         <div className={styles.copy}>
           <p className={styles.eyebrow}>
             <span className={styles.eyebrowLine} aria-hidden="true" />
-            ABOUT ATHERSOFT
+            About Athersoft
           </p>
           <h2 id="about-athersoft-title" className={styles.title}>
             Athersoft is the nucleus of your digital presence.
