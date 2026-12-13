@@ -18,6 +18,12 @@
   border-bottom: 1px solid var(--rule);
 }
 
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
 .wordmark {
   color: var(--navy);
   font-family: var(--font-display), Georgia, serif;
@@ -180,6 +186,8 @@
     font-size: 12px;
   }
 
+  .headerActions { gap: 12px; }
+
   .hero {
     padding: 76px 20px 52px;
   }
@@ -262,3 +270,25 @@
 .contact { border-color: rgba(57,91,151,.2); }
 .content a { color: #356bc8; text-decoration-color: rgba(98,146,240,.55); }
 .footer p { color: #64728a; font-family: var(--font-body), Arial, sans-serif; font-size: 13px; font-style: normal; font-weight: 600; }
+
+:global(html[data-theme="dark"]) .page {
+  background: #121923;
+  color: #e4eaf3;
+}
+:global(html[data-theme="dark"]) .header,
+:global(html[data-theme="dark"]) .footer { border-color: rgba(119,166,255,.18); }
+:global(html[data-theme="dark"]) .wordmark { color: #eef3fb; }
+:global(html[data-theme="dark"]) .backLink,
+:global(html[data-theme="dark"]) .footerLink { color: #aab6c8; }
+:global(html[data-theme="dark"]) .backLink span { color: #8db4ff; }
+:global(html[data-theme="dark"]) .backLink:hover,
+:global(html[data-theme="dark"]) .footerLink:hover { color: #a9c5ff; }
+:global(html[data-theme="dark"]) .content .intro,
+:global(html[data-theme="dark"]) .content h2 { color: #e4eaf3; }
+:global(html[data-theme="dark"]) .content p,
+:global(html[data-theme="dark"]) .content li { color: #aab6c8; }
+:global(html[data-theme="dark"]) .contact { border-color: rgba(119,166,255,.18); }
+:global(html[data-theme="dark"]) .content a { color: #9dbdff; }
+:global(html[data-theme="dark"]) .footer p { color: #aab6c8; }
+:global(html[data-theme="dark"]) .hero { color: #e4eaf3; }
+:global(html[data-theme="dark"]) .hero h1 { color: #eef3fb; }

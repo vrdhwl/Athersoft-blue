@@ -174,3 +174,22 @@
 .submit { border-color: #77a6ff; border-radius: 5px; background: #77a6ff; color: #08101f; }
 .submit:hover { box-shadow: 0 8px 24px rgba(78,133,242,.24); }
 .submit:focus-visible { outline-color: #356bc8; }
+
+:global(html[data-theme="dark"]) .intro h2 { color: #e4eaf3; }
+:global(html[data-theme="dark"]) .intro p,
+:global(html[data-theme="dark"]) .notice { color: #aab6c8; }
+:global(html[data-theme="dark"]) .directEmail a { color: #9dbdff; }
+:global(html[data-theme="dark"]) .fields label { color: #d3dceb; }
+:global(html[data-theme="dark"]) .fields input,
+:global(html[data-theme="dark"]) .fields select,
+:global(html[data-theme="dark"]) .fields textarea {
+  border-color: rgba(143,171,218,.28);
+  background: #1b2533;
+  color: #e4eaf3;
+}
+:global(html[data-theme="dark"]) .fields input::placeholder,
+:global(html[data-theme="dark"]) .fields textarea::placeholder { color: #8392a8; }
+:global(html[data-theme="dark"]) .fields input:focus-visible,
+:global(html[data-theme="dark"]) .fields select:focus-visible,
+:global(html[data-theme="dark"]) .fields textarea:focus-visible { outline-color: #8db4ff; }
+:global(html[data-theme="dark"]) .submit:focus-visible { outline-color: #a9c5ff; }

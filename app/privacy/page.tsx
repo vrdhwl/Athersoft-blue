@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import ThemeToggle from "../../components/ThemeToggle";
 import styles from "../info-page.module.css";
 
 export const metadata: Metadata = {
@@ -20,9 +21,12 @@ export default function PrivacyPolicyPage() {
         <Link className={styles.wordmark} href="/" aria-label="Athersoft home">
           ATHER<span>SOFT</span>
         </Link>
-        <Link className={styles.backLink} href="/">
-          <span aria-hidden="true">←</span> Back to Athersoft
-        </Link>
+        <div className={styles.headerActions}>
+          <ThemeToggle />
+          <Link className={styles.backLink} href="/">
+            <span aria-hidden="true">←</span> Back to Athersoft
+          </Link>
+        </div>
       </header>
 
       <section className={styles.hero}>

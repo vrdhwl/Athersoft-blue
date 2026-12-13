@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import ThemeToggle from "../../components/ThemeToggle";
 import ContactForm from "./ContactForm";
 import pageStyles from "../info-page.module.css";
 import styles from "./contact.module.css";
@@ -18,9 +19,12 @@ export default function ContactPage() {
         <Link className={pageStyles.wordmark} href="/" aria-label="Athersoft home">
           ATHER<span>SOFT</span>
         </Link>
-        <Link className={pageStyles.backLink} href="/">
-          <span aria-hidden="true">←</span> Back to Athersoft
-        </Link>
+        <div className={pageStyles.headerActions}>
+          <ThemeToggle />
+          <Link className={pageStyles.backLink} href="/">
+            <span aria-hidden="true">←</span> Back to Athersoft
+          </Link>
+        </div>
       </header>
 
       <section className={pageStyles.hero}>

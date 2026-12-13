@@ -372,6 +372,48 @@
 
 .caption span { width: 5px; height: 5px; border-radius: 50%; background: var(--preview-accent); }
 
+html[data-theme="dark"] .preview {
+  border-color: rgba(119,166,255,.2);
+  box-shadow: 0 14px 34px rgba(0,0,0,.2), 0 2px 6px rgba(0,0,0,.12);
+}
+html[data-theme="dark"] .browserBar,
+html[data-theme="dark"] .sidebar,
+html[data-theme="dark"] .caption,
+html[data-theme="dark"] .statRow > div,
+html[data-theme="dark"] .qualitySummary > div,
+html[data-theme="dark"] .orderPanel,
+html[data-theme="dark"] .documentList,
+html[data-theme="dark"] .productRow,
+html[data-theme="dark"] .scheduleRow,
+html[data-theme="dark"] .documentList > div,
+html[data-theme="dark"] .trailBottom > div,
+html[data-theme="dark"] .pipelineColumn article {
+  background-color: #1b2533;
+  color: #e4eaf3;
+  border-color: rgba(143,171,218,.18);
+}
+html[data-theme="dark"] .browserBar,
+html[data-theme="dark"] .caption { background: #192332; }
+html[data-theme="dark"] .interface,
+html[data-theme="dark"] .screen,
+html[data-theme="dark"] .pipelineColumn { background-color: #141d2a; }
+html[data-theme="dark"] .previewHeading,
+html[data-theme="dark"] .productRow strong,
+html[data-theme="dark"] .productRow b,
+html[data-theme="dark"] .scheduleRow b,
+html[data-theme="dark"] .documentList b,
+html[data-theme="dark"] .pipelineColumn article b { color: #e4eaf3; }
+html[data-theme="dark"] .productRow small,
+html[data-theme="dark"] .scheduleRow small,
+html[data-theme="dark"] .documentList small,
+html[data-theme="dark"] .caption,
+html[data-theme="dark"] .pipelineColumn article small { color: #aab6c8; }
+html[data-theme="dark"] .campus .interface,
+html[data-theme="dark"] .crm .interface,
+html[data-theme="dark"] .quality .interface { background-color: #141d2a; }
+html[data-theme="dark"] .campus .sidebar { background: #192c2c; }
+html[data-theme="dark"] .quality .sidebar { background: linear-gradient(180deg,#1d4358,#17384c); }
+
 /* Give each concept its own product context instead of repeating one dashboard frame. */
 .dealer {
   background:

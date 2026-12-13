@@ -18,6 +18,8 @@
   border-bottom: 1px solid var(--rule);
 }
 
+.headerActions { display: flex; align-items: center; gap: 18px; }
+
 .wordmark {
   color: var(--navy);
   font-family: var(--font-display), Georgia, serif;
@@ -319,6 +321,7 @@
   .header { min-height: 74px; }
   .wordmark { font-size: 19px; }
   .backLink { font-size: 12px; }
+  .headerActions { gap: 12px; }
   .hero { padding: 72px 20px 60px; }
   .heroCopy { font-size: 14px; }
   .disclosure { font-size: 11px; }
@@ -461,3 +464,43 @@
   .caseLink { grid-column: 2; justify-self: start; }
   .caseStudy { padding: 22px; }
 }
+
+:global(html[data-theme="dark"]) .page { background: #121923; color: #e4eaf3; }
+:global(html[data-theme="dark"]) .header,
+:global(html[data-theme="dark"]) .footer { border-color: rgba(119,166,255,.18); }
+:global(html[data-theme="dark"]) .wordmark { color: #eef3fb; }
+:global(html[data-theme="dark"]) .backLink,
+:global(html[data-theme="dark"]) .footer nav a { color: #aab6c8; }
+:global(html[data-theme="dark"]) .backLink span { color: #8db4ff; }
+:global(html[data-theme="dark"]) .backLink:hover,
+:global(html[data-theme="dark"]) .footer nav a:hover { color: #a9c5ff; }
+:global(html[data-theme="dark"]) .project,
+:global(html[data-theme="dark"]) .caseStudy {
+  border-color: rgba(119,166,255,.18);
+  background: #192332;
+  box-shadow: 0 10px 28px rgba(0,0,0,.16);
+}
+:global(html[data-theme="dark"]) .projectMain h2,
+:global(html[data-theme="dark"]) .caseHeader h3,
+:global(html[data-theme="dark"]) .caseGrid h4 { color: #e4eaf3; }
+:global(html[data-theme="dark"]) .projectMeta,
+:global(html[data-theme="dark"]) .caseKicker { color: #9dbdff; }
+:global(html[data-theme="dark"]) .description,
+:global(html[data-theme="dark"]) .caseHeader > p:not(.caseKicker),
+:global(html[data-theme="dark"]) .caseGrid p,
+:global(html[data-theme="dark"]) .caseGrid li { color: #aab6c8; }
+:global(html[data-theme="dark"]) .result,
+:global(html[data-theme="dark"]) .stack { color: #d1dced; }
+:global(html[data-theme="dark"]) .result span,
+:global(html[data-theme="dark"]) .stack span,
+:global(html[data-theme="dark"]) .clientContext strong { color: #9dbdff; }
+:global(html[data-theme="dark"]) .caseGrid section { border-color: rgba(119,166,255,.2); }
+:global(html[data-theme="dark"]) .caseHeader .clientContext { border-color: #77a6ff; }
+:global(html[data-theme="dark"]) .caseLink { color: #a9c5ff; }
+:global(html[data-theme="dark"]) .resultsCaveat { color: #a9c5ff !important; }
+:global(html[data-theme="dark"]) .contactCta { color: #e4eaf3; }
+:global(html[data-theme="dark"]) .contactCta .eyebrow { color: #a9c5ff; }
+:global(html[data-theme="dark"]) .hero,
+:global(html[data-theme="dark"]) .testimonials { color: #e4eaf3; }
+:global(html[data-theme="dark"]) .hero h1,
+:global(html[data-theme="dark"]) .testimonials h2 { color: #eef3fb; }

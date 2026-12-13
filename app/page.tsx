@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Reveal from "../components/Reveal";
 import AboutAthersoft, { AtomVisual } from "../components/AboutAthersoft";
+import ThemeToggle from "../components/ThemeToggle";
 import { workProjects } from "./work/work-data";
 
 const services = [
@@ -127,6 +128,7 @@ export default function Home() {
             <a href="/work">Our work</a>
             <a href="#about">About</a>
           </div>
+          <ThemeToggle />
           <a className="nav-cta" href="#contact">Start a project <ArrowIcon /></a>
         </div>
       </nav>
