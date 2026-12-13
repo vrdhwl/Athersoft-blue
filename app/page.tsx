@@ -118,7 +118,7 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
-      <div className="announcement">Now welcoming project enquiries</div>
+      <div className="announcement">Grab the Opportunity to build something amazing</div>
       <nav className="nav" aria-label="Main navigation">
         <div className="nav-inner">
           <Brand />
