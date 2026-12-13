@@ -144,7 +144,33 @@ export default function Home() {
                 We take time to understand the work behind your business, spot where things feel harder than they should, and build a connected solution around you—from the first customer interaction to the everyday details behind the scenes.
               </p>
               <div className="hero-capabilities" aria-label="Core capabilities">
-                <span>Made for your business</span><span>Joined-up by design</span><span>People-first support</span>
+                <span className="capability-chip capability-fit">
+                  <span className="capability-label">Made for your business</span>
+                  <svg className="capability-illustration fit-illustration" viewBox="0 0 44 24" fill="none" aria-hidden="true">
+                    <path className="fit-outline" d="M10 5h24v14H10z" />
+                    <path className="fit-guides" d="M6 8V4h4m24 0h4v4M6 16v4h4m24 0h4v-4" />
+                    <path className="fit-center" d="M17 12h10m-5-5v10" />
+                  </svg>
+                </span>
+                <span className="capability-chip capability-connected">
+                  <span className="capability-label">Joined-up by design</span>
+                  <svg className="capability-illustration connected-illustration" viewBox="0 0 44 24" fill="none" aria-hidden="true">
+                    <path className="connection-path" d="M7 7h10l10 10h10" />
+                    <circle className="connection-node node-one" cx="7" cy="7" r="3" />
+                    <circle className="connection-node node-two" cx="17" cy="7" r="3" />
+                    <circle className="connection-node node-three" cx="27" cy="17" r="3" />
+                    <circle className="connection-node node-four" cx="37" cy="17" r="3" />
+                  </svg>
+                </span>
+                <span className="capability-chip capability-people">
+                  <span className="capability-label">People-first support</span>
+                  <svg className="capability-illustration people-illustration" viewBox="0 0 44 24" fill="none" aria-hidden="true">
+                    <circle className="people-halo" cx="16" cy="12" r="10" />
+                    <circle className="people-head" cx="16" cy="8" r="3" />
+                    <path className="people-body" d="M9 19c.6-3 3.2-5 7-5s6.4 2 7 5" />
+                    <path className="people-heart" d="M31 9.5c1.6-2 5-.8 5 1.7 0 2.2-3.2 4.4-5 5.8-1.8-1.4-5-3.6-5-5.8 0-2.5 3.4-3.7 5-1.7Z" />
+                  </svg>
+                </span>
               </div>
               <div className="hero-actions">
                 <a className="button button-gold" href="#contact">Tell us what’s getting in the way <ArrowIcon /></a>

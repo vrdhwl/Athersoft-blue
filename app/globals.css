@@ -188,61 +188,96 @@ a { color: inherit; text-decoration: none; }
 .hero h1 em { color: var(--ivory); font-style: italic; font-weight: 500; text-shadow: none; }
 .hero-copy { max-width: 540px; color: var(--muted-on-dark); font-size: 16px; line-height: 1.8; letter-spacing: .005em; }
 .hero-capabilities { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
-.hero-capabilities span {
-  position: relative;
-  display: inline-block;
-  overflow: hidden;
+.hero-capabilities .capability-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  min-height: 29px;
   border: 1px solid rgba(119,166,255,.32);
   border-radius: 999px;
   padding: 6px 10px;
   color: #b6c8e8;
-  background-color: rgba(31,57,100,.22);
+  background: rgba(31,57,100,.22);
   font-size: 10px;
   font-weight: 600;
   letter-spacing: .02em;
-  transition: color .25s ease, border-color .25s ease, background-color .25s ease, box-shadow .25s ease, transform .25s ease;
+  transition: color .25s ease, border-color .25s ease, background-color .25s ease, box-shadow .25s ease, gap .3s ease;
 }
-.hero-capabilities span:nth-child(2) {
-  background-image: linear-gradient(rgba(119,166,255,.18), rgba(119,166,255,.18));
-  background-repeat: no-repeat;
-  background-position: left center;
-  background-size: 0 100%;
-}
-.hero-capabilities span:nth-child(3)::after {
-  position: absolute;
-  inset: -1px;
-  border: 1px solid rgba(119,166,255,.6);
-  border-radius: inherit;
-  content: "";
+.capability-label { display: inline-block; white-space: nowrap; }
+.capability-illustration {
+  width: 0;
+  height: 20px;
+  flex: 0 0 auto;
   opacity: 0;
-  pointer-events: none;
+  overflow: visible;
+  transition: width .3s ease, opacity .2s ease;
 }
+.capability-illustration path,
+.capability-illustration circle {
+  stroke: #9fc0ff;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.fit-outline { stroke-dasharray: 76; stroke-dashoffset: 76; }
+.fit-guides { opacity: .25; }
+.fit-center { stroke-dasharray: 20; stroke-dashoffset: 20; }
+.connection-path { stroke-dasharray: 40; stroke-dashoffset: 40; }
+.connection-node { fill: #172a49; transform-box: fill-box; transform-origin: center; }
+.people-halo { stroke: rgba(159,192,255,.38) !important; }
+.people-head { fill: #9fc0ff; transform-box: fill-box; transform-origin: center; }
+.people-body { stroke-dasharray: 24; stroke-dashoffset: 24; }
+.people-heart { fill: transparent; transform-box: fill-box; transform-origin: center; }
+
 @media (hover: hover) and (pointer: fine) {
-  .hero-capabilities span:nth-child(1):hover {
-    transform: translateY(-4px);
+  .hero-capabilities .capability-chip:hover {
+    gap: 7px;
     border-color: rgba(145,181,255,.8);
-    background-color: rgba(57,91,151,.42);
-    box-shadow: 0 7px 18px rgba(62,115,211,.2);
-  }
-  .hero-capabilities span:nth-child(2):hover {
-    transform: translateX(4px);
-    border-color: rgba(145,181,255,.72);
-    background-size: 100% 100%;
+    background: rgba(47,76,126,.52);
     color: #e2ebff;
+    box-shadow: 0 8px 24px rgba(15,35,73,.28);
   }
-  .hero-capabilities span:nth-child(3):hover {
-    transform: scale(1.04);
-    border-color: rgba(145,181,255,.78);
-    color: #e2ebff;
-    box-shadow: 0 0 0 4px rgba(119,166,255,.1), 0 0 20px rgba(72,126,230,.22);
-  }
-  .hero-capabilities span:nth-child(3):hover::after {
-    animation: chip-ring .65s ease-out;
-  }
+  .capability-chip:hover .capability-illustration { width: 38px; opacity: 1; }
+  .capability-fit:hover .fit-outline { animation: draw-fit .65s ease-out both; }
+  .capability-fit:hover .fit-guides { animation: fit-guides .55s .28s ease-out both; }
+  .capability-fit:hover .fit-center { animation: draw-cross .35s .58s ease-out both; }
+  .capability-connected:hover .connection-path { animation: draw-connection .65s ease-out both; }
+  .capability-connected:hover .connection-node { animation: node-arrive .32s ease-out both; }
+  .capability-connected:hover .node-two { animation-delay: .12s; }
+  .capability-connected:hover .node-three { animation-delay: .28s; }
+  .capability-connected:hover .node-four { animation-delay: .42s; }
+  .capability-people:hover .people-halo { animation: people-halo .8s ease-out both; }
+  .capability-people:hover .people-head { animation: people-arrive .45s cubic-bezier(.2,.8,.2,1) both; }
+  .capability-people:hover .people-body { animation: draw-cross .45s .2s ease-out both; }
+  .capability-people:hover .people-heart { animation: heart-beat .75s .25s ease-in-out both; }
 }
-@keyframes chip-ring {
-  from { inset: -1px; opacity: .8; }
-  to { inset: -7px; opacity: 0; }
+@keyframes draw-fit { to { stroke-dashoffset: 0; } }
+@keyframes draw-cross { to { stroke-dashoffset: 0; } }
+@keyframes fit-guides {
+  0% { opacity: .25; transform: scale(.8); transform-origin: center; }
+  65% { opacity: 1; transform: scale(1.12); transform-origin: center; }
+  100% { opacity: 1; transform: scale(1); transform-origin: center; }
+}
+@keyframes draw-connection { to { stroke-dashoffset: 0; } }
+@keyframes node-arrive {
+  from { opacity: .3; transform: scale(.25); }
+  70% { opacity: 1; transform: scale(1.35); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes people-halo {
+  0% { opacity: .2; transform: scale(.7); }
+  60% { opacity: 1; transform: scale(1.12); }
+  100% { opacity: .75; transform: scale(1); }
+}
+@keyframes people-arrive {
+  0% { opacity: .4; transform: translateY(3px) scale(.8); }
+  70% { opacity: 1; transform: translateY(-1px) scale(1.08); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes heart-beat {
+  0%, 100% { fill: transparent; transform: scale(1); }
+  28%, 55% { fill: rgba(159,192,255,.5); transform: scale(1.18); }
+  42%, 70% { fill: rgba(159,192,255,.14); transform: scale(.96); }
 }
 .hero-actions { display: flex; align-items: center; gap: 30px; margin-top: 34px; }
 .button {
@@ -446,7 +481,7 @@ footer { position: relative; z-index: 2; background: transparent; color: var(--i
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rv, .button, .button svg, .nav-cta, .process-line i::before, .hero-capabilities span, .hero-capabilities span::after {
+  .rv, .button, .button svg, .nav-cta, .process-line i::before, .capability-chip, .capability-illustration {
     transition: none;
     animation: none;
   }
@@ -585,7 +620,7 @@ html[data-theme="dark"] .cta-inner h2 { color: #eef3fb; }
   .hero h1 { font-size: clamp(46px, 11vw, 64px); }
   .section-heading h2, .approach-heading h2, .cta-inner h2 { font-size: clamp(38px, 9.5vw, 52px); }
   .hero-capabilities { gap: 6px; }
-  .hero-capabilities span { font-size: 9px; }
+  .hero-capabilities .capability-chip { font-size: 9px; }
 }
 
 @media (max-width: 720px) {
