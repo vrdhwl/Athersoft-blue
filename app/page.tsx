@@ -2,6 +2,7 @@ import Image from "next/image";
 import Reveal from "../components/Reveal";
 import AboutAthersoft, { AtomVisual } from "../components/AboutAthersoft";
 import BackToTop from "../components/BackToTop";
+import ServiceMarker from "../components/ServiceMarker";
 import ThemeToggle from "../components/ThemeToggle";
 import { workProjects } from "./work/work-data";
 
@@ -14,7 +15,7 @@ const services = [
   },
   {
     number: "02",
-    title: "Web Application Development",
+    title: "Software Development",
     description: "Custom applications that take the busywork out of the steps your team repeats every day.",
     items: ["Custom applications", "Business platforms", "Backend systems", "REST API integration"],
   },
@@ -93,6 +94,63 @@ function ArrowIcon() {
     <svg viewBox="0 0 20 20" aria-hidden="true">
       <path d="M4 10h11M10.5 4.5 16 10l-5.5 5.5" />
     </svg>
+  );
+}
+
+function ServiceIllustration({ index }: { index: number }) {
+  const illustrations = [
+    <svg viewBox="0 0 100 76" fill="none" key="website">
+      <rect className="scene-window" x="14" y="12" width="70" height="51" rx="8" />
+      <path className="scene-line" d="M14 24h70" />
+      <circle className="scene-dot" cx="21" cy="18" r="1.5" />
+      <circle className="scene-dot" cx="27" cy="18" r="1.5" />
+      <rect className="scene-block" x="22" y="32" width="23" height="23" rx="4" />
+      <path className="scene-line" d="M52 35h23M52 42h17M52 52h20" />
+      <path className="scene-pointer" d="m75 52 3 12 3.2-4.1 4.8 1.1L75 52Z" />
+    </svg>,
+    <svg viewBox="0 0 100 76" fill="none" key="software">
+      <rect className="scene-window" x="12" y="19" width="34" height="37" rx="7" />
+      <rect className="scene-block" x="54" y="12" width="34" height="25" rx="7" />
+      <rect className="scene-window scene-window-back" x="54" y="44" width="34" height="20" rx="7" />
+      <path className="scene-line scene-flow" d="M46 37h7M50 33l4 4-4 4M70 37v6" />
+      <circle className="scene-dot" cx="29" cy="31" r="5" />
+      <path className="scene-line" d="M21 46h16M21 51h11M62 23h18M62 29h12" />
+    </svg>,
+    <svg viewBox="0 0 100 76" fill="none" key="design">
+      <rect className="scene-window" x="13" y="13" width="48" height="50" rx="8" />
+      <rect className="scene-block scene-design-card" x="21" y="22" width="32" height="19" rx="4" />
+      <path className="scene-line" d="M22 49h26M22 54h17" />
+      <circle className="scene-color color-one" cx="72" cy="28" r="8" />
+      <circle className="scene-color color-two" cx="80" cy="45" r="8" />
+      <circle className="scene-color color-three" cx="66" cy="57" r="8" />
+      <path className="scene-pencil" d="m68 16 18 18-5 5-18-18 5-5Z" />
+    </svg>,
+    <svg viewBox="0 0 100 76" fill="none" key="deployment">
+      <path className="scene-cloud" d="M29 47h43a11 11 0 0 0 0-22 16 16 0 0 0-30-4 13 13 0 0 0-13 26Z" />
+      <path className="scene-line scene-upload" d="M50 49V32m0 0-7 7m7-7 7 7" />
+      <rect className="scene-server" x="32" y="53" width="37" height="10" rx="4" />
+      <circle className="scene-dot scene-status" cx="60" cy="58" r="2" />
+      <path className="scene-spark" d="m79 19 2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5Z" />
+    </svg>,
+    <svg viewBox="0 0 100 76" fill="none" key="security">
+      <path className="scene-shield" d="M50 11 76 21v16c0 15-11 24-26 30-15-6-26-15-26-30V21l26-10Z" />
+      <path className="scene-check" d="m38 37 8 8 17-18" />
+      <circle className="scene-orbit" cx="50" cy="38" r="30" />
+      <path className="scene-spark" d="m80 17 2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5Z" />
+    </svg>,
+    <svg viewBox="0 0 100 76" fill="none" key="support">
+      <path className="scene-headset" d="M25 42v-6a25 25 0 0 1 50 0v6M25 41h8v15h-5a3 3 0 0 1-3-3V41Zm50 0h-8v15h5a3 3 0 0 0 3-3V41Z" />
+      <path className="scene-line scene-support-line" d="M67 56c-3 7-9 10-18 10" />
+      <rect className="scene-message" x="38" y="24" width="25" height="18" rx="6" />
+      <path className="scene-line" d="M44 31h13M44 36h8" />
+      <path className="scene-heart" d="M49 51c-7-6-15 4 0 13 15-9 7-19 0-13Z" />
+    </svg>,
+  ];
+
+  return (
+    <span className={`service-illustration service-illustration-${index + 1}`} aria-hidden="true">
+      {illustrations[index]}
+    </span>
   );
 }
 
@@ -207,11 +265,12 @@ export default function Home() {
             {services.map((service, index) => (
               <Reveal key={service.number} delay={index * 45}>
                 <article className="service-row">
-                  <span className="service-number">{service.number}</span>
+                  <ServiceMarker count={Number(service.number)} />
                   <div className="service-copy">
                     <h3>{service.title}</h3>
                     <p>{service.description}</p>
                   </div>
+                  <ServiceIllustration index={index} />
                   <ul className="service-items">
                     {service.items.map((item) => <li key={item}>{item}</li>)}
                   </ul>

@@ -121,10 +121,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           @keyframes loader-pulse {
             to { opacity: .55; transform: scale(.94); }
           }
-          @media (prefers-reduced-motion: reduce) {
-            .loader-mark { animation: none; }
-            #loader { transition: none; }
-          }
         `}</style>
       </head>
       <body className="loading min-h-full flex flex-col">

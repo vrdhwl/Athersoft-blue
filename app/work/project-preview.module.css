@@ -587,7 +587,3 @@ html[data-theme="dark"] .quality .sidebar { background: linear-gradient(180deg,#
 .store .storeProducts b { color: #493328; font-family: Georgia,serif; font-size: 7px; font-weight: 500; }
 .store .storeProducts small { font-size: 6px; }
 .store .caption { border-color: #eadbce; background: #fffaf5; }
-
-@media (prefers-reduced-motion: reduce) {
-  .preview { scroll-behavior: auto; }
-}
