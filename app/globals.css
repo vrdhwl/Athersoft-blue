@@ -85,14 +85,12 @@ a { color: inherit; text-decoration: none; }
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  color: var(--ivory);
-  font-family: var(--font-display), Georgia, serif;
-  font-size: 23px;
-  font-weight: 700;
-  letter-spacing: .16em;
 }
-.brand > span:last-child > span { color: var(--gold); }
+.brand-logo {
+  display: block;
+  width: 238px;
+  height: auto;
+}
 .brand-mark { position: relative; left: 6px; width: 29px; height: 29px; display: inline-block; transform: rotate(30deg); }
 .brand-mark i { position: absolute; width: 7px; height: 23px; border-radius: 2px; background: var(--gold); transform: skewY(-30deg); }
 .brand-mark i:nth-child(1) { left: 0; top: 6px; }
@@ -350,7 +348,7 @@ footer { position: relative; z-index: 2; background: transparent; color: var(--i
   .container, .nav-inner { width: calc(100% - 36px); }
   .nav-inner { height: 72px; }
   .nav-links { display: none; }
-  .brand { font-size: 20px; }
+  .brand-logo { width: 205px; }
   .hero { min-height: auto; padding: 150px 0 70px; }
   .hero-inner { display: flex; flex-direction: column; align-items: stretch; gap: 30px; padding-top: 0; }
   .hero-copy-column { max-width: none; }

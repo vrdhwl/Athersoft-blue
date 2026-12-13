@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Reveal from "../components/Reveal";
 import AboutAthersoft, { AtomVisual } from "../components/AboutAthersoft";
 import { workProjects } from "./work/work-data";
@@ -96,8 +97,15 @@ function ArrowIcon() {
 function Brand() {
   return (
     <a className="brand" href="#top" aria-label="Athersoft home">
-      <span className="brand-mark" aria-hidden="true"><i /><i /><i /></span>
-      <span>ATHER<span>SOFT</span></span>
+      <Image
+        className="brand-logo"
+        src="/athersoft-logo.svg"
+        alt=""
+        width={238}
+        height={44}
+        priority
+        unoptimized
+      />
     </a>
   );
 }

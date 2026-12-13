@@ -5,6 +5,7 @@ import {
   sampleTestimonials,
   workProjects,
 } from "./work-data";
+import ProjectPreview from "./ProjectPreview";
 import styles from "./work.module.css";
 
 export const metadata: Metadata = {
@@ -57,6 +58,7 @@ export default function WorkPage() {
                   <span>Sample stack</span>{project.stack.join(" · ")}
                 </p>
               </div>
+              <ProjectPreview projectId={project.id} title={project.title} />
               <a className={styles.caseLink} href={`#${project.id}`} aria-label={`Read ${project.title} case study`}>
                 Case study <span aria-hidden="true">↓</span>
               </a>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="238" height="44" viewBox="0 0 238 44" fill="none">
+  <g transform="translate(6 7) translate(14.5 14.5) rotate(30) translate(-14.5 -14.5)" fill="#77A6FF">
+    <path d="M0 1h7v23H0z" transform="skewY(-30)"/>
+    <path d="M11 1h7v23h-7z" transform="skewY(-30)"/>
+    <path d="M22 6h7v23h-7z" transform="skewY(-30)"/>
+  </g>
+  <text x="48" y="31" fill="#F3F6FB" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" letter-spacing="2.76">ATHER<tspan fill="#77A6FF">SOFT</tspan></text>
+</svg>
