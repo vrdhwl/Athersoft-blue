@@ -37,11 +37,8 @@ export default function ServiceMarker({ count }: { count: number }) {
         animations.forEach((animation) => {
           const speed = 0.5 + Math.random() * 0.5;
           animation.playbackRate = speed;
-          if (Math.random() < 0.5) {
-            animation.reverse();
-          } else {
-            animation.play();
-          }
+          animation.effect?.updateTiming({ direction: Math.random() < 0.5 ? "reverse" : "normal" });
+          animation.play();
         });
       } else {
         animations.forEach((animation) => animation.pause());
