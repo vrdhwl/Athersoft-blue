@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Reveal from "../components/Reveal";
 import AboutAthersoft, { AtomVisual } from "../components/AboutAthersoft";
+import BackToTop from "../components/BackToTop";
 import ThemeToggle from "../components/ThemeToggle";
 import { workProjects } from "./work/work-data";
 
@@ -314,6 +315,7 @@ export default function Home() {
           </div>
         </div>
       </footer>
+      <BackToTop />
     </main>
   );
 }
