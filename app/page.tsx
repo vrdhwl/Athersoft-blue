@@ -6,7 +6,7 @@ import ServiceMarker from "../components/ServiceMarker";
 import ThemeToggle from "../components/ThemeToggle";
 import { workProjects } from "./work/work-data";
 
-// Edit these arrays to update the homepage service list and process steps.
+// Edit these arrays to update the homepage services and process steps.
 const services = [
   {
     number: "01",
@@ -48,40 +48,53 @@ const services = [
 
 const cybersecurityServices = [
   {
-    number: "01",
+    number: "07",
     title: "Vulnerability assessment & penetration testing",
     description:
       "Find exposed weaknesses in websites, applications and supporting systems before they become avoidable risk.",
+    items: ["Website & application testing", "API security testing", "Vulnerability reports", "Remediation guidance"],
   },
   {
-    number: "02",
+    number: "08",
     title: "ISO 27001 readiness",
     description:
       "Understand the controls, evidence and practical improvements involved in preparing for an information security management system.",
+    items: ["Readiness gap assessment", "Control mapping", "Policy & evidence guidance", "Certification preparation"],
   },
   {
-    number: "03",
+    number: "09",
     title: "AI-assisted risk assessment",
     description:
       "Surface and prioritize security risks across your digital footprint with a clear, actionable assessment.",
+    items: ["Digital risk discovery", "Risk prioritization", "Exposure summaries", "Action planning"],
   },
   {
-    number: "04",
-    title: "Phishing simulations & security awareness",
+    number: "10",
+    title: "Phishing simulations",
     description:
-      "Help teams recognize social engineering through practical simulations and ongoing awareness support.",
+      "Give teams practical experience recognizing suspicious messages with planned phishing simulations.",
+    items: ["Simulation planning", "Campaign delivery", "Participation insights", "Follow-up guidance"],
   },
   {
-    number: "05",
+    number: "11",
+    title: "AI-powered security awareness",
+    description:
+      "Reinforce safer everyday habits with ongoing security awareness content supported by AI-powered learning.",
+    items: ["Role-aware learning", "Security awareness content", "Ongoing reinforcement", "Program insights"],
+  },
+  {
+    number: "12",
     title: "Data privacy & protection",
     description:
       "Review how sensitive information is handled and identify opportunities to strengthen privacy and protection practices.",
+    items: ["Data handling review", "Privacy risk identification", "Protection recommendations", "Practical next steps"],
   },
   {
-    number: "06",
+    number: "13",
     title: "Security & compliance audits",
     description:
       "Assess existing safeguards and processes, clarify gaps, and map out sensible next steps for your organization.",
+    items: ["Security control review", "Compliance gap assessment", "Findings & priorities", "Improvement roadmap"],
   },
 ] as const;
 
@@ -331,61 +344,62 @@ export default function Home() {
               </Reveal>
             ))}
           </div>
-        </div>
-      </section>
 
-      <section className="section cybersecurity-section" id="cybersecurity">
-        <div className="container">
-          <Reveal>
-            <div className="cybersecurity-heading">
-              <div>
-                <div className="eyebrow"><span /> Cybersecurity &amp; digital trust</div>
-                <h2>Build with confidence.<br /><em>Protect what matters.</em></h2>
-              </div>
-              <p>
-                Security is more than an SSL certificate. We help businesses assess risk,
-                strengthen everyday practices and make their digital environment more resilient.
-              </p>
-            </div>
-          </Reveal>
-          <div className="cybersecurity-grid">
-            {cybersecurityServices.map((service, index) => (
-              <Reveal key={service.number} delay={index * 45}>
-                <article className="cybersecurity-card">
-                  <div className="cybersecurity-card-top">
-                    <span>{service.number}</span>
-                    <i aria-hidden="true" />
-                  </div>
-                  <h3>{service.title}</h3>
-                  <p>{service.description}</p>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-
-          <Reveal>
-            <aside className="partner-callout">
-              <div className="partner-copy">
-                <div className="eyebrow"><span /> Athersoft partner network</div>
-                <h3>Good work travels further, together.</h3>
+          <div className="cybersecurity-section" id="cybersecurity">
+            <Reveal>
+              <div className="cybersecurity-heading">
+                <div>
+                  <div className="eyebrow"><span /> Cybersecurity &amp; digital trust</div>
+                  <h2>Protect what matters.<br /><em>Build with confidence.</em></h2>
+                </div>
                 <p>
-                  We welcome conversations with IT service providers, cybersecurity
-                  resellers, distributors, value-added resellers and technology consultants.
+                  Distinct services for assessing risk, strengthening teams and protecting your
+                  digital environment—alongside the websites and software your business depends on.
                 </p>
-                <a className="text-link" href="/contact">Explore a partnership <ArrowIcon /></a>
               </div>
-              <div className="partner-details">
-                <span>Built to support the people who bring it to clients</span>
-                <ul>
-                  <li>Ready-to-present cybersecurity solutions</li>
-                  <li>Sales enablement and solution guidance</li>
-                  <li>Technical support through delivery</li>
-                  <li>Regional growth opportunities</li>
-                  <li>Partner margins and long-term collaboration</li>
-                </ul>
-              </div>
-            </aside>
-          </Reveal>
+            </Reveal>
+            <div className="cybersecurity-grid">
+              {cybersecurityServices.map((service, index) => (
+                <Reveal key={service.number} delay={index * 45}>
+                  <article className="cybersecurity-card">
+                    <div className="cybersecurity-card-top">
+                      <span>{service.number}</span>
+                      <i aria-hidden="true" />
+                    </div>
+                    <h3>{service.title}</h3>
+                    <p>{service.description}</p>
+                    <ul className="cybersecurity-service-items">
+                      {service.items.map((item) => <li key={item}>{item}</li>)}
+                    </ul>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
+
+            <Reveal>
+              <aside className="partner-callout">
+                <div className="partner-copy">
+                  <div className="eyebrow"><span /> Athersoft partner network</div>
+                  <h3>Good work travels further, together.</h3>
+                  <p>
+                    We welcome conversations with IT service providers, cybersecurity
+                    resellers, distributors, value-added resellers and technology consultants.
+                  </p>
+                  <a className="text-link" href="/contact">Explore a partnership <ArrowIcon /></a>
+                </div>
+                <div className="partner-details">
+                  <span>Built to support the people who bring it to clients</span>
+                  <ul>
+                    <li>Ready-to-present cybersecurity solutions</li>
+                    <li>Sales enablement and solution guidance</li>
+                    <li>Technical support through delivery</li>
+                    <li>Regional growth opportunities</li>
+                    <li>Partner margins and long-term collaboration</li>
+                  </ul>
+                </div>
+              </aside>
+            </Reveal>
+          </div>
         </div>
       </section>
 

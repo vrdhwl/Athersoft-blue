@@ -861,11 +861,9 @@ html[data-theme="dark"] .cta-inner h2 { color: #eef3fb; }
 /* Cybersecurity offerings and partner invitation use the site's existing editorial palette. */
 .cybersecurity-section {
   overflow: hidden;
-  border-top: 1px solid rgba(58, 91, 150, .13);
-  border-bottom: 1px solid rgba(58, 91, 150, .13);
-  background:
-    radial-gradient(ellipse at 92% 8%, rgba(119, 166, 255, .1), transparent 28rem),
-    #edf2fb;
+  margin-top: 74px;
+  border-top: 1px solid rgba(58, 91, 150, .2);
+  padding-top: 66px;
 }
 .cybersecurity-heading {
   display: grid;
@@ -899,7 +897,7 @@ html[data-theme="dark"] .cta-inner h2 { color: #eef3fb; }
 }
 .cybersecurity-grid > * { min-width: 0; }
 .cybersecurity-card {
-  min-height: 224px;
+  min-height: 340px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -962,6 +960,38 @@ html[data-theme="dark"] .cta-inner h2 { color: #eef3fb; }
   color: #606d82;
   font-size: 12px;
   line-height: 1.75;
+}
+.cybersecurity-service-items {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 14px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.cybersecurity-service-items li {
+  color: #53637c;
+  font-size: 10px;
+  line-height: 1.45;
+}
+.cybersecurity-service-items li::before {
+  margin-right: 7px;
+  color: #4774b8;
+  content: "—";
+}
+.cybersecurity-card:last-child {
+  grid-column: 1 / -1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  gap: 0 36px;
+}
+.cybersecurity-card:last-child .cybersecurity-card-top { grid-column: 1 / -1; }
+.cybersecurity-card:last-child .cybersecurity-service-items {
+  grid-column: 2;
+  grid-row: 2 / span 2;
+  align-self: center;
+  margin: 0;
 }
 .partner-callout {
   display: grid;
@@ -1042,21 +1072,20 @@ html[data-theme="dark"] .cta-inner h2 { color: #eef3fb; }
 }
 html[data-theme="dark"] .cybersecurity-section {
   border-color: rgba(119, 166, 255, .18);
-  background:
-    radial-gradient(ellipse at 92% 8%, rgba(119, 166, 255, .09), transparent 28rem),
-    #121923;
 }
 html[data-theme="dark"] .cybersecurity-heading h2,
 html[data-theme="dark"] .cybersecurity-card h3 { color: #e4eaf3; }
 html[data-theme="dark"] .cybersecurity-heading h2 em { color: #a9c5ff; }
 html[data-theme="dark"] .cybersecurity-heading > p,
 html[data-theme="dark"] .cybersecurity-card p { color: #aab6c8; }
+html[data-theme="dark"] .cybersecurity-service-items li { color: #b7c5d9; }
 html[data-theme="dark"] .cybersecurity-grid,
 html[data-theme="dark"] .cybersecurity-card { border-color: rgba(119, 166, 255, .17); }
 html[data-theme="dark"] .cybersecurity-card { background: rgba(25, 35, 50, .72); }
 html[data-theme="dark"] .cybersecurity-card:hover { background: #1b293c; }
 html[data-theme="dark"] .cybersecurity-card-top > span { color: #a9c5ff; }
 html[data-theme="dark"] .cybersecurity-card-top i { border-color: rgba(159, 192, 255, .42); }
+html[data-theme="dark"] .cybersecurity-service-items li::before { color: #9fc0ff; }
 @media (max-width: 900px) {
   .cybersecurity-heading { grid-template-columns: 1fr 1fr; gap: 28px; }
   .cybersecurity-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1066,8 +1095,12 @@ html[data-theme="dark"] .cybersecurity-card-top i { border-color: rgba(159, 192,
   .cybersecurity-heading { grid-template-columns: 1fr; gap: 18px; margin-bottom: 34px; }
   .cybersecurity-heading h2 { font-size: clamp(42px, 10vw, 58px); }
   .cybersecurity-grid { grid-template-columns: 1fr; }
+  .cybersecurity-section { margin-top: 44px; padding-top: 42px; }
   .cybersecurity-card { min-height: 0; padding: 21px; }
+  .cybersecurity-card:last-child { grid-column: auto; display: flex; }
+  .cybersecurity-card:last-child .cybersecurity-service-items { margin-top: 18px; }
   .cybersecurity-card-top { margin-bottom: 16px; }
+  .cybersecurity-service-items { gap: 8px 10px; }
   .partner-callout { grid-template-columns: 1fr; gap: 24px; margin-top: 38px; padding: 25px 22px; }
   .partner-copy h3 { font-size: 38px; }
   .partner-details { border-top: 1px solid rgba(159, 192, 255, .2); border-left: 0; padding: 20px 0 0; }
