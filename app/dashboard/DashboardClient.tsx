@@ -281,7 +281,8 @@ export default function DashboardClient() {
               </article>
               <article><span>Cost / lead</span><strong>{totals ? currency(totals.costPerLead || 0, currencyCode) : "—"}</strong><small>Blended rate</small></article>
               <article><span>Reach</span><strong>{totals ? number(totals.reach) : "—"}</strong><small>Unique people</small></article>
-              <article><span>Cost / click</span><strong>{totals ? currency(totals.cpc, currencyCode) : "—"}</strong><small>{totals ? number(totals.clicks) : 0} clicks</small></article>
+              <article><span>Clicks</span><strong>{totals ? number(totals.clicks) : "—"}</strong><small>Cost per click · {totals ? currency(totals.cpc, currencyCode) : "—"}</small></article>
+              <article><span>Impressions</span><strong>{totals ? number(totals.impressions) : "—"}</strong><small>Selected period</small></article>
             </section>
 
             <section className={styles.analysisGrid}>
@@ -293,9 +294,17 @@ export default function DashboardClient() {
                 {spendChart.values.length ? (
                   <div className={styles.lineChart}>
                     <svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Daily spend trend">
+                      <defs>
+                        <linearGradient id="spend-area" x1="0" x2="0" y1="0" y2="1">
+                          <stop offset="0%" stopColor="#83adff" stopOpacity=".3" />
+                          <stop offset="100%" stopColor="#83adff" stopOpacity="0" />
+                        </linearGradient>
+                      </defs>
                       <line x1="0" x2="100" y1="25" y2="25" />
                       <line x1="0" x2="100" y1="50" y2="50" />
                       <line x1="0" x2="100" y1="75" y2="75" />
+                      {/* Anchor the trend fill to the chart baseline for faster scanning. */}
+                      <polygon points={`0,100 ${spendChart.points} 100,100`} fill="url(#spend-area)" />
                       <polyline points={spendChart.points} />
                       {spendChart.values.map((value, index) => (
                         <circle
