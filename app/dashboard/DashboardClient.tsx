@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import styles from "./dashboard.module.css";
@@ -65,6 +65,25 @@ const navSections = [
   ["Account", "/dashboard/account"],
 ] as const;
 
+function subscribeToClock(callback: () => void) {
+  const timer = window.setInterval(callback, 60_000);
+  return () => window.clearInterval(timer);
+}
+
+function getLocalClockSnapshot() {
+  const now = new Date();
+  const date = now.toLocaleDateString("en-IN", {
+    weekday: "long",
+    day: "2-digit",
+    month: "short",
+  });
+  return `${date}|${now.getHours()}`;
+}
+
+function getServerClockSnapshot() {
+  return "";
+}
+
 function number(value: number) {
   return new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 }).format(value);
 }
@@ -128,6 +147,9 @@ export default function DashboardClient() {
   const [data, setData] = useState<MetaResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [loggingOut, setLoggingOut] = useState(false);
+  const clock = useSyncExternalStore(subscribeToClock, getLocalClockSnapshot, getServerClockSnapshot);
+  const [localDate, hourText] = clock.split("|");
+  const localHour = Number(hourText);
 
   useEffect(() => {
     let active = true;
@@ -227,8 +249,8 @@ export default function DashboardClient() {
       <div className={styles.content}>
         <section className={styles.greeting}>
           <div>
-            <p>{new Date().toLocaleDateString("en-IN", { weekday: "long", day: "2-digit", month: "short" })}</p>
-            <h1>Good <span>{new Date().getHours() < 12 ? "morning" : new Date().getHours() < 18 ? "afternoon" : "evening"}</span>.</h1>
+            <p>{localDate || "Your local time"}</p>
+            <h1>Good <span>{clock ? localHour < 12 ? "morning" : localHour < 18 ? "afternoon" : "evening" : "day"}</span>.</h1>
           </div>
           <div className={styles.ranges} aria-label="Date range">
             {(["7d", "30d"] as const).map((option) => (

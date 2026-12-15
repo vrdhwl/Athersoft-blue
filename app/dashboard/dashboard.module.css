@@ -764,4 +764,147 @@
   .rawDetails summary { align-items: flex-start; flex-direction: column; justify-content: center; gap: 4px; padding-block: 10px; }
   .rawDetails dl { grid-template-columns: 1fr; }
 }
+.accountOverview { display: grid; gap: 14px; }
+.accountIdentity,
+.accountPanel {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(169, 190, 226, .13);
+  border-radius: 17px;
+  background: linear-gradient(150deg, rgba(17, 28, 46, .96), rgba(12, 21, 36, .96));
+  box-shadow: 0 15px 40px rgba(0, 0, 0, .16);
+}
+.accountIdentity {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 24px;
+}
+.accountIdentity > div:first-child > span,
+.accountPanel .cardHead span {
+  color: #a9c5ff;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+.accountIdentity h2 {
+  margin: 8px 0 4px;
+  color: #f0f5ff;
+  font-family: Georgia, serif;
+  font-size: clamp(22px, 3vw, 32px);
+  letter-spacing: -.04em;
+}
+.accountIdentity p {
+  margin: 0;
+  color: #a9b8cf;
+  font-size: 12px;
+}
+.accountMeta { display: grid; justify-items: end; gap: 8px; }
+.accountMeta small { color: #a9b8cf; font-size: 11px; }
+.statusPillWarning {
+  display: inline-flex;
+  border: 1px solid rgba(255, 190, 112, .24);
+  border-radius: 999px;
+  background: rgba(215, 144, 59, .14);
+  color: #ffd098;
+  padding: 5px 9px;
+  font-size: 10px;
+  font-weight: 650;
+}
+.accountInsightGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.accountPanel { min-height: 210px; }
+.accountPanel > .status { margin: 16px; }
+.accountBudget { padding: 20px; }
+.accountBudgetMain {
+  display: grid;
+  gap: 5px;
+  border-bottom: 1px solid rgba(169, 190, 226, .11);
+  padding-bottom: 16px;
+}
+.accountBudgetMain span { color: #9cafca; font-size: 11px; }
+.accountBudgetMain strong {
+  color: #edf4ff;
+  font-family: Georgia, serif;
+  font-size: 26px;
+  letter-spacing: -.04em;
+}
+.accountBudgetMain small { color: #9cafca; font-size: 11px; }
+.accountBudget dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 16px 0 0; }
+.accountBudget dl div { min-width: 0; }
+.accountBudget dt { color: #9cafca; font-size: 10px; }
+.accountBudget dd { margin: 5px 0 0; color: #edf4ff; font-size: 12px; font-weight: 650; }
+.paceNote { margin: 15px 0 0; color: #bbceee; font-size: 11px; line-height: 1.5; }
+.trafficMetrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; margin: 0; padding: 8px 20px 16px; }
+.trafficMetrics div { border-bottom: 1px solid rgba(169, 190, 226, .1); padding: 14px 0; }
+.trafficMetrics dt { color: #9cafca; font-size: 11px; }
+.trafficMetrics dd { margin: 5px 0 0; color: #eff4ff; font-family: Georgia, serif; font-size: 20px; font-variant-numeric: tabular-nums; }
+.campaignInsights { display: grid; }
+.campaignInsightRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px 14px;
+  border-bottom: 1px solid rgba(169, 190, 226, .1);
+  padding: 13px 18px;
+}
+.campaignInsightRow > div { display: grid; gap: 4px; min-width: 0; }
+.campaignInsightRow > div strong { overflow: hidden; color: #edf4ff; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.campaignInsightRow > div small, .campaignInsightRow > small { color: #9cafca; font-size: 10px; }
+.campaignInsightRow > span { color: #cbd8ed; font-size: 11px; white-space: nowrap; }
+.campaignInsightRow > b { color: #b7ceff; font-size: 11px; white-space: nowrap; }
+.campaignInsightRow > small { grid-column: 2 / -1; text-align: right; }
+.deliveryGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.deliveryCard {
+  display: grid;
+  gap: 10px;
+  border: 1px solid rgba(169, 190, 226, .13);
+  border-radius: 15px;
+  background: linear-gradient(150deg, rgba(17, 28, 46, .96), rgba(12, 21, 36, .96));
+  padding: 17px 19px;
+  text-decoration: none;
+  transition: border-color .18s ease, transform .18s ease;
+}
+.deliveryCard:hover { transform: translateY(-2px); border-color: rgba(159, 192, 255, .36); }
+.deliveryCard > span { color: #9cafca; font-size: 11px; font-weight: 600; }
+.deliveryCard > strong { color: #eff4ff; font-family: Georgia, serif; font-size: 28px; }
+.deliveryCard > div { display: flex; flex-wrap: wrap; gap: 12px; }
+.deliveryCard small { display: inline-flex; align-items: center; gap: 7px; color: #a9b8cf; font-size: 10px; }
+.deliveryCard .liveDot { flex: 0 0 auto; }
+.signalList { display: grid; gap: 9px; margin: 0; padding: 16px 24px 20px 42px; }
+.signalList li { color: #f1c994; font-size: 12px; line-height: 1.5; padding-left: 3px; }
+.signalList li::marker { color: #efb86f; }
+.assetSubheading {
+  margin: 20px 0 0;
+  border-top: 1px solid rgba(169, 190, 226, .11);
+  padding-top: 16px;
+  color: #e8effb;
+  font-size: 13px;
+}
+.capabilityGroups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; padding: 14px; }
+.capabilityGroup { min-width: 0; border: 1px solid rgba(169, 190, 226, .11); border-radius: 11px; background: rgba(20, 33, 54, .7); }
+.capabilityGroup summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; padding: 13px 14px; }
+.capabilityGroup summary strong { color: #eaf1ff; font-size: 12px; }
+.capabilityGroup summary span { color: #9cafca; font-size: 10px; white-space: nowrap; }
+.capabilityGroup ul { display: grid; gap: 8px; margin: 0; border-top: 1px solid rgba(169, 190, 226, .1); padding: 12px 14px 14px; list-style: none; }
+.capabilityGroup li { display: grid; gap: 4px; min-width: 0; }
+.capabilityGroup li span { color: #d7e2f5; font-size: 11px; }
+.capabilityGroup code { color: #8092ad; font-size: 9px; overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .accountInsightGrid { grid-template-columns: 1fr; }
+  .deliveryGrid { gap: 10px; }
+  .deliveryCard { padding: 14px; }
+  .campaignInsightRow { grid-template-columns: minmax(0, 1fr) auto; }
+  .campaignInsightRow > span { grid-column: 1; }
+  .campaignInsightRow > b { grid-column: 2; grid-row: 2; }
+  .campaignInsightRow > small { grid-column: 1 / -1; text-align: left; }
+}
+@media (max-width: 560px) {
+  .accountIdentity { align-items: flex-start; flex-direction: column; padding: 19px; }
+  .accountMeta { justify-items: start; }
+  .deliveryGrid { grid-template-columns: 1fr; }
+  .accountBudget dl { grid-template-columns: 1fr 1fr; }
+  .capabilityGroups { grid-template-columns: 1fr; }
+}
 .setup h2 { color: #edf4ff; }

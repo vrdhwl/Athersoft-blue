@@ -295,6 +295,7 @@ export async function GET(request: NextRequest) {
               campaignId: typeof row.campaign_id === "string" ? row.campaign_id : undefined,
               campaignName: typeof row.campaign_name === "string" ? row.campaign_name : undefined,
               objective: typeof row.objective === "string" ? row.objective : undefined,
+              spend: Number(row.spend || 0),
               actionType: result.actionType,
               leads: result.leads,
               reportedLeadActions: result.breakdown,
@@ -474,10 +475,171 @@ export async function GET(request: NextRequest) {
     }
 
     if (section === "account") {
+      const summaryUrl = new URL(`${graphBase}/act_${accountId}/insights`);
+      summaryUrl.searchParams.set(
+        "fields",
+        "spend,impressions,reach,clicks,ctr,cpc,cpm,frequency,unique_clicks,unique_ctr,outbound_clicks,actions,video_play_actions",
+      );
+      summaryUrl.searchParams.set("level", "account");
+      summaryUrl.searchParams.set("date_preset", range === 30 ? "last_30d" : "last_7d");
+
+      const campaignResultsUrl = new URL(`${graphBase}/act_${accountId}/insights`);
+      campaignResultsUrl.searchParams.set(
+        "fields",
+        "campaign_id,campaign_name,objective,spend,actions",
+      );
+      campaignResultsUrl.searchParams.set("level", "campaign");
+      campaignResultsUrl.searchParams.set("date_preset", range === 30 ? "last_30d" : "last_7d");
+
+      const campaignsUrl = new URL(`${graphBase}/act_${accountId}/campaigns`);
+      campaignsUrl.searchParams.set(
+        "fields",
+        "id,name,status,effective_status,objective,daily_budget,lifetime_budget,budget_remaining,start_time,stop_time,issues_info",
+      );
+      const adsetsUrl = new URL(`${graphBase}/act_${accountId}/adsets`);
+      adsetsUrl.searchParams.set(
+        "fields",
+        "id,name,status,effective_status,campaign_id,optimization_goal,billing_event,daily_budget,lifetime_budget,budget_remaining,issues_info",
+      );
+      const adsUrl = new URL(`${graphBase}/act_${accountId}/ads`);
+      adsUrl.searchParams.set(
+        "fields",
+        "id,name,status,effective_status,campaign_id,adset_id,created_time,creative{id,name,title,call_to_action_type}",
+      );
+      const pagesUrl = new URL(`${graphBase}/me/accounts`);
+      pagesUrl.searchParams.set(
+        "fields",
+        "id,name,category,fan_count,followers_count,website,verification_status,instagram_business_account{id,username,name,followers_count,follows_count,media_count,website}",
+      );
+
+      const [
+        summaryResponse,
+        campaignResultsResponse,
+        campaignsResponse,
+        adsetsResponse,
+        adsResponse,
+        pagesResponse,
+        trendResponse,
+      ] = await Promise.all([
+        metaFetch(summaryUrl),
+        metaFetch(campaignResultsUrl),
+        metaFetch(campaignsUrl),
+        metaFetch(adsetsUrl),
+        metaFetch(adsUrl),
+        metaFetch(pagesUrl),
+        metaFetch(insightsUrl),
+      ]);
+      const [
+        summaryPayload,
+        campaignResultsPayload,
+        campaignsPayload,
+        adsetsPayload,
+        adsPayload,
+        pagesPayload,
+        trendPayload,
+      ] = await Promise.all([
+        summaryResponse.json() as Promise<Record<string, unknown> & MetaErrorPayload>,
+        campaignResultsResponse.json() as Promise<Record<string, unknown> & MetaErrorPayload>,
+        campaignsResponse.json() as Promise<Record<string, unknown> & MetaErrorPayload>,
+        adsetsResponse.json() as Promise<Record<string, unknown> & MetaErrorPayload>,
+        adsResponse.json() as Promise<Record<string, unknown> & MetaErrorPayload>,
+        pagesResponse.json() as Promise<Record<string, unknown> & MetaErrorPayload>,
+        trendResponse.json() as Promise<Record<string, unknown> & MetaErrorPayload>,
+      ]);
+      if (!summaryResponse.ok) {
+        return NextResponse.json(
+          { configured: true, error: summaryPayload.error?.message || "Meta account insights request failed" },
+          { status: 502 },
+        );
+      }
+
+      const summaryRows = Array.isArray(summaryPayload.data)
+        ? (summaryPayload.data as Array<Record<string, unknown>>)
+        : [];
+      const summary = summaryRows[0] || {};
+      const sumActionValues = (rows: Array<Record<string, unknown>>, key: string) =>
+        rows.reduce((total, row) => {
+          if (!Array.isArray(row[key])) return total;
+          return total + (row[key] as Array<Record<string, unknown>>).reduce((actionTotal, action) => {
+            const value = Number(action.value || 0);
+            return actionTotal + (Number.isFinite(value) ? value : 0);
+          }, 0);
+        }, 0);
+      const campaignResultRows = Array.isArray(campaignResultsPayload.data)
+        ? (campaignResultsPayload.data as Array<Record<string, unknown>>)
+        : [];
+      const leadBreakdown = campaignResultsResponse.ok
+        ? campaignResultRows.map((row) => {
+            const result = getLeadResults([row]);
+            return {
+              campaignId: typeof row.campaign_id === "string" ? row.campaign_id : undefined,
+              campaignName: typeof row.campaign_name === "string" ? row.campaign_name : undefined,
+              objective: typeof row.objective === "string" ? row.objective : undefined,
+              actionType: result.actionType,
+              leads: result.leads,
+              reportedLeadActions: result.breakdown,
+            };
+          })
+        : [];
+      const leads = campaignResultsResponse.ok
+        ? leadBreakdown.reduce((total, campaign) => total + campaign.leads, 0)
+        : getLeadResults(summaryRows).leads;
+      const spend = Number(summary.spend || 0);
+      const impressions = Number(summary.impressions || 0);
+      const clicks = Number(summary.clicks || 0);
+      const trendRows = Array.isArray(trendPayload.data)
+        ? (trendPayload.data as Array<Record<string, unknown>>)
+        : [];
+      const objectRows = (payload: Record<string, unknown>) =>
+        Array.isArray(payload.data) ? payload.data : [];
+      const pageRows = objectRows(pagesPayload).map((page) => {
+        const pageData = page as Record<string, unknown>;
+        return {
+          id: pageData.id,
+          name: pageData.name,
+          category: pageData.category,
+          fan_count: pageData.fan_count,
+          followers_count: pageData.followers_count,
+          website: pageData.website,
+          verification_status: pageData.verification_status,
+          instagram: pageData.instagram_business_account,
+        };
+      });
+
       return NextResponse.json({
         configured: true,
         account: normalizedAccount,
         range,
+        totals: {
+          spend,
+          impressions,
+          reach: Number(summary.reach || 0),
+          clicks,
+          leads,
+          costPerLead: leads > 0 ? spend / leads : 0,
+          ctr: Number(summary.ctr || 0),
+          cpc: Number(summary.cpc || 0),
+          cpm: Number(summary.cpm || 0),
+          frequency: Number(summary.frequency || 0),
+          uniqueClicks: Number(summary.unique_clicks || 0),
+          uniqueCtr: Number(summary.unique_ctr || 0),
+          outboundClicks: sumActionValues(summaryRows, "outbound_clicks"),
+          videoPlays: sumActionValues(summaryRows, "video_play_actions"),
+        },
+        days: trendRows,
+        campaigns: objectRows(campaignsPayload),
+        adsets: objectRows(adsetsPayload),
+        ads: objectRows(adsPayload),
+        pages: pageRows,
+        leadBreakdown,
+        warnings: {
+          campaignResults: campaignResultsResponse.ok ? undefined : campaignResultsPayload.error?.message,
+          campaigns: campaignsResponse.ok ? undefined : campaignsPayload.error?.message,
+          adsets: adsetsResponse.ok ? undefined : adsetsPayload.error?.message,
+          ads: adsResponse.ok ? undefined : adsPayload.error?.message,
+          pages: pagesResponse.ok ? undefined : pagesPayload.error?.message,
+          dailyTrend: trendResponse.ok ? undefined : trendPayload.error?.message,
+        },
       });
     }
 

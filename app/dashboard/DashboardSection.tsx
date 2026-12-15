@@ -10,11 +10,40 @@ type SectionResponse = {
   message?: string;
   error?: string;
   account?: Record<string, unknown>;
+  totals?: {
+    spend: number;
+    impressions: number;
+    reach: number;
+    clicks: number;
+    leads: number;
+    costPerLead: number;
+    ctr: number;
+    cpc: number;
+    cpm: number;
+    frequency: number;
+    uniqueClicks: number;
+    uniqueCtr: number;
+    outboundClicks: number;
+    videoPlays: number;
+  };
+  days?: Array<{ date_start?: string; spend?: string }>;
   objects?: Array<Record<string, unknown>>;
   insights?: Array<Record<string, unknown>>;
+  campaigns?: Array<Record<string, unknown>>;
+  adsets?: Array<Record<string, unknown>>;
+  ads?: Array<Record<string, unknown>>;
+  leadBreakdown?: Array<{
+    campaignId?: string;
+    campaignName?: string;
+    objective?: string;
+    spend: number;
+    actionType?: string | null;
+    leads: number;
+  }>;
   pages?: Array<Record<string, unknown>>;
   forms?: Array<Record<string, unknown>>;
   setup?: string;
+  warnings?: Record<string, string | undefined>;
 };
 
 const sectionLabels: Record<string, string> = {
@@ -36,6 +65,43 @@ function display(value: unknown) {
 function number(value: unknown) {
   const numeric = Number(value || 0);
   return new Intl.NumberFormat("en-IN", { maximumFractionDigits: 2 }).format(numeric);
+}
+
+function currency(value: unknown, code = "INR") {
+  const numeric = Number(value || 0);
+  return new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: code,
+    maximumFractionDigits: 0,
+  }).format(Number.isFinite(numeric) ? numeric : 0);
+}
+
+function capabilityCategory(flag: string) {
+  if (/INSTAGRAM|IG_/.test(flag)) return "Instagram";
+  if (/VIDEO|REELS|STORY|FEED|PLACEMENT|EXPLORE|MARKETPLACE|INSTREAM/.test(flag)) return "Placements & formats";
+  if (/LEAD|MESSENGER|WHATSAPP|CONVERSATION|CALL/.test(flag)) return "Leads & messaging";
+  if (/CONVERSION|EVENT|OPTIMIZATION|BIDDING|OBJECTIVE|PURCHASE|APP_/.test(flag)) return "Optimization & measurement";
+  if (/BUDGET|BILLING|PAYMENT|SPEND|ACCOUNT|TRUST_TIER|REQUIREMENTS/.test(flag)) return "Account & billing";
+  return "Other features";
+}
+
+function capabilityLabel(flag: string) {
+  const prefix = /^(CAN_USE|CAN_SEE|CAN_CREATE|ENABLE|ALLOW|HAS|IS_IN)_?/.exec(flag)?.[1];
+  const description = flag
+    .replace(/^(CAN_USE|CAN_SEE|CAN_CREATE|ENABLE|ALLOW|HAS|IS_IN)_?/, "")
+    .replace(/^ADS_/, "")
+    .replaceAll("_", " ")
+    .toLowerCase();
+  const lead = {
+    CAN_USE: "Can use",
+    CAN_SEE: "Can access",
+    CAN_CREATE: "Can create",
+    ENABLE: "Enabled",
+    ALLOW: "Allowed",
+    HAS: "Has",
+    IS_IN: "Included in",
+  }[prefix || ""];
+  return `${lead || "Available"} ${description}`;
 }
 
 
@@ -77,6 +143,71 @@ export default function DashboardSection({ section }: { section: string }) {
 
   const isObjects = ["campaigns", "adsets", "ads"].includes(section);
   const accountName = display(data?.account?.name || "Meta Ads");
+  const currencyCode = String(data?.account?.currency || "INR");
+  const accountTotals = data?.totals;
+  const accountCapabilities = Array.isArray(data?.account?.capabilities)
+    ? data.account.capabilities.filter((flag): flag is string => typeof flag === "string")
+    : [];
+  const capabilityGroups = accountCapabilities.reduce<Record<string, string[]>>((groups, flag) => {
+    const category = capabilityCategory(flag);
+    (groups[category] ||= []).push(flag);
+    return groups;
+  }, {});
+  const deliveryCounts = (items: Array<Record<string, unknown>> = []) => {
+    const counts = { active: 0, paused: 0, other: 0 };
+    for (const item of items) {
+      const status = String(item.effective_status || item.status || "").toUpperCase();
+      if (status === "ACTIVE") counts.active += 1;
+      else if (status === "PAUSED") counts.paused += 1;
+      else counts.other += 1;
+    }
+    return counts;
+  };
+  const accountCollections = [
+    { label: "Campaigns", href: "/dashboard/campaigns", items: data?.campaigns || [] },
+    { label: "Ad sets", href: "/dashboard/adsets", items: data?.adsets || [] },
+    { label: "Ads", href: "/dashboard/ads", items: data?.ads || [] },
+  ].map((collection) => ({
+    ...collection,
+    counts: deliveryCounts(collection.items),
+  }));
+  const accountDays = data?.days || [];
+  const maxDailySpend = Math.max(...accountDays.map((day) => Number(day.spend || 0)), 1);
+  const spendPoints = accountDays
+    .map((day, index) => {
+      const x = (index / Math.max(accountDays.length - 1, 1)) * 100;
+      const y = 86 - (Number(day.spend || 0) / maxDailySpend) * 68;
+      return `${x},${y}`;
+    })
+    .join(" ");
+  const rawSpendCap = Number(data?.account?.spend_cap || 0);
+  const lifetimeSpent = Number(data?.account?.amount_spent || 0);
+  const capRemaining = Math.max(0, rawSpendCap - lifetimeSpent);
+  const dailyPace = (accountTotals?.spend || 0) / (range === "30d" ? 30 : 7);
+  const estimatedDaysToCap = dailyPace > 0 && rawSpendCap > 0 ? capRemaining / dailyPace : null;
+  const activeAds = accountCollections[2].counts.active;
+  const deliveryIssues = [...(data?.campaigns || []), ...(data?.adsets || [])].reduce(
+    (count, item) => count + (Array.isArray(item.issues_info) ? item.issues_info.length : 0),
+    0,
+  );
+  const accountSignals = [
+    ...(Number(data?.account?.account_status) !== 1
+      ? ["Meta reports a non-active account status. Check delivery and billing in Ads Manager."]
+      : []),
+    ...(rawSpendCap > 0 && capRemaining <= dailyPace * 3 && dailyPace > 0
+      ? [`About ${number(estimatedDaysToCap)} days of account spending limit remain at the selected-period pace.`]
+      : []),
+    ...(activeAds === 0 && (data?.ads?.length || 0) > 0
+      ? ["No ads are currently marked active."]
+      : []),
+    ...(deliveryIssues > 0
+      ? [`Meta returned ${deliveryIssues} delivery issue${deliveryIssues === 1 ? "" : "s"} across campaigns and ad sets.`]
+      : []),
+    ...((accountTotals?.spend || 0) > 0 && (accountTotals?.clicks || 0) === 0
+      ? ["Ads spent money in this period but recorded no clicks."]
+      : []),
+    ...Object.values(data?.warnings || {}).filter((warning): warning is string => Boolean(warning)),
+  ];
 
   return (
     <main className={styles.shell}>
@@ -107,7 +238,7 @@ export default function DashboardSection({ section }: { section: string }) {
             <p>Business dashboard</p>
             <h1>{sectionLabels[section]}</h1>
           </div>
-          {section !== "social" && section !== "account" && (
+          {section !== "social" && (
             <div className={styles.ranges} aria-label="Date range">
               {(["7d", "30d"] as const).map((option) => (
                 <button
@@ -147,16 +278,168 @@ export default function DashboardSection({ section }: { section: string }) {
             <p>{data.error}</p>
           </section>
         ) : section === "account" ? (
-          <section className={styles.detailCard}>
-            <dl className={styles.detailGrid}>
-              {Object.entries(data?.account || {}).map(([key, value]) => (
-                <div key={key}>
-                  <dt>{key.replaceAll("_", " ")}</dt>
-                  <dd>{display(value)}</dd>
+          <div className={styles.accountOverview}>
+            <section className={styles.accountIdentity}>
+              <div>
+                <span>Business ad account</span>
+                <h2>{display(data?.account?.business_name || data?.account?.name)}</h2>
+                <p>{display(data?.account?.name)} · ID {display(data?.account?.id)}</p>
+              </div>
+              <div className={styles.accountMeta}>
+                <span className={Number(data?.account?.account_status) === 1 ? styles.statusPill : styles.statusPillWarning}>
+                  {Number(data?.account?.account_status) === 1 ? "Account active" : `Status ${display(data?.account?.account_status)}`}
+                </span>
+                <small>{display(data?.account?.currency)} · {display(data?.account?.timezone_name)}</small>
+              </div>
+            </section>
+
+            <section className={styles.metrics} aria-label="Account performance for selected period">
+              <article><span>Ad spend</span><strong>{currency(accountTotals?.spend, currencyCode)}</strong><small>Selected period</small></article>
+              <article><span>Leads</span><strong>{number(accountTotals?.leads)}</strong><small>Campaign results</small></article>
+              <article><span>Cost / lead</span><strong>{currency(accountTotals?.costPerLead, currencyCode)}</strong><small>Blended rate</small></article>
+              <article><span>Reach</span><strong>{number(accountTotals?.reach)}</strong><small>People reached</small></article>
+              <article><span>Impressions</span><strong>{number(accountTotals?.impressions)}</strong><small>{number(accountTotals?.frequency)} avg. frequency</small></article>
+              <article><span>Clicks</span><strong>{number(accountTotals?.clicks)}</strong><small>{number(accountTotals?.ctr)}% CTR · {currency(accountTotals?.cpc, currencyCode)} CPC</small></article>
+            </section>
+
+            <section className={styles.accountInsightGrid}>
+              <article className={styles.accountPanel}>
+                <div className={styles.cardHead}>
+                  <div><span>Spend trend</span><strong>{currency(accountTotals?.spend, currencyCode)}</strong></div>
+                  <small>Daily · {range === "7d" ? "7 days" : "30 days"}</small>
                 </div>
+                {accountDays.length ? (
+                  <div className={styles.lineChart}>
+                    <svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Account daily spend trend">
+                      <line x1="0" x2="100" y1="25" y2="25" />
+                      <line x1="0" x2="100" y1="50" y2="50" />
+                      <line x1="0" x2="100" y1="75" y2="75" />
+                      <polyline points={spendPoints} />
+                    </svg>
+                    <div className={styles.chartDates}>
+                      {accountDays.filter((_, index) => index === 0 || index === accountDays.length - 1).map((day) => (
+                        <small key={day.date_start}>{day.date_start?.slice(5) || ""}</small>
+                      ))}
+                    </div>
+                  </div>
+                ) : <p className={styles.status}>No daily spend recorded in this period.</p>}
+              </article>
+
+              <article className={styles.accountPanel}>
+                <div className={styles.cardHead}><div><span>Spend capacity</span><strong>Account limit &amp; billing</strong></div></div>
+                <div className={styles.accountBudget}>
+                  <div className={styles.accountBudgetMain}>
+                    <span>Remaining account limit</span>
+                    <strong>{rawSpendCap > 0 ? currency(capRemaining, currencyCode) : "No limit set"}</strong>
+                    <small>{rawSpendCap > 0 ? `${currency(lifetimeSpent, currencyCode)} of ${currency(rawSpendCap, currencyCode)} used` : "Meta does not report an account spending limit."}</small>
+                  </div>
+                  <dl>
+                    <div><dt>Account balance</dt><dd>{currency(data?.account?.balance, currencyCode)}</dd></div>
+                    <div><dt>Minimum daily budget</dt><dd>{currency(Number(data?.account?.min_daily_budget || 0), currencyCode)}</dd></div>
+                    <div><dt>Selected-period CPM</dt><dd>{currency(accountTotals?.cpm, currencyCode)}</dd></div>
+                  </dl>
+                  {estimatedDaysToCap !== null && rawSpendCap > 0 && (
+                    <p className={styles.paceNote}>At {currency(dailyPace, currencyCode)} average daily spend, the remaining limit lasts about {number(estimatedDaysToCap)} days.</p>
+                  )}
+                </div>
+              </article>
+            </section>
+
+            <section className={styles.accountInsightGrid}>
+              <article className={styles.accountPanel}>
+                <div className={styles.cardHead}><div><span>Traffic quality</span><strong>Clicks beyond the headline count</strong></div></div>
+                <dl className={styles.trafficMetrics}>
+                  <div><dt>Unique clicks</dt><dd>{number(accountTotals?.uniqueClicks)}</dd></div>
+                  <div><dt>Outbound clicks</dt><dd>{number(accountTotals?.outboundClicks)}</dd></div>
+                  <div><dt>Unique CTR</dt><dd>{number(accountTotals?.uniqueCtr)}%</dd></div>
+                  <div><dt>Video plays</dt><dd>{number(accountTotals?.videoPlays)}</dd></div>
+                </dl>
+              </article>
+              <article className={styles.accountPanel}>
+                <div className={styles.cardHead}>
+                  <div><span>Campaign results</span><strong>Spend and leads by campaign</strong></div>
+                  <Link href="/dashboard/campaigns">Campaign details</Link>
+                </div>
+                <div className={styles.campaignInsights}>
+                  {(data?.leadBreakdown || []).map((campaign) => (
+                    <div className={styles.campaignInsightRow} key={campaign.campaignId || campaign.campaignName}>
+                      <div><strong>{display(campaign.campaignName)}</strong><small>{display(campaign.objective)} · {display(campaign.actionType || "No lead action")}</small></div>
+                      <span>{currency(campaign.spend, currencyCode)} spend</span>
+                      <b>{number(campaign.leads)} leads</b>
+                      <small>{currency(campaign.leads > 0 ? campaign.spend / campaign.leads : 0, currencyCode)} / lead</small>
+                    </div>
+                  ))}
+                  {!(data?.leadBreakdown || []).length && <p className={styles.status}>No campaign-level results were returned for this period.</p>}
+                </div>
+              </article>
+            </section>
+
+            <section className={styles.deliveryGrid} aria-label="Ad delivery status">
+              {accountCollections.map((collection) => (
+                <Link className={styles.deliveryCard} href={collection.href} key={collection.label}>
+                  <span>{collection.label}</span>
+                  <strong>{collection.items.length}</strong>
+                  <div><small><i className={styles.liveDot} />{collection.counts.active} active</small><small>{collection.counts.paused} paused</small></div>
+                </Link>
               ))}
-            </dl>
-          </section>
+            </section>
+
+            {accountSignals.length > 0 && (
+              <section className={styles.accountPanel}>
+                <div className={styles.cardHead}><div><span>Account signals</span><strong>Items to review</strong></div></div>
+                <ul className={styles.signalList}>
+                  {accountSignals.map((signal, index) => <li key={`${index}-${signal}`}>{signal}</li>)}
+                </ul>
+              </section>
+            )}
+
+            <section className={styles.socialGrid}>
+              {(data?.pages || []).map((page) => {
+                const instagram = page.instagram as Record<string, unknown> | undefined;
+                return (
+                  <article className={styles.socialCard} key={String(page.id)}>
+                    <span>Connected business asset</span>
+                    <h2>{display(page.name)}</h2>
+                    <dl>
+                      <div><dt>Page category</dt><dd>{display(page.category)}</dd></div>
+                      <div><dt>Verification</dt><dd>{display(page.verification_status)}</dd></div>
+                      <div><dt>Followers</dt><dd>{number(page.followers_count || page.fan_count)}</dd></div>
+                      <div><dt>Website</dt><dd>{display(page.website)}</dd></div>
+                    </dl>
+                    {instagram && (
+                      <>
+                        <h3 className={styles.assetSubheading}>Instagram · @{display(instagram.username)}</h3>
+                        <dl>
+                          <div><dt>Followers</dt><dd>{number(instagram.followers_count)}</dd></div>
+                          <div><dt>Published media</dt><dd>{number(instagram.media_count)}</dd></div>
+                          <div><dt>Following</dt><dd>{number(instagram.follows_count)}</dd></div>
+                          <div><dt>Website</dt><dd>{display(instagram.website)}</dd></div>
+                        </dl>
+                      </>
+                    )}
+                  </article>
+                );
+              })}
+              {!(data?.pages || []).length && (
+                <article className={styles.socialCard}><span>Connected business asset</span><h2>No Page assets returned.</h2></article>
+              )}
+            </section>
+
+            <section className={styles.accountPanel}>
+              <div className={styles.cardHead}>
+                <div><span>Meta account features</span><strong>{accountCapabilities.length} available capabilities</strong></div>
+              </div>
+              <div className={styles.capabilityGroups}>
+                {Object.entries(capabilityGroups).map(([category, flags]) => (
+                  <details className={styles.capabilityGroup} key={category}>
+                    <summary><strong>{category}</strong><span>{flags.length} features</span></summary>
+                    <ul>{flags.map((flag) => <li key={flag}><span>{capabilityLabel(flag)}</span><code>{flag}</code></li>)}</ul>
+                  </details>
+                ))}
+                {!accountCapabilities.length && <p className={styles.status}>Meta did not return account capabilities.</p>}
+              </div>
+            </section>
+          </div>
         ) : section === "social" ? (
           <section className={styles.socialGrid}>
             {(data?.pages || []).map((page) => {
