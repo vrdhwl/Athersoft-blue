@@ -12,13 +12,14 @@ type MetaDay = {
   clicks?: string;
   reach?: string;
   ctr?: string;
+  actions?: Array<{ action_type?: string; value?: string }>;
 };
 
 type MetaResponse = {
   configured?: boolean;
   message?: string;
   error?: string;
-  account?: { name?: string; currency?: string };
+  account?: { name?: string; currency?: string; account_status?: number | string };
   totals?: {
     spend: number;
     impressions: number;
@@ -30,6 +31,17 @@ type MetaResponse = {
   };
   days?: MetaDay[];
 };
+
+const navSections = [
+  ["Overview", "/dashboard"],
+  ["Campaigns", "/dashboard/campaigns"],
+  ["Ad sets", "/dashboard/adsets"],
+  ["Ads", "/dashboard/ads"],
+  ["Audience", "/dashboard/audience"],
+  ["Social", "/dashboard/social"],
+  ["Leads", "/dashboard/leads"],
+  ["Account", "/dashboard/account"],
+] as const;
 
 function number(value: number) {
   return new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 }).format(value);
@@ -43,7 +55,7 @@ function currency(value: number, code = "INR") {
   }).format(value);
 }
 
-// Dashboard data and controls live here; Meta secrets are never included in this client bundle.
+// Dashboard overview: live Meta KPIs, spend trend, and a compact operational queue.
 export default function DashboardClient() {
   const router = useRouter();
   const [range, setRange] = useState<"7d" | "30d">("7d");
@@ -64,13 +76,9 @@ export default function DashboardClient() {
       })
       .catch(() =>
         active &&
-        setData({
-          configured: true,
-          error: "Could not load Meta performance data.",
-        }),
+        setData({ configured: true, error: "Could not load Meta performance data." }),
       )
       .finally(() => active && setLoading(false));
-
     return () => {
       active = false;
     };
@@ -95,124 +103,158 @@ export default function DashboardClient() {
     .join(" ");
 
   return (
-    <main className={styles.page}>
-      <header className={styles.header}>
-        <Link className={styles.brand} href="/" aria-label="Athersoft home">Athersoft</Link>
-        <nav aria-label="Dashboard navigation">
-          <Link className={styles.activeNav} href="/dashboard">Overview</Link>
-          <Link href="/dashboard/campaigns">Campaigns</Link>
-          <Link href="/dashboard/adsets">Ad sets</Link>
-          <Link href="/dashboard/ads">Ads</Link>
-          <Link href="/dashboard/audience">Audience</Link>
-          <Link href="/dashboard/social">Social</Link>
-          <Link href="/dashboard/leads">Leads</Link>
-          <Link href="/dashboard/account">Account</Link>
+    <main className={styles.shell}>
+      <aside className={styles.sidebar}>
+        <Link className={styles.brandMark} href="/" aria-label="Athersoft home">
+          <span>A</span>
+          <div><strong>Athersoft</strong><small>Business workspace</small></div>
+        </Link>
+
+        <nav className={styles.sideNav} aria-label="Meta dashboard navigation">
+          <p>SELL</p>
+          {navSections.slice(0, 5).map(([label, href]) => (
+            <Link key={href} href={href} className={label === "Overview" ? styles.sideActive : ""}>
+              <i aria-hidden="true" />
+              {label}
+            </Link>
+          ))}
+          <p>OPERATE</p>
+          {navSections.slice(5).map(([label, href]) => (
+            <Link key={href} href={href}>
+              <i aria-hidden="true" />
+              {label}
+            </Link>
+          ))}
         </nav>
-        <button type="button" onClick={logout} disabled={loggingOut}>
-          {loggingOut ? "Signing out…" : "Sign out"}
-        </button>
-      </header>
 
-      <div className={styles.content}>
-        <section className={styles.titleRow}>
+        <div className={styles.profile}>
+          <span>AS</span>
+          <div><strong>Athersoft</strong><small>Administrator</small></div>
+          <button type="button" onClick={logout} disabled={loggingOut} aria-label="Sign out">↗</button>
+        </div>
+      </aside>
+
+      <section className={styles.workspace}>
+        <header className={styles.topbar}>
           <div>
-            <p>Business dashboard</p>
-            <h1>{data?.account?.name || "Meta Ads"}</h1>
+            <strong>Meta Ads</strong>
+            <span>/</span>
+            <small>Performance center</small>
           </div>
-          <div className={styles.ranges} aria-label="Date range">
-            {(["7d", "30d"] as const).map((option) => (
-              <button
-                type="button"
-                key={option}
-                data-active={range === option}
-                onClick={() => {
-                  setLoading(true);
-                  setRange(option);
-                }}
-              >
-                {option === "7d" ? "Last 7 days" : "Last 30 days"}
-              </button>
-            ))}
+          <div className={styles.topActions}>
+            <button type="button" aria-label="Search">⌕ <span>Search</span><kbd>⌘K</kbd></button>
+            <i aria-label="Live connection" />
+            <button type="button" aria-label="Notifications">◉</button>
+            <Link href="/dashboard/campaigns">Open Meta view</Link>
           </div>
-        </section>
+        </header>
 
-        {loading ? (
-          <p className={styles.status}>Loading performance…</p>
-        ) : data?.configured === false ? (
-          <section className={styles.setup}>
-            <span>Meta connection</span>
-            <h2>One setup step remains.</h2>
-            <p>{data.message}</p>
-            <code>META_ACCESS_TOKEN · META_AD_ACCOUNT_ID</code>
-          </section>
-        ) : data?.error ? (
-          <section className={styles.setup}>
-            {/* Keep internal Meta details hidden while showing a clear recovery message. */}
-            <span>Meta connection</span>
-            <h2>Couldn&apos;t refresh this view.</h2>
-            <p>{data.error}</p>
-          </section>
-        ) : (
-          <>
-            <section className={styles.metrics} aria-label="Meta Ads totals">
-              <article>
-                <span>Spend</span>
-                <strong>{totals ? currency(totals.spend, currencyCode) : "—"}</strong>
-                <small>Across selected period</small>
-              </article>
-              <article>
-                <span>Results</span>
-                <strong>{totals ? number(totals.clicks) : "—"}</strong>
-                <small>Link clicks</small>
-              </article>
-              <article>
-                <span>Reach</span>
-                <strong>{totals ? number(totals.reach) : "—"}</strong>
-                <small>Unique people</small>
-              </article>
-              <article>
-                <span>CTR</span>
-                <strong>{totals ? `${totals.ctr.toFixed(2)}%` : "—"}</strong>
-                <small>Click-through rate</small>
-              </article>
-            </section>
-
-            <section className={styles.chartCard}>
-              <div className={styles.chartHead}>
-                <div>
-                  <span>Daily spend</span>
-                  <strong>{totals ? currency(totals.spend, currencyCode) : "—"}</strong>
-                </div>
-                <small>Data refreshes from Meta when this view opens</small>
-              </div>
-              {chartValues.length ? (
-                <svg
-                  className={styles.chart}
-                  viewBox="0 0 100 100"
-                  preserveAspectRatio="none"
-                  role="img"
-                  aria-label="Daily advertising spend chart"
+        <div className={styles.content}>
+          <section className={styles.greeting}>
+            <div>
+              <p>{new Date().toLocaleDateString("en-IN", { weekday: "long", day: "2-digit", month: "short" })}</p>
+              <h1>Good <span>{new Date().getHours() < 12 ? "morning" : new Date().getHours() < 18 ? "afternoon" : "evening"}</span>.</h1>
+              <small>Here is what is happening across the connected account.</small>
+            </div>
+            <div className={styles.ranges} aria-label="Date range">
+              {(["7d", "30d"] as const).map((option) => (
+                <button
+                  type="button"
+                  key={option}
+                  data-active={range === option}
+                  onClick={() => {
+                    setLoading(true);
+                    setRange(option);
+                  }}
                 >
-                  <line x1="0" x2="100" y1="25" y2="25" />
-                  <line x1="0" x2="100" y1="50" y2="50" />
-                  <line x1="0" x2="100" y1="75" y2="75" />
-                  <polyline points={chartPoints} />
-                  {chartValues.map((value, index) => (
-                    <circle
-                      key={`${days[index]?.date_start}-${index}`}
-                      cx={(index / Math.max(chartValues.length - 1, 1)) * 100}
-                      cy={88 - (value / chartMax) * 76}
-                      r="1.4"
-                    />
-                  ))}
-                </svg>
-              ) : (
-                <p className={styles.status}>No daily activity in this range.</p>
-              )}
+                  {option === "7d" ? "Last 7 days" : "Last 30 days"}
+                </button>
+              ))}
+            </div>
+          </section>
+
+          {loading ? (
+            <p className={styles.status}>Loading performance…</p>
+          ) : data?.configured === false ? (
+            <section className={styles.setup}>
+              <span>Meta connection</span>
+              <h2>One setup step remains.</h2>
+              <p>{data.message}</p>
             </section>
-          </>
-        )}
-      </div>
+          ) : data?.error ? (
+            <section className={styles.setup}>
+              <span>Meta connection</span>
+              <h2>Couldn&apos;t refresh this view.</h2>
+              <p>{data.error}</p>
+            </section>
+          ) : (
+            <>
+              <section className={styles.metrics} aria-label="Meta Ads totals">
+                <article>
+                  <div><span>Ad spend</span><small>Selected period</small></div>
+                  <strong>{totals ? currency(totals.spend, currencyCode) : "—"}</strong>
+                  <svg viewBox="0 0 160 34" aria-hidden="true"><path d="M1 26 C25 22 42 26 61 18 S96 13 110 15 S137 6 159 8" /></svg>
+                </article>
+                <article>
+                  <div><span>Results</span><small>Link clicks</small></div>
+                  <strong>{totals ? number(totals.clicks) : "—"}</strong>
+                  <svg viewBox="0 0 160 34" aria-hidden="true"><path d="M1 23 C22 20 39 23 58 16 S89 14 105 10 S137 13 159 5" /></svg>
+                </article>
+                <article>
+                  <div><span>Reach</span><small>Unique people</small></div>
+                  <strong>{totals ? number(totals.reach) : "—"}</strong>
+                  <svg viewBox="0 0 160 34" aria-hidden="true"><path d="M1 26 C24 23 44 20 62 21 S89 14 108 16 S138 8 159 11" /></svg>
+                </article>
+                <article>
+                  <div><span>CTR</span><small>Click-through rate</small></div>
+                  <strong>{totals ? `${totals.ctr.toFixed(2)}%` : "—"}</strong>
+                  <svg viewBox="0 0 160 34" aria-hidden="true"><path d="M1 24 C20 28 38 17 58 19 S87 10 109 13 S141 7 159 9" /></svg>
+                </article>
+                <article>
+                  <div><span>CPC</span><small>Cost per click</small></div>
+                  <strong>{totals ? currency(totals.cpc, currencyCode) : "—"}</strong>
+                  <svg viewBox="0 0 160 34" aria-hidden="true"><path d="M1 14 C24 10 44 18 63 13 S91 19 109 11 S137 13 159 7" /></svg>
+                </article>
+              </section>
+
+              <section className={styles.operations}>
+                <article className={styles.queue}>
+                  <div className={styles.panelHead}>
+                    <div><span>Needs attention</span><small>Account signals</small></div>
+                    <div><button type="button" className={styles.queueFilter}>All</button><button type="button">Delivery</button></div>
+                  </div>
+                  <div className={styles.notice}>
+                    <div className={styles.noticeIcon}>i</div>
+                    <div>
+                      <span>Meta connection</span>
+                      <h2>{data?.account?.name || "Connected account"}</h2>
+                      <p>Performance data refreshed for the selected period.</p>
+                    </div>
+                    <Link href="/dashboard/campaigns">Review</Link>
+                  </div>
+                </article>
+
+                <article className={styles.chartCard}>
+                  <div className={styles.chartHead}>
+                    <div><span>Daily spend</span><strong>{totals ? currency(totals.spend, currencyCode) : "—"}</strong></div>
+                    <small>Across selected period</small>
+                  </div>
+                  {chartValues.length ? (
+                    <svg className={styles.chart} viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Daily spend chart">
+                      <line x1="0" x2="100" y1="25" y2="25" />
+                      <line x1="0" x2="100" y1="50" y2="50" />
+                      <line x1="0" x2="100" y1="75" y2="75" />
+                      <polyline points={chartPoints} />
+                    </svg>
+                  ) : (
+                    <p className={styles.status}>No daily activity in this range.</p>
+                  )}
+                </article>
+              </section>
+            </>
+          )}
+        </div>
+      </section>
     </main>
   );
 }

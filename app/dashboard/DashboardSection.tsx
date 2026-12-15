@@ -14,6 +14,7 @@ type SectionResponse = {
   insights?: Array<Record<string, unknown>>;
   pages?: Array<Record<string, unknown>>;
   forms?: Array<Record<string, unknown>>;
+  setup?: string;
 };
 
 const sectionLabels: Record<string, string> = {
@@ -77,26 +78,44 @@ export default function DashboardSection({ section }: { section: string }) {
   const accountName = display(data?.account?.name || "Meta Ads");
 
   return (
-    <main className={styles.page}>
-      <header className={styles.header}>
-        <Link className={styles.brand} href="/" aria-label="Athersoft home">Athersoft</Link>
-        <nav aria-label="Dashboard navigation">
-          <Link href="/dashboard">Overview</Link>
-          <Link className={section === "campaigns" ? styles.activeNav : ""} href="/dashboard/campaigns">Campaigns</Link>
-          <Link className={section === "adsets" ? styles.activeNav : ""} href="/dashboard/adsets">Ad sets</Link>
-          <Link className={section === "ads" ? styles.activeNav : ""} href="/dashboard/ads">Ads</Link>
-          <Link className={section === "audience" ? styles.activeNav : ""} href="/dashboard/audience">Audience</Link>
-          <Link className={section === "social" ? styles.activeNav : ""} href="/dashboard/social">Social</Link>
-          <Link className={section === "leads" ? styles.activeNav : ""} href="/dashboard/leads">Leads</Link>
-          <Link className={section === "account" ? styles.activeNav : ""} href="/dashboard/account">Account</Link>
+    <main className={styles.shell}>
+      <aside className={styles.sidebar}>
+        <Link className={styles.brandMark} href="/" aria-label="Athersoft home">
+          <span>A</span>
+          <div><strong>Athersoft</strong><small>Business workspace</small></div>
+        </Link>
+        <nav className={styles.sideNav} aria-label="Meta dashboard navigation">
+          <p>SELL</p>
+          <Link href="/dashboard" className={section === "overview" ? styles.sideActive : ""}><i aria-hidden="true" />Overview</Link>
+          <Link href="/dashboard/campaigns" className={section === "campaigns" ? styles.sideActive : ""}><i aria-hidden="true" />Campaigns</Link>
+          <Link href="/dashboard/adsets" className={section === "adsets" ? styles.sideActive : ""}><i aria-hidden="true" />Ad sets</Link>
+          <Link href="/dashboard/ads" className={section === "ads" ? styles.sideActive : ""}><i aria-hidden="true" />Ads</Link>
+          <Link href="/dashboard/audience" className={section === "audience" ? styles.sideActive : ""}><i aria-hidden="true" />Audience</Link>
+          <p>OPERATE</p>
+          <Link href="/dashboard/social" className={section === "social" ? styles.sideActive : ""}><i aria-hidden="true" />Social</Link>
+          <Link href="/dashboard/leads" className={section === "leads" ? styles.sideActive : ""}><i aria-hidden="true" />Leads</Link>
+          <Link href="/dashboard/account" className={section === "account" ? styles.sideActive : ""}><i aria-hidden="true" />Account</Link>
         </nav>
-        <button type="button" onClick={logout} disabled={loggingOut}>
-          {loggingOut ? "Signing out…" : "Sign out"}
-        </button>
-      </header>
+        <div className={styles.profile}>
+          <span>AS</span>
+          <div><strong>Athersoft</strong><small>Administrator</small></div>
+          <button type="button" onClick={logout} disabled={loggingOut} aria-label="Sign out">↗</button>
+        </div>
+      </aside>
 
-      <div className={styles.content}>
-        <section className={styles.titleRow}>
+      <section className={styles.workspace}>
+        <header className={styles.topbar}>
+          <div><strong>{sectionLabels[section]}</strong><span>/</span><small>Meta reporting</small></div>
+          <div className={styles.topActions}>
+            <button type="button" aria-label="Search">⌕ <span>Search</span><kbd>⌘K</kbd></button>
+            <i aria-label="Live connection" />
+            <button type="button" aria-label="Notifications">◉</button>
+            <Link href="/dashboard">Back to overview</Link>
+          </div>
+        </header>
+
+        <div className={styles.content}>
+          <section className={styles.greeting}>
           <div>
             <p>Business dashboard</p>
             <h1>{sectionLabels[section]}</h1>
@@ -127,6 +146,12 @@ export default function DashboardSection({ section }: { section: string }) {
             <span>Meta connection</span>
             <h2>One setup step remains.</h2>
             <p>{data.message}</p>
+          </section>
+        ) : data?.setup ? (
+          <section className={styles.setup}>
+            <span>Lead forms</span>
+            <h2>One setup value is needed.</h2>
+            <p>{data.setup}</p>
           </section>
         ) : data?.error ? (
           <section className={styles.setup}>
@@ -272,6 +297,7 @@ export default function DashboardSection({ section }: { section: string }) {
           </section>
         ) : null}
       </div>
+      </section>
     </main>
   );
 }

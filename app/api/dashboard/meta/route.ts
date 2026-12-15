@@ -117,10 +117,21 @@ export async function GET(request: NextRequest) {
     }
 
     if (section === "leads") {
-      const formsUrl = new URL(`${graphBase}/act_${accountId}/leadgen_forms`);
+      const pageId = process.env.META_PAGE_ID;
+      if (!pageId) {
+        return NextResponse.json({
+          configured: true,
+          account: accountPayload,
+          range,
+          forms: [],
+          setup: "Add META_PAGE_ID to query lead forms for a connected Facebook Page.",
+        });
+      }
+
+      const formsUrl = new URL(`${graphBase}/${pageId}/leadgen_forms`);
       formsUrl.searchParams.set(
         "fields",
-        "id,name,status,leads_count,created_time,updated_time,privacy_policy_url,questions",
+        "id,name,status,leads_count,created_time,updated_time,questions",
       );
       const formsResponse = await metaFetch(formsUrl);
       const formsPayload = (await formsResponse.json()) as Record<string, unknown> & MetaErrorPayload;
