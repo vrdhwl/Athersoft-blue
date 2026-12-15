@@ -79,42 +79,28 @@ export default function DashboardSection({ section }: { section: string }) {
 
   return (
     <main className={styles.shell}>
-      <aside className={styles.sidebar}>
+      {/* Subpages reuse the compact control rail from the overview. */}
+      <header className={styles.compactHeader}>
         <Link className={styles.brandMark} href="/" aria-label="Athersoft home">
           <span>A</span>
-          <div><strong>Athersoft</strong><small>Business workspace</small></div>
+          <strong>Athersoft</strong>
         </Link>
-        <nav className={styles.sideNav} aria-label="Meta dashboard navigation">
-          <p>SELL</p>
-          <Link href="/dashboard" className={section === "overview" ? styles.sideActive : ""}><i aria-hidden="true" />Overview</Link>
-          <Link href="/dashboard/campaigns" className={section === "campaigns" ? styles.sideActive : ""}><i aria-hidden="true" />Campaigns</Link>
-          <Link href="/dashboard/adsets" className={section === "adsets" ? styles.sideActive : ""}><i aria-hidden="true" />Ad sets</Link>
-          <Link href="/dashboard/ads" className={section === "ads" ? styles.sideActive : ""}><i aria-hidden="true" />Ads</Link>
-          <Link href="/dashboard/audience" className={section === "audience" ? styles.sideActive : ""}><i aria-hidden="true" />Audience</Link>
-          <p>OPERATE</p>
-          <Link href="/dashboard/social" className={section === "social" ? styles.sideActive : ""}><i aria-hidden="true" />Social</Link>
-          <Link href="/dashboard/leads" className={section === "leads" ? styles.sideActive : ""}><i aria-hidden="true" />Leads</Link>
-          <Link href="/dashboard/account" className={section === "account" ? styles.sideActive : ""}><i aria-hidden="true" />Account</Link>
+        <nav className={styles.compactNav} aria-label="Dashboard sections">
+          <Link href="/dashboard" className={section === "overview" ? styles.activeTab : ""}>Overview</Link>
+          <Link href="/dashboard/campaigns" className={section === "campaigns" ? styles.activeTab : ""}>Campaigns</Link>
+          <Link href="/dashboard/adsets" className={section === "adsets" ? styles.activeTab : ""}>Ad sets</Link>
+          <Link href="/dashboard/ads" className={section === "ads" ? styles.activeTab : ""}>Ads</Link>
+          <Link href="/dashboard/audience" className={section === "audience" ? styles.activeTab : ""}>Audience</Link>
+          <Link href="/dashboard/social" className={section === "social" ? styles.activeTab : ""}>Social</Link>
+          <Link href="/dashboard/leads" className={section === "leads" ? styles.activeTab : ""}>Leads</Link>
+          <Link href="/dashboard/account" className={section === "account" ? styles.activeTab : ""}>Account</Link>
         </nav>
-        <div className={styles.profile}>
-          <span>AS</span>
-          <div><strong>Athersoft</strong><small>Administrator</small></div>
-          <button type="button" onClick={logout} disabled={loggingOut} aria-label="Sign out">↗</button>
-        </div>
-      </aside>
+        <button type="button" className={styles.signOut} onClick={logout} disabled={loggingOut}>
+          {loggingOut ? "Signing out…" : "Sign out"}
+        </button>
+      </header>
 
-      <section className={styles.workspace}>
-        <header className={styles.topbar}>
-          <div><strong>{sectionLabels[section]}</strong><span>/</span><small>Meta reporting</small></div>
-          <div className={styles.topActions}>
-            <button type="button" aria-label="Search">⌕ <span>Search</span><kbd>⌘K</kbd></button>
-            <i aria-label="Live connection" />
-            <button type="button" aria-label="Notifications">◉</button>
-            <Link href="/dashboard">Back to overview</Link>
-          </div>
-        </header>
-
-        <div className={styles.content}>
+      <div className={styles.content}>
           <section className={styles.greeting}>
           <div>
             <p>Business dashboard</p>
@@ -297,7 +283,6 @@ export default function DashboardSection({ section }: { section: string }) {
           </section>
         ) : null}
       </div>
-      </section>
     </main>
   );
 }

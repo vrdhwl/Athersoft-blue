@@ -104,52 +104,25 @@ export default function DashboardClient() {
 
   return (
     <main className={styles.shell}>
-      <aside className={styles.sidebar}>
+      {/* A compact control rail replaces the dashboard sidebar and keeps page chrome minimal. */}
+      <header className={styles.compactHeader}>
         <Link className={styles.brandMark} href="/" aria-label="Athersoft home">
           <span>A</span>
-          <div><strong>Athersoft</strong><small>Business workspace</small></div>
+          <strong>Athersoft</strong>
         </Link>
-
-        <nav className={styles.sideNav} aria-label="Meta dashboard navigation">
-          <p>SELL</p>
-          {navSections.slice(0, 5).map(([label, href]) => (
-            <Link key={href} href={href} className={label === "Overview" ? styles.sideActive : ""}>
-              <i aria-hidden="true" />
-              {label}
-            </Link>
-          ))}
-          <p>OPERATE</p>
-          {navSections.slice(5).map(([label, href]) => (
-            <Link key={href} href={href}>
-              <i aria-hidden="true" />
+        <nav className={styles.compactNav} aria-label="Dashboard sections">
+          {navSections.map(([label, href]) => (
+            <Link key={href} href={href} className={label === "Overview" ? styles.activeTab : ""}>
               {label}
             </Link>
           ))}
         </nav>
+        <button type="button" className={styles.signOut} onClick={logout} disabled={loggingOut}>
+          {loggingOut ? "Signing out…" : "Sign out"}
+        </button>
+      </header>
 
-        <div className={styles.profile}>
-          <span>AS</span>
-          <div><strong>Athersoft</strong><small>Administrator</small></div>
-          <button type="button" onClick={logout} disabled={loggingOut} aria-label="Sign out">↗</button>
-        </div>
-      </aside>
-
-      <section className={styles.workspace}>
-        <header className={styles.topbar}>
-          <div>
-            <strong>Meta Ads</strong>
-            <span>/</span>
-            <small>Performance center</small>
-          </div>
-          <div className={styles.topActions}>
-            <button type="button" aria-label="Search">⌕ <span>Search</span><kbd>⌘K</kbd></button>
-            <i aria-label="Live connection" />
-            <button type="button" aria-label="Notifications">◉</button>
-            <Link href="/dashboard/campaigns">Open Meta view</Link>
-          </div>
-        </header>
-
-        <div className={styles.content}>
+      <div className={styles.content}>
           <section className={styles.greeting}>
             <div>
               <p>{new Date().toLocaleDateString("en-IN", { weekday: "long", day: "2-digit", month: "short" })}</p>
@@ -253,8 +226,7 @@ export default function DashboardClient() {
               </section>
             </>
           )}
-        </div>
-      </section>
+      </div>
     </main>
   );
 }
