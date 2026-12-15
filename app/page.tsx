@@ -358,15 +358,16 @@ export default function Home() {
                 </p>
               </div>
             </Reveal>
-            <div className="cybersecurity-services-list">
+            <div className="cybersecurity-grid">
               {cybersecurityServices.map((service, index) => (
                 <Reveal key={service.number} delay={index * 45}>
-                  <article className="service-row cybersecurity-service-row">
-                    <ServiceMarker count={Number(service.number)} />
-                    <div className="cybersecurity-service-copy">
-                      <h3>{service.title}</h3>
-                      <p>{service.description}</p>
+                  <article className="cybersecurity-card">
+                    <div className="cybersecurity-card-top">
+                      <span>{service.number}</span>
+                      <i aria-hidden="true" />
                     </div>
+                    <h3>{service.title}</h3>
+                    <p>{service.description}</p>
                     <ul className="cybersecurity-service-items">
                       {service.items.map((item) => <li key={item}>{item}</li>)}
                     </ul>
