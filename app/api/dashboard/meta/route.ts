@@ -46,22 +46,39 @@ export async function GET(request: NextRequest) {
     }
     return normalized;
   };
-  const actionCount = (row: Record<string, unknown>, leadOnly = true) => {
-    const actions = Array.isArray(row.actions)
-      ? (row.actions as Array<Record<string, unknown>>)
-      : [];
-    return actions.reduce((total, action) => {
-      const type = String(action.action_type || "");
-      const isLead = /lead/.test(type) || type === "onsite_conversion.lead";
-      if (!leadOnly || isLead) {
+  const leadActionPriority = [
+    "lead",
+    "onsite_conversion.lead_grouped",
+    "onsite_conversion.lead",
+    "offsite_conversion.fb_pixel_lead",
+    "onsite_conversion.leadgen_grouped",
+    "leadgen.other",
+  ];
+  const getLeadResults = (rows: Array<Record<string, unknown>>) => {
+    const actionsByType = rows.flatMap((row) =>
+      Array.isArray(row.actions)
+        ? (row.actions as Array<Record<string, unknown>>)
+        : [],
+    );
+    const availableTypes = new Set(
+      actionsByType.map((action) => String(action.action_type || "").toLowerCase()),
+    );
+    const totalForType = (type: string) =>
+      actionsByType.reduce((total, action) => {
+        if (String(action.action_type || "").toLowerCase() !== type) return total;
         const value = Number(action.value || 0);
         return total + (Number.isFinite(value) ? value : 0);
-      }
-      return total;
-    }, 0);
+      }, 0);
+    // Meta can report one conversion under multiple overlapping action types.
+    // Pick one canonical type instead of adding all "lead"-named types together.
+    const actionType =
+      leadActionPriority.find((type) => availableTypes.has(type) && totalForType(type) > 0) ||
+      leadActionPriority.find((type) => availableTypes.has(type)) ||
+      Array.from(availableTypes).find((type) => type === "lead");
+    const leads = actionType ? totalForType(actionType) : 0;
+    return { leads, actionType: actionType || null };
   };
-  const costPerLead = (rows: Array<Record<string, unknown>>) => {
-    const leads = rows.reduce((total, row) => total + actionCount(row), 0);
+  const costPerLead = (rows: Array<Record<string, unknown>>, leads: number) => {
     const spend = rows.reduce((total, row) => {
       const value = Number(row.spend || 0);
       return total + (Number.isFinite(value) ? value : 0);
@@ -241,7 +258,8 @@ export async function GET(request: NextRequest) {
       const reach = sum("reach");
       const cpc = sum("cpc");
       const cpm = sum("cpm");
-      const leads = rows.reduce((total, row) => total + actionCount(row), 0);
+      const { leads, actionType: leadActionType } = getLeadResults(rows);
+      console.info("[meta-lead-results]", { actionType: leadActionType, leads });
 
       return NextResponse.json({
         configured: true,
@@ -253,7 +271,8 @@ export async function GET(request: NextRequest) {
           clicks,
           reach,
           leads,
-          costPerLead: costPerLead(rows),
+          costPerLead: costPerLead(rows, leads),
+          leadActionType,
           cpc: rows.length ? cpc / rows.length : 0,
           cpm: rows.length ? cpm / rows.length : 0,
           ctr: impressions ? (clicks / impressions) * 100 : 0,
@@ -479,8 +498,8 @@ export async function GET(request: NextRequest) {
         impressions,
         clicks,
         reach,
-        leads: rows.reduce((total, row) => total + actionCount(row), 0),
-        costPerLead: costPerLead(rows),
+        leads: getLeadResults(rows).leads,
+        costPerLead: costPerLead(rows, getLeadResults(rows).leads),
         cpc: rows.length ? cpc / rows.length : 0,
         cpm: rows.length ? cpm / rows.length : 0,
         ctr: impressions ? (clicks / impressions) * 100 : 0,

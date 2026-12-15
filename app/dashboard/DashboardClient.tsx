@@ -27,6 +27,7 @@ type MetaResponse = {
     reach: number;
     leads: number;
     costPerLead: number;
+    leadActionType?: string | null;
     cpc: number;
     cpm: number;
     ctr: number;
@@ -248,7 +249,7 @@ export default function DashboardClient() {
           <>
             <section className={styles.metrics} aria-label="Meta Ads totals">
               <article><span>Ad spend</span><strong>{totals ? currency(totals.spend, currencyCode) : "—"}</strong><small>Selected period</small></article>
-              <article><span>Leads</span><strong>{totals ? number(totals.leads || 0) : "—"}</strong><small>Lead submissions</small></article>
+              <article><span>Leads</span><strong>{totals ? number(totals.leads || 0) : "—"}</strong><small>{totals?.leadActionType ? `Meta result · ${totals.leadActionType}` : "Lead submissions"}</small></article>
               <article><span>Cost / lead</span><strong>{totals ? currency(totals.costPerLead || 0, currencyCode) : "—"}</strong><small>Blended rate</small></article>
               <article><span>Reach</span><strong>{totals ? number(totals.reach) : "—"}</strong><small>Unique people</small></article>
               <article><span>Cost / click</span><strong>{totals ? currency(totals.cpc, currencyCode) : "—"}</strong><small>{totals ? number(totals.clicks) : 0} clicks</small></article>
