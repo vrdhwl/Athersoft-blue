@@ -199,7 +199,9 @@ export default function DashboardSection({ section }: { section: string }) {
                   <tr><th>Name</th><th>Status</th><th>Leads</th><th>Created</th><th>Updated</th></tr>
                 </thead>
                 <tbody>
-                  {(data?.forms || []).map((form) => (
+                  {(data?.forms || [])
+                    .filter((form) => String(form.status || "").toUpperCase() !== "ARCHIVED")
+                    .map((form) => (
                     <tr key={String(form.id)}>
                       <td>{display(form.name)}</td>
                       <td><span className={styles.statusPill}>{display(form.status)}</span></td>

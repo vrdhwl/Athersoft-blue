@@ -386,11 +386,16 @@ export async function GET(request: NextRequest) {
         headers: { Authorization: `Bearer ${pageAccessToken}` },
       });
       const formsPayload = (await formsResponse.json()) as Record<string, unknown> & MetaErrorPayload;
+      const activeForms = Array.isArray(formsPayload.data)
+        ? (formsPayload.data as Array<Record<string, unknown>>).filter(
+            (form) => String(form.status || "").toUpperCase() !== "ARCHIVED",
+          )
+        : [];
       return NextResponse.json({
         configured: true,
         account: normalizedAccount,
         range,
-        forms: Array.isArray(formsPayload.data) ? formsPayload.data : [],
+        forms: activeForms,
         error: formsResponse.ok ? undefined : formsPayload.error?.message,
       });
     }
