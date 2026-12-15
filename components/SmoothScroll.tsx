@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import Lenis from "lenis";
 
+/** Configures the site's smooth anchor and wheel scrolling. */
 export default function SmoothScroll() {
   useEffect(() => {
     const lenis = new Lenis({

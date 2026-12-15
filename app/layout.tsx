@@ -77,6 +77,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} h-full antialiased`}
     >
       <head>
+        {/* Inline loader styles prevent a flash before global CSS is ready. */}
         <style>{`
           #loader {
             position: fixed;

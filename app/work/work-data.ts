@@ -9,6 +9,8 @@ export type WorkProject = {
   stack: string[];
 };
 
+// Portfolio content shared by the homepage cards, project previews, and work page.
+// All clients, outcomes, and testimonials are illustrative examples, not real engagements.
 export const workProjects: WorkProject[] = [
   {
     id: "dealer-order-portal",

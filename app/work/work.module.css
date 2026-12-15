@@ -1,3 +1,4 @@
+/* Work page shell and shared header/footer geometry. */
 .page {
   min-height: 100vh;
   background: var(--ivory);
@@ -41,6 +42,7 @@
 .footer nav a:hover { color: #967943; }
 .backLink span { margin-right: 8px; color: #967943; }
 
+/* Portfolio introduction and fictional-content disclosure. */
 .hero {
   padding: clamp(72px, 9vw, 118px) 24px 84px;
   background: var(--navy);
@@ -91,7 +93,9 @@
   line-height: 1.7;
 }
 
+/* Project cards; content and preview details come from work-data.ts. */
 .projects,
+/* Expanded project details, example quotes, and the final contact prompt. */
 .caseStudies {
   width: min(1120px, calc(100% - 64px));
   margin: 0 auto;
@@ -307,14 +311,28 @@
 
 .footer {
   min-height: 112px;
+  width: 100%;
+  max-width: none;
+  gap: 24px;
+  padding: 22px max(32px, calc((100% - 1120px) / 2));
   border-top: 1px solid var(--rule);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(59,109,206,.13), transparent 58%),
+    #080e1b;
+  color: #eef3fb;
 }
 
+.footer .wordmark { color: #eef3fb; }
+.footer .wordmark span { color: #8db4ff; }
+.footer nav a { color: #b6c2d6; }
+.footer nav a:hover { color: #9fc0ff; }
+.footerSignoff { display: flex; flex-direction: column; align-items: center; gap: 5px; text-align: center; }
+.footerSignoff strong { font-size: 15px; font-weight: 650; }
+.footerSignoff span { color: #9cacc4; font-size: 11px; }
 .footer nav { display: flex; gap: 22px; }
 
 @media (max-width: 700px) {
   .header,
-  .footer,
   .projects,
   .caseStudies { width: calc(100% - 40px); }
 
@@ -334,8 +352,8 @@
   .testimonials { padding: 76px 20px; }
   .quoteGrid { grid-template-columns: 1fr; }
   .quote { padding: 24px; }
-  .footer { padding: 26px 0; flex-wrap: wrap; gap: 20px; }
-  .footer nav { flex-wrap: wrap; gap: 16px; }
+  .footer { padding: 28px 20px; flex-direction: column; gap: 18px; }
+  .footer nav { flex-wrap: wrap; justify-content: center; gap: 16px 22px; }
 }
 
 .page {
@@ -504,3 +522,13 @@
 :global(html[data-theme="dark"]) .testimonials { color: #e4eaf3; }
 :global(html[data-theme="dark"]) .hero h1,
 :global(html[data-theme="dark"]) .testimonials h2 { color: #eef3fb; }
+
+.page .footer .wordmark { color: #eef3fb; }
+.page .footer .wordmark span { color: #8db4ff; }
+.page .footer nav a { color: #b6c2d6; }
+.page .footer nav a:hover { color: #9fc0ff; }
+
+@media (max-width: 700px) {
+  .footerSignoff { order: 2; }
+  .footer nav { order: 3; }
+}

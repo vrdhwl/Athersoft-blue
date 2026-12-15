@@ -11,6 +11,7 @@ type OrbitConfig = {
   actions: string[];
 };
 
+// Adjust orbit geometry, speed, and labels to change the homepage atom illustration.
 const orbits: OrbitConfig[] = [
   { radius: 0.3, inclination: 72, node: 15, speed: 0.95, actions: ["Site visit", "Sign-up"] },
   { radius: 0.44, inclination: 58, node: 118, speed: -0.7, actions: ["Order placed", "Payment"] },
@@ -373,6 +374,7 @@ export function AtomVisual() {
   return <AtomCanvas />;
 }
 
+/** Brand-story section that pairs the Athersoft positioning with the atom canvas. */
 export default function AboutAthersoft() {
   return (
     <section className={styles.section} id="about" aria-labelledby="about-athersoft-title">

@@ -30,6 +30,7 @@ export default function TermsPage() {
         <p className={styles.updated}>Last updated: 13 December 2026</p>
       </section>
 
+      {/* Edit the terms copy within the matching titled sections below. */}
       <article className={styles.content}>
         <p className={styles.intro}>
           These terms cover your use of the Athersoft website and initial project discussions.

@@ -1,3 +1,4 @@
+/* Contact layout: guidance on the left, enquiry form on the right. */
 .contactContent {
   width: min(1000px, calc(100% - 48px));
   margin: 0 auto;
@@ -39,6 +40,7 @@
   text-underline-offset: 3px;
 }
 
+/* Enquiry form fields, privacy note, and submit action. */
 .form {
   min-width: 0;
 }

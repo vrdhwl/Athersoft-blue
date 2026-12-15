@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, type ReactNode } from "react";
 
-/** Fades + lifts children in as they scroll into view. Visible by default without JavaScript. */
+/** Fades and lifts content into view once; delay staggers siblings. */
 export default function Reveal({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {

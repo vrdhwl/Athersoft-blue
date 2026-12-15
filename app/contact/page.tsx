@@ -27,6 +27,7 @@ export default function ContactPage() {
         </div>
       </header>
 
+      {/* Contact page introduction; edit the lead-in copy here. */}
       <section className={pageStyles.hero}>
         <p className={pageStyles.eyebrow}><span /> Contact Athersoft</p>
         <h1>What could work better?</h1>
@@ -35,6 +36,7 @@ export default function ContactPage() {
         </p>
       </section>
 
+      {/* Left-side guidance and the enquiry form component. */}
       <section className={styles.contactContent}>
         <div className={styles.intro}>
           <h2>Start wherever you are.</h2>

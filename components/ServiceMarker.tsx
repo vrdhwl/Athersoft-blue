@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 const MIN_ARC_LENGTH = 10;
 const MAX_ARC_LENGTH = 26;
 
+/** Renders one paused-at-rest orbit per service count; arcs resume on hover/focus. */
 export default function ServiceMarker({ count }: { count: number }) {
   const markerRef = useRef<HTMLSpanElement>(null);
 

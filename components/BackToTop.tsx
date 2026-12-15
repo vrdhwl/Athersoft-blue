@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 
+/** Shows the fixed back-to-top link after the homepage hero has scrolled away. */
 export default function BackToTop() {
   const [visible, setVisible] = useState(false);
 

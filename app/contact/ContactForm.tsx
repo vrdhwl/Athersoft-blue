@@ -3,9 +3,11 @@
 import { FormEvent } from "react";
 import styles from "./contact.module.css";
 
+// Change this address to update where the prefilled Gmail draft is addressed.
 const recipient = "vrdhwl@gmail.com";
 
 export default function ContactForm() {
+  // The form opens a draft for the visitor; it does not submit data to a server.
   const submitEnquiry = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);

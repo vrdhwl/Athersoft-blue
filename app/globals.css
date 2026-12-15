@@ -14,6 +14,7 @@
 }
 
 :root {
+  /* Shared brand colors and typography; theme overrides are at the bottom of this file. */
   --navy: #080e1b;
   --ivory: #f3f6fb;
   --gold: #77a6ff;
@@ -39,6 +40,7 @@ body {
 a { color: inherit; text-decoration: none; }
 .container { width: min(1240px, calc(100% - 64px)); margin: 0 auto; }
 
+/* Global scroll indicator and homepage back-to-top control. */
 .scroll-progress {
   position: fixed;
   z-index: 100;
@@ -92,6 +94,7 @@ a { color: inherit; text-decoration: none; }
   }
 }
 
+/* Homepage announcement bar and primary navigation. */
 .announcement {
   position: absolute;
   z-index: 22;
@@ -155,6 +158,7 @@ a { color: inherit; text-decoration: none; }
 .nav-cta:hover { color: var(--navy); background: var(--gold); }
 .nav-cta svg, .button svg, .text-link svg { width: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; }
 
+/* Homepage hero, ambient grid, and animated capability-chip artwork. */
 .hero {
   min-height: 790px;
   position: relative;
@@ -345,6 +349,7 @@ a { color: inherit; text-decoration: none; }
 .hero-art .visual { width: 100%; max-width: 600px; margin: auto; }
 .hero-bottom-rule { position: absolute; bottom: 0; left: 50%; width: min(1240px, calc(100% - 64px)); height: 1px; transform: translateX(-50%); background: var(--rule); }
 
+/* Three-point brand summary immediately below the hero. */
 .proof-strip { border-bottom: 1px solid rgba(201,169,106,.5); background: var(--ivory); }
 .proof-grid { min-height: 132px; display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; }
 .proof-grid div { display: flex; flex-direction: column; justify-content: center; min-height: 62px; padding: 0 36px; border-right: 1px solid var(--rule); }
@@ -353,6 +358,7 @@ a { color: inherit; text-decoration: none; }
 .proof-grid strong { font-family: var(--font-body), Arial, sans-serif; font-size: 18px; font-weight: 650; letter-spacing: -.02em; }
 .proof-grid span { margin-top: 4px; color: var(--muted); font-size: 12px; }
 
+/* Shared section spacing and headings for homepage content sections. */
 .section { padding: clamp(112px, 11vw, 156px) 0; }
 .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 36px; margin-bottom: 62px; }
 .section-heading h2, .approach-heading h2, .cta-inner h2 {
@@ -364,6 +370,7 @@ a { color: inherit; text-decoration: none; }
   letter-spacing: -.035em;
 }
 .section-heading > p { max-width: 390px; color: var(--muted); line-height: 1.8; margin: 0 0 5px; font-size: 14px; }
+/* What-we-do list, including abstract count markers and per-service illustrations. */
 .services-section, .selected-work { background: var(--ivory); }
 .services-list { border-bottom: 1px solid var(--rule); }
 .service-row {
@@ -544,6 +551,7 @@ a { color: inherit; text-decoration: none; }
 .service-items li { color: #625f56; font-size: 12px; }
 .service-items li::before { content: "—"; margin-right: 8px; color: var(--gold); }
 
+/* Four-step process band and its animated progress line. */
 .approach { position: relative; overflow: hidden; background: var(--navy); color: var(--ivory); }
 .approach::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: var(--rule); }
 .approach .eyebrow, .cta-inner .eyebrow { color: #c8b994; }
@@ -560,6 +568,7 @@ a { color: inherit; text-decoration: none; }
 .process-step:hover .process-number { color: var(--ivory); }
 .process-step:hover .process-line i { background: linear-gradient(90deg, var(--gold), rgba(201,169,106,.15)); }
 
+/* Homepage project teasers and fictional-content disclosure. */
 .selected-work { border-bottom: 1px solid var(--rule); }
 .work-disclosure {
   margin: -30px 0 34px;
@@ -604,6 +613,7 @@ a { color: inherit; text-decoration: none; }
   font-weight: 600;
 }
 .work-all-link svg { width: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+/* Contact invitation, shared footer, and scroll reveal states. */
 .cta-section { min-height: 500px; position: relative; z-index: 2; display: grid; place-items: center; overflow: hidden; color: var(--ivory); background: transparent; text-align: center; }
 .cta-grid { inset: 0; opacity: .11; mask-image: radial-gradient(ellipse at center, black, transparent 75%); }
 .cta-inner { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; }
@@ -632,6 +642,7 @@ footer { position: relative; z-index: 2; background: transparent; color: var(--i
   70%, 100% { box-shadow: 0 0 0 9px rgba(201,169,106,0); }
 }
 
+/* Responsive layout adjustments: tablet, mobile, then compact phone widths. */
 @media (max-width: 960px) {
   .container, .nav-inner { width: min(100% - 44px, 1240px); }
   .nav-links { gap: 18px; margin-right: 22px; }
@@ -770,6 +781,7 @@ html[data-theme="dark"] .theme-toggle-moon { display: block; }
   .footer-signoff p { color: #9cacc4; }
   .footer-links { color: #b6c2d6; }
 
+/* Desktop dark-theme colors; mobile stays on the default light palette. */
 html[data-theme="dark"] {
   color-scheme: dark;
   --ivory: #121923;

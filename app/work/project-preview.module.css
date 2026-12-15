@@ -1,3 +1,4 @@
+/* Shared browser-frame styling; the named project classes below set accent colors. */
 .preview {
   --preview-accent: #5685e2;
   --preview-accent-soft: #e8efff;

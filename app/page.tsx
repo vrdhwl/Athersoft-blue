@@ -6,6 +6,7 @@ import ServiceMarker from "../components/ServiceMarker";
 import ThemeToggle from "../components/ThemeToggle";
 import { workProjects } from "./work/work-data";
 
+// Edit these arrays to update the homepage service list and process steps.
 const services = [
   {
     number: "01",
@@ -52,6 +53,7 @@ const process = [
   ["Stay alongside", "We help test, launch and hand things over clearly, with support available as your needs change."],
 ] as const;
 
+// Search engines read this organization/service information from the homepage.
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
@@ -97,6 +99,7 @@ function ArrowIcon() {
   );
 }
 
+// The six SVG scenes pair with the service entries in the same order.
 function ServiceIllustration({ index }: { index: number }) {
   const illustrations = [
     <svg viewBox="0 0 100 76" fill="none" key="website">
@@ -177,6 +180,7 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
+      {/* Announcement and navigation sit over the opening hero. */}
       <div className="announcement">Grab the Opportunity to build something amazing</div>
       <nav className="nav" aria-label="Main navigation">
         <div className="nav-inner">
@@ -192,6 +196,7 @@ export default function Home() {
         </div>
       </nav>
 
+      {/* Hero: primary positioning, capability chips, and atom illustration. */}
       <header className="hero" id="top">
         <div className="hero-grid" aria-hidden="true" />
         <div className="container hero-inner">
@@ -242,6 +247,7 @@ export default function Home() {
         <div className="hero-bottom-rule" aria-hidden="true" />
       </header>
 
+      {/* Three short principles that summarize how Athersoft works. */}
       <section className="proof-strip" aria-label="Athersoft at a glance">
         <div className="container proof-grid">
           <div><strong>Start with your reality</strong><span>We learn the people, steps and systems involved</span></div>
@@ -250,6 +256,7 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Services: edit the services data above; each entry renders one row and illustration. */}
       <section className="section services-section" id="services">
         <div className="container">
           <Reveal>
@@ -281,6 +288,7 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Approach: the four stages of a typical client engagement. */}
       <section className="section approach" id="approach">
         <div className="container">
           <Reveal>
@@ -304,6 +312,7 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Selected work: previews the first three concepts from work-data.ts. */}
       <section className="section selected-work" id="work">
         <div className="container">
           <Reveal>
@@ -339,8 +348,10 @@ export default function Home() {
         </div>
       </section>
 
+      {/* About: brand story and animated atom illustration. */}
       <AboutAthersoft />
 
+      {/* Contact CTA and shared site footer. */}
       <section className="cta-section" id="contact">
         <div className="cta-grid" aria-hidden="true" />
         <Reveal>
@@ -371,6 +382,8 @@ export default function Home() {
             <a href="/terms">Terms</a>
             <a href="/privacy">Privacy</a>
             <a href="/contact">Contact</a>
+            {/* Private client workspace entry; not shown in the public main navigation. */}
+            <a href="/login">Dashboard</a>
           </div>
         </div>
       </footer>

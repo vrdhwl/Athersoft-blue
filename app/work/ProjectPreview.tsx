@@ -8,6 +8,7 @@ type PreviewKind =
   | "quality"
   | "store";
 
+// Connect work-data project IDs to the handcrafted preview scenes below.
 const previewKinds: Record<string, PreviewKind> = {
   "dealer-order-portal": "dealer",
   "campus-suite": "campus",
@@ -135,6 +136,7 @@ function PreviewContent({ kind }: { kind: PreviewKind }) {
   );
 }
 
+/** Displays the illustrative interface mockup assigned to a portfolio project. */
 export default function ProjectPreview({
   projectId,
   title,

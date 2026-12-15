@@ -1,3 +1,4 @@
+/* Shared layout for FAQ, contact, terms, and privacy routes. */
 .page {
   min-height: 100vh;
   background: var(--ivory);
@@ -53,6 +54,7 @@
   color: #967943;
 }
 
+/* Shared title band and introductory copy for informational pages. */
 .hero {
   padding: clamp(72px, 10vw, 128px) 24px 64px;
   background: var(--navy);
@@ -92,6 +94,7 @@
   font-size: 12px;
 }
 
+/* Long-form policy/FAQ content and footer layout. */
 .content {
   width: min(760px, calc(100% - 48px));
   margin: 0 auto;
@@ -168,6 +171,7 @@
   font-style: italic;
 }
 
+/* Phone-specific spacing for headers, content, and footers. */
 @media (max-width: 600px) {
   .header,
   .footer {
@@ -225,6 +229,7 @@
   }
 }
 
+/* Athersoft palette and dark-mode overrides for shared info pages. */
 .page {
   --gold: #77a6ff;
   --rule: rgba(57,91,151,.2);

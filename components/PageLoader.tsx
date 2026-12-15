@@ -5,6 +5,7 @@ import { useEffect } from "react";
 const MIN_TIME = 1000;
 const FALLBACK_TIME = 8000;
 
+/** Full-screen branded loader; MIN_TIME and FALLBACK_TIME control its timing. */
 export default function PageLoader() {
   useEffect(() => {
     const start = performance.now();

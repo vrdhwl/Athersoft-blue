@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
+/** Drives the top scroll-progress bar and pointer lighting/tilt on interactive cards. */
 export default function MotionEffects() {
   const progressRef = useRef<HTMLDivElement>(null);
 

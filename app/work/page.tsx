@@ -16,6 +16,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/work" },
 };
 
+// Keep this disclosure alongside fictional portfolio content wherever it appears.
 const demonstrationNotice =
   "Demonstration content only. All client names, projects, people, testimonials and results on this page are fictional examples—not real Athersoft engagements or verified outcomes.";
 
@@ -34,6 +35,7 @@ export default function WorkPage() {
         </div>
       </header>
 
+      {/* Intro and disclosure for the illustrative portfolio examples. */}
       <section className={styles.hero}>
         <p className={styles.eyebrow}><span /> Selected work · illustrative concepts</p>
         <h1>Six projects,<br />six kinds of client.</h1>
@@ -44,6 +46,7 @@ export default function WorkPage() {
         <p className={styles.disclosure}>{demonstrationNotice}</p>
       </section>
 
+      {/* Project cards and interface previews are driven by work-data.ts. */}
       <section className={styles.projects} aria-label="Illustrative project concepts">
         <div className={styles.projectList}>
           {workProjects.map((project, index) => (
@@ -71,6 +74,7 @@ export default function WorkPage() {
         </div>
       </section>
 
+      {/* Detailed case studies pair project IDs with copy in work-data.ts. */}
       <section className={styles.caseStudies}>
         <div className={styles.sectionHeading}>
           <p className={styles.eyebrow}><span /> In detail</p>
@@ -116,6 +120,7 @@ export default function WorkPage() {
         })}
       </section>
 
+      {/* Sample testimonials are fictional and sourced from work-data.ts. */}
       <section className={styles.testimonials}>
         <p className={styles.eyebrow}><span /> Sample client words · fictional</p>
         <h2>What a good partnership<br />could feel like.</h2>
@@ -130,14 +135,19 @@ export default function WorkPage() {
         </div>
       </section>
 
+      {/* Final enquiry prompt and page footer. */}
       <section className={styles.contactCta}>
         <p className={styles.eyebrow}><span /> Have a project in mind?</p>
-        <h2>Let’s build what’s next.</h2>
+        <h2>Tell us what you’re figuring out.</h2>
         <Link className={styles.button} href="/contact">Start a conversation <span aria-hidden="true">→</span></Link>
       </section>
 
       <footer className={styles.footer}>
         <Link className={styles.wordmark} href="/">ATHER<span>SOFT</span></Link>
+        <div className={styles.footerSignoff}>
+          <strong>Your Vision, Engineered.</strong>
+          <span>Athersoft · India</span>
+        </div>
         <nav aria-label="Footer navigation">
           <Link href="/faq">FAQ</Link>
           <Link href="/terms">Terms</Link>

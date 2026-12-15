@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/faq" },
 };
 
+// Edit this list to add, remove, or revise FAQ entries.
 const questions = [
   {
     question: "What does Athersoft do?",
@@ -67,12 +68,14 @@ export default function FaqPage() {
         </div>
       </header>
 
+      {/* FAQ title and short page introduction. */}
       <section className={styles.hero}>
         <p className={styles.eyebrow}><span /> A few useful answers</p>
         <h1>Frequently asked questions</h1>
         <p className={styles.updated}>What working together looks like—and what it doesn’t.</p>
       </section>
 
+      {/* Each question and answer below is rendered from the questions list above. */}
       <article className={styles.content}>
         <p className={styles.intro}>
           Have something else in mind?{" "}

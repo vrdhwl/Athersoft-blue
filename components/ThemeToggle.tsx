@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 
+/** Desktop theme switch; saves the choice locally and keeps mobile light. */
 export default function ThemeToggle() {
   useEffect(() => {
     const mobileQuery = window.matchMedia("(max-width: 720px)");
