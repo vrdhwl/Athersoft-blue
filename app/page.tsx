@@ -35,7 +35,7 @@ const services = [
   {
     number: "05",
     title: "Security & Performance",
-    description: "The quiet, essential work that helps your digital tools stay safe, quick and dependable.",
+    description: "Practical safeguards and performance improvements that help your digital tools stay dependable.",
     items: ["SSL certificates", "Security hardening", "Backup & recovery", "Performance tuning"],
   },
   {
@@ -43,6 +43,45 @@ const services = [
     title: "Maintenance & Technical Support",
     description: "A real person to help with fixes, updates and the things that come up after launch.",
     items: ["Ongoing maintenance", "Bug fixes", "Updates & improvements", "Technical support"],
+  },
+] as const;
+
+const cybersecurityServices = [
+  {
+    number: "01",
+    title: "Vulnerability assessment & penetration testing",
+    description:
+      "Find exposed weaknesses in websites, applications and supporting systems before they become avoidable risk.",
+  },
+  {
+    number: "02",
+    title: "ISO 27001 readiness",
+    description:
+      "Understand the controls, evidence and practical improvements involved in preparing for an information security management system.",
+  },
+  {
+    number: "03",
+    title: "AI-assisted risk assessment",
+    description:
+      "Surface and prioritize security risks across your digital footprint with a clear, actionable assessment.",
+  },
+  {
+    number: "04",
+    title: "Phishing simulations & security awareness",
+    description:
+      "Help teams recognize social engineering through practical simulations and ongoing awareness support.",
+  },
+  {
+    number: "05",
+    title: "Data privacy & protection",
+    description:
+      "Review how sensitive information is handled and identify opportunities to strengthen privacy and protection practices.",
+  },
+  {
+    number: "06",
+    title: "Security & compliance audits",
+    description:
+      "Assess existing safeguards and processes, clarify gaps, and map out sensible next steps for your organization.",
   },
 ] as const;
 
@@ -66,11 +105,17 @@ const structuredData = {
         "Athersoft works with businesses to understand day-to-day friction and build custom digital solutions around how they actually work.",
       slogan: "Your Vision, Engineered.",
       areaServed: { "@type": "Country", name: "India" },
-      knowsAbout: services.map(({ title }) => title),
+      knowsAbout: [
+        ...services.map(({ title }) => title),
+        ...cybersecurityServices.map(({ title }) => title),
+      ],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
-        name: "Digital solutions and software development services",
-        itemListElement: services.map((service) => ({
+        name: "Digital solutions, software development and cybersecurity services",
+        itemListElement: [
+          ...services,
+          ...cybersecurityServices,
+        ].map((service) => ({
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
@@ -181,12 +226,13 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       {/* Announcement and navigation sit over the opening hero. */}
-      <div className="announcement">Grab the Opportunity to build something amazing</div>
+      <div className="announcement">Digital solutions, security and support for growing businesses</div>
       <nav className="nav" aria-label="Main navigation">
         <div className="nav-inner">
           <Brand />
           <div className="nav-links">
             <a href="#services">Services</a>
+            <a href="#cybersecurity">Cybersecurity</a>
             <a href="#approach">Approach</a>
             <a href="/work">Our work</a>
             <a href="#about">About</a>
@@ -288,6 +334,61 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="section cybersecurity-section" id="cybersecurity">
+        <div className="container">
+          <Reveal>
+            <div className="cybersecurity-heading">
+              <div>
+                <div className="eyebrow"><span /> Cybersecurity &amp; digital trust</div>
+                <h2>Build with confidence.<br /><em>Protect what matters.</em></h2>
+              </div>
+              <p>
+                Security is more than an SSL certificate. We help businesses assess risk,
+                strengthen everyday practices and make their digital environment more resilient.
+              </p>
+            </div>
+          </Reveal>
+          <div className="cybersecurity-grid">
+            {cybersecurityServices.map((service, index) => (
+              <Reveal key={service.number} delay={index * 45}>
+                <article className="cybersecurity-card">
+                  <div className="cybersecurity-card-top">
+                    <span>{service.number}</span>
+                    <i aria-hidden="true" />
+                  </div>
+                  <h3>{service.title}</h3>
+                  <p>{service.description}</p>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+
+          <Reveal>
+            <aside className="partner-callout">
+              <div className="partner-copy">
+                <div className="eyebrow"><span /> Athersoft partner network</div>
+                <h3>Good work travels further, together.</h3>
+                <p>
+                  We welcome conversations with IT service providers, cybersecurity
+                  resellers, distributors, value-added resellers and technology consultants.
+                </p>
+                <a className="text-link" href="/contact">Explore a partnership <ArrowIcon /></a>
+              </div>
+              <div className="partner-details">
+                <span>Built to support the people who bring it to clients</span>
+                <ul>
+                  <li>Ready-to-present cybersecurity solutions</li>
+                  <li>Sales enablement and solution guidance</li>
+                  <li>Technical support through delivery</li>
+                  <li>Regional growth opportunities</li>
+                  <li>Partner margins and long-term collaboration</li>
+                </ul>
+              </div>
+            </aside>
+          </Reveal>
+        </div>
+      </section>
+
       {/* Approach: the four stages of a typical client engagement. */}
       <section className="section approach" id="approach">
         <div className="container">
@@ -358,7 +459,7 @@ export default function Home() {
           <div className="container cta-inner">
             <div className="eyebrow"><span /> Contact Athersoft</div>
             <h2>Tell us what feels harder than it should.</h2>
-            <p>No polished brief needed. A few honest details are enough to start figuring out what would help.</p>
+            <p>No polished brief needed. Tell us what you need protected, built or made easier—or ask about working together as a partner.</p>
             <a className="button button-gold" href="/contact">
               Send a project enquiry <ArrowIcon />
             </a>
@@ -376,6 +477,7 @@ export default function Home() {
           </div>
           <div className="footer-links">
             <a href="#services">Services</a>
+            <a href="#cybersecurity">Cybersecurity</a>
             <a href="#approach">Approach</a>
             <a href="/work">Our work</a>
             <a href="/faq">FAQ</a>
