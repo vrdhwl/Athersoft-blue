@@ -14,8 +14,10 @@
   padding: 0 32px;
 }
 .brand { font-size: 18px; font-weight: 800; letter-spacing: -.04em; }
-.header nav { display: flex; gap: 28px; color: #718096; font-size: 13px; }
-.header nav span { color: #111a2b; font-weight: 700; }
+.header nav { display: flex; align-items: center; gap: 20px; color: #718096; font-size: 12px; overflow-x: auto; white-space: nowrap; }
+.header nav a { transition: color .2s ease; }
+.header nav a:hover { color: #17283f; }
+.header nav .activeNav { color: #111a2b; font-weight: 700; }
 .header button {
   border: 1px solid #d7e0eb;
   border-radius: 8px;
@@ -54,6 +56,23 @@
 .setup h2 { margin: 18px 0 10px; font-size: 34px; letter-spacing: -.04em; }
 .setup p { color: #738199; }
 .setup code { display: inline-block; border-radius: 6px; background: #edf2f8; padding: 8px 10px; color: #43516a; }
+.tableCard { overflow: hidden; border: 1px solid #dde5ef; border-radius: 12px; background: #fff; }
+.tableWrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; min-width: 760px; }
+.table th, .table td { border-bottom: 1px solid #edf1f6; padding: 14px 16px; text-align: left; font-size: 12px; }
+.table th { color: #738199; background: #fafbfd; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+.table td { color: #35445b; }
+.table tbody tr:last-child td { border-bottom: 0; }
+.statusPill { display: inline-flex; border-radius: 999px; background: #edf7f1; color: #3f8063; padding: 5px 8px; font-size: 11px; text-transform: capitalize; }
+.socialGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.socialCard { border: 1px solid #dde5ef; border-radius: 12px; background: #fff; padding: 22px; }
+.socialCard span { color: #738199; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+.socialCard h2 { margin: 8px 0 18px; font-size: 24px; letter-spacing: -.03em; }
+.socialCard dl, .detailGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0; }
+.socialCard dt, .detailGrid dt { color: #98a4b6; font-size: 11px; }
+.socialCard dd, .detailGrid dd { margin: 4px 0 0; color: #35445b; font-size: 14px; font-weight: 700; }
+.detailGrid { gap: 20px; }
+.detailCard { border: 1px solid #dde5ef; border-radius: 12px; background: #fff; padding: 24px; }
 @media (max-width: 800px) {
   .header { grid-template-columns: 1fr auto; height: 64px; padding: 0 20px; }
   .header nav { display: none; }

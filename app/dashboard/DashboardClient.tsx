@@ -99,8 +99,14 @@ export default function DashboardClient() {
       <header className={styles.header}>
         <Link className={styles.brand} href="/" aria-label="Athersoft home">Athersoft</Link>
         <nav aria-label="Dashboard navigation">
-          <span>Overview</span>
-          <a href="/dashboard">Meta Ads</a>
+          <Link className={styles.activeNav} href="/dashboard">Overview</Link>
+          <Link href="/dashboard/campaigns">Campaigns</Link>
+          <Link href="/dashboard/adsets">Ad sets</Link>
+          <Link href="/dashboard/ads">Ads</Link>
+          <Link href="/dashboard/audience">Audience</Link>
+          <Link href="/dashboard/social">Social</Link>
+          <Link href="/dashboard/leads">Leads</Link>
+          <Link href="/dashboard/account">Account</Link>
         </nav>
         <button type="button" onClick={logout} disabled={loggingOut}>
           {loggingOut ? "Signing out…" : "Sign out"}

@@ -1,7 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getDashboardSession } from "@/lib/dashboard-auth";
 
-// Server-only proxy: validates the dashboard session, then calls Meta Graph without exposing its token.
+type MetaErrorPayload = {
+  error?: {
+    code?: number;
+    message?: string;
+  };
+};
+
+// Server-only Meta proxy. Every result is read-only and requires the dashboard session.
 export async function GET(request: NextRequest) {
   if (!(await getDashboardSession())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -20,41 +27,51 @@ export async function GET(request: NextRequest) {
   }
 
   const range = request.nextUrl.searchParams.get("range") === "30d" ? 30 : 7;
+  const section = request.nextUrl.searchParams.get("section") || "overview";
   const endDate = new Date();
   const startDate = new Date(endDate);
   startDate.setUTCDate(endDate.getUTCDate() - (range - 1));
   const formatDate = (date: Date) => date.toISOString().slice(0, 10);
+  const graphBase = "https://graph.facebook.com/v21.0";
 
-  const accountUrl = new URL(`https://graph.facebook.com/v21.0/act_${accountId}`);
-  accountUrl.searchParams.set("fields", "name,currency,account_status");
+  const metaFetch = (url: URL) =>
+    fetch(url, {
+      cache: "no-store",
+      headers: { Authorization: `Bearer ${token}` },
+    });
 
-  const insightsUrl = new URL(`https://graph.facebook.com/v21.0/act_${accountId}/insights`);
-  insightsUrl.searchParams.set(
+  const accountUrl = new URL(`${graphBase}/act_${accountId}`);
+  accountUrl.searchParams.set(
     "fields",
-    "spend,impressions,clicks,ctr,cpc,cpm,frequency,reach,actions,action_values",
+    "name,currency,account_status,timezone_name,timezone_offset_hours_utc,business_name,age,amount_spent,balance,spend_cap,min_daily_budget",
   );
-  insightsUrl.searchParams.set("level", "account");
+
+  const performanceFields =
+    "campaign_name,adset_name,ad_name,spend,impressions,clicks,unique_clicks,ctr,unique_ctr,cpc,cpm,cpp,frequency,reach,inline_link_clicks,inline_post_engagement,actions,action_values,cost_per_action_type";
+  const insightsUrl = new URL(`${graphBase}/act_${accountId}/insights`);
+  insightsUrl.searchParams.set("fields", performanceFields);
+  insightsUrl.searchParams.set(
+    "level",
+    section === "campaigns"
+      ? "campaign"
+      : section === "adsets"
+        ? "adset"
+        : section === "ads"
+          ? "ad"
+          : "account",
+  );
   insightsUrl.searchParams.set("time_increment", "1");
   insightsUrl.searchParams.set(
     "time_range",
     JSON.stringify({ since: formatDate(startDate), until: formatDate(endDate) }),
   );
+  if (section === "audience") {
+    insightsUrl.searchParams.set("breakdowns", "age,gender");
+  }
 
   try {
-    const [accountResponse, insightsResponse] = await Promise.all([
-      // Authorization keeps the server secret out of query strings and response/request URLs.
-      fetch(accountUrl, {
-        cache: "no-store",
-        headers: { Authorization: `Bearer ${token}` },
-      }),
-      fetch(insightsUrl, {
-        cache: "no-store",
-        headers: { Authorization: `Bearer ${token}` },
-      }),
-    ]);
-
-    const accountPayload = await accountResponse.json();
-    const insightsPayload = await insightsResponse.json();
+    const accountResponse = await metaFetch(accountUrl);
+    const accountPayload = (await accountResponse.json()) as Record<string, unknown> & MetaErrorPayload;
     if (!accountResponse.ok) {
       const metaError = accountPayload.error;
       const invalidToken =
@@ -70,20 +87,108 @@ export async function GET(request: NextRequest) {
         { status: 502 },
       );
     }
+
+    if (section === "social") {
+      const pagesUrl = new URL(`${graphBase}/me/accounts`);
+      pagesUrl.searchParams.set(
+        "fields",
+        "id,name,category,fan_count,followers_count,link,verification_status,instagram_business_account{id,username,name,profile_picture_url,followers_count,follows_count,media_count,account_type}",
+      );
+      const pagesResponse = await metaFetch(pagesUrl);
+      const pagesPayload = (await pagesResponse.json()) as Record<string, unknown> & MetaErrorPayload;
+      return NextResponse.json({
+        configured: true,
+        account: accountPayload,
+        range,
+        pages: Array.isArray(pagesPayload.data)
+          ? pagesPayload.data.map((page: Record<string, unknown>) => ({
+              id: page.id,
+              name: page.name,
+              category: page.category,
+              fan_count: page.fan_count,
+              followers_count: page.followers_count,
+              link: page.link,
+              verification_status: page.verification_status,
+              instagram: page.instagram_business_account,
+            }))
+          : [],
+        error: pagesResponse.ok ? undefined : pagesPayload.error?.message,
+      });
+    }
+
+    if (section === "leads") {
+      const formsUrl = new URL(`${graphBase}/act_${accountId}/leadgen_forms`);
+      formsUrl.searchParams.set(
+        "fields",
+        "id,name,status,leads_count,created_time,updated_time,privacy_policy_url,questions",
+      );
+      const formsResponse = await metaFetch(formsUrl);
+      const formsPayload = (await formsResponse.json()) as Record<string, unknown> & MetaErrorPayload;
+      return NextResponse.json({
+        configured: true,
+        account: accountPayload,
+        range,
+        forms: Array.isArray(formsPayload.data) ? formsPayload.data : [],
+        error: formsResponse.ok ? undefined : formsPayload.error?.message,
+      });
+    }
+
+    if (section === "account") {
+      return NextResponse.json({
+        configured: true,
+        account: accountPayload,
+        range,
+      });
+    }
+
+    if (section === "campaigns" || section === "adsets" || section === "ads") {
+      const collection =
+        section === "campaigns" ? "campaigns" : section === "adsets" ? "adsets" : "ads";
+      const objectUrl = new URL(`${graphBase}/act_${accountId}/${collection}`);
+      objectUrl.searchParams.set(
+        "fields",
+        section === "campaigns"
+          ? "id,name,status,effective_status,objective,daily_budget,lifetime_budget,configured_status,start_time,stop_time,created_time,buying_type"
+          : section === "adsets"
+            ? "id,name,status,effective_status,optimization_goal,bid_strategy,daily_budget,lifetime_budget,start_time,end_time,created_time,campaign_id"
+            : "id,name,status,effective_status,creative{id,name,title,thumbnail_url,object_story_spec},campaign_id,adset_id,created_time",
+      );
+      const [objectsResponse, insightsResponse] = await Promise.all([
+        metaFetch(objectUrl),
+        metaFetch(insightsUrl),
+      ]);
+      const objectsPayload = (await objectsResponse.json()) as Record<string, unknown> & MetaErrorPayload;
+      const insightsPayload = (await insightsResponse.json()) as Record<string, unknown> & MetaErrorPayload;
+      return NextResponse.json({
+        configured: true,
+        account: accountPayload,
+        range,
+        objects: Array.isArray(objectsPayload.data) ? objectsPayload.data : [],
+        insights: Array.isArray(insightsPayload.data) ? insightsPayload.data : [],
+        error: !objectsResponse.ok
+          ? objectsPayload.error?.message
+          : !insightsResponse.ok
+            ? insightsPayload.error?.message
+            : undefined,
+      });
+    }
+
+    const insightsResponse = await metaFetch(insightsUrl);
+    const insightsPayload = (await insightsResponse.json()) as Record<string, unknown> & MetaErrorPayload;
     if (!insightsResponse.ok) {
       return NextResponse.json(
         { configured: true, error: insightsPayload.error?.message || "Meta insights request failed" },
         { status: 502 },
       );
     }
-
-    const days = Array.isArray(insightsPayload.data) ? insightsPayload.data : [];
+    const rows = Array.isArray(insightsPayload.data)
+      ? (insightsPayload.data as Array<Record<string, unknown>>)
+      : [];
     const sum = (key: string) =>
-      days.reduce((total: number, day: Record<string, unknown>) => {
-        const value = Number(day[key] ?? 0);
+      rows.reduce((total, row) => {
+        const value = Number(row[key] ?? 0);
         return total + (Number.isFinite(value) ? value : 0);
       }, 0);
-
     const spend = sum("spend");
     const impressions = sum("impressions");
     const clicks = sum("clicks");
@@ -100,11 +205,13 @@ export async function GET(request: NextRequest) {
         impressions,
         clicks,
         reach,
-        cpc: clicks ? cpc / days.length : 0,
-        cpm: impressions ? cpm / days.length : 0,
+        cpc: rows.length ? cpc / rows.length : 0,
+        cpm: rows.length ? cpm / rows.length : 0,
         ctr: impressions ? (clicks / impressions) * 100 : 0,
       },
-      days,
+      days: rows,
+      insights: rows,
+      breakdowns: section === "audience" ? rows : undefined,
     });
   } catch (error) {
     return NextResponse.json(
