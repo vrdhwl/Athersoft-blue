@@ -43,7 +43,7 @@ export async function GET(request: NextRequest) {
   const accountUrl = new URL(`${graphBase}/act_${accountId}`);
   accountUrl.searchParams.set(
     "fields",
-    "name,currency,account_status,timezone_name,timezone_offset_hours_utc,business_name,age,amount_spent,balance,spend_cap,min_daily_budget",
+    "id,name,currency,account_status,business_name,amount_spent,balance,spend_cap,min_daily_budget",
   );
 
   const performanceFields =
@@ -92,7 +92,7 @@ export async function GET(request: NextRequest) {
       const pagesUrl = new URL(`${graphBase}/me/accounts`);
       pagesUrl.searchParams.set(
         "fields",
-        "id,name,category,fan_count,followers_count,link,verification_status,instagram_business_account{id,username,name,profile_picture_url,followers_count,follows_count,media_count,account_type}",
+        "id,name,category,fan_count,followers_count,link,verification_status,instagram_business_account{id,username,name,profile_picture_url,followers_count,follows_count,media_count}",
       );
       const pagesResponse = await metaFetch(pagesUrl);
       const pagesPayload = (await pagesResponse.json()) as Record<string, unknown> & MetaErrorPayload;

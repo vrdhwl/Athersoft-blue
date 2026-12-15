@@ -166,7 +166,6 @@ export default function DashboardSection({ section }: { section: string }) {
                         <div><dt>Instagram followers</dt><dd>{number(instagram.followers_count)}</dd></div>
                         <div><dt>Following</dt><dd>{number(instagram.follows_count)}</dd></div>
                         <div><dt>Media</dt><dd>{number(instagram.media_count)}</dd></div>
-                        <div><dt>Account type</dt><dd>{display(instagram.account_type)}</dd></div>
                       </dl>
                     </>
                   )}
