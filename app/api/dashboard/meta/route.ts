@@ -117,14 +117,50 @@ export async function GET(request: NextRequest) {
     }
 
     if (section === "leads") {
-      const pageId = process.env.META_PAGE_ID;
+      let pageId = process.env.META_PAGE_ID?.trim();
+      let pageAccessToken = process.env.META_PAGE_ACCESS_TOKEN?.trim();
+
+      // Lead endpoints require a Page Access Token. Discover it from the same
+      // server token and, if needed, keep META_PAGE_ACCESS_TOKEN as an override.
+      const pagesUrl = new URL(`${graphBase}/me/accounts`);
+      pagesUrl.searchParams.set(
+        "fields",
+        pageId ? "id,name,access_token" : "id,name,access_token",
+      );
+      const pagesResponse = await metaFetch(pagesUrl);
+      const pagesPayload = (await pagesResponse.json()) as Record<string, unknown> & MetaErrorPayload;
+      if (pagesResponse.ok) {
+        const pages = Array.isArray(pagesPayload.data)
+          ? (pagesPayload.data as Array<Record<string, unknown>>)
+          : [];
+        const matchedPage = pageId
+          ? pages.find((page) => page.id === pageId)
+          : pages[0];
+        if (matchedPage) {
+          pageId = typeof matchedPage.id === "string" ? matchedPage.id : pageId;
+          pageAccessToken =
+            typeof matchedPage.access_token === "string"
+              ? matchedPage.access_token
+              : pageAccessToken;
+        }
+      }
+
       if (!pageId) {
         return NextResponse.json({
           configured: true,
           account: accountPayload,
           range,
           forms: [],
-          setup: "Add META_PAGE_ID to query lead forms for a connected Facebook Page.",
+          setup: "No accessible Facebook Page was found. Connect a Page to the Meta account with lead-form access.",
+        });
+      }
+      if (!pageAccessToken) {
+        return NextResponse.json({
+          configured: true,
+          account: accountPayload,
+          range,
+          forms: [],
+          setup: "A Facebook Page is visible, but no Page Access Token was returned. Check Page and Lead Ads permissions.",
         });
       }
 
@@ -133,7 +169,10 @@ export async function GET(request: NextRequest) {
         "fields",
         "id,name,status,leads_count,created_time,updated_time,questions",
       );
-      const formsResponse = await metaFetch(formsUrl);
+      const formsResponse = await fetch(formsUrl, {
+        cache: "no-store",
+        headers: { Authorization: `Bearer ${pageAccessToken}` },
+      });
       const formsPayload = (await formsResponse.json()) as Record<string, unknown> & MetaErrorPayload;
       return NextResponse.json({
         configured: true,
