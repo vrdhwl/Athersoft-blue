@@ -25,6 +25,8 @@ type MetaResponse = {
     impressions: number;
     clicks: number;
     reach: number;
+    leads: number;
+    costPerLead: number;
     cpc: number;
     cpm: number;
     ctr: number;
@@ -70,6 +72,36 @@ function detail(value: unknown) {
   if (value === undefined || value === null || value === "") return "—";
   if (typeof value === "object") return JSON.stringify(value);
   return String(value);
+}
+
+function targetingSummary(value: unknown) {
+  if (!value || typeof value !== "object") return "No targeting summary";
+  const targeting = value as Record<string, unknown>;
+  const parts: string[] = [];
+  const geo = targeting.geo_locations as Record<string, unknown> | undefined;
+  if (geo?.countries) parts.push(`Countries: ${Array.isArray(geo.countries) ? geo.countries.join(", ") : String(geo.countries)}`);
+  if (geo?.cities) {
+    const cities = geo.cities as Array<Record<string, unknown>>;
+    parts.push(`Cities: ${cities.map((city) => city.name).filter(Boolean).join(", ") || "Not specified"}`);
+  }
+  if (targeting.age_min || targeting.age_max) parts.push(`Age ${targeting.age_min || "18"}–${targeting.age_max || "65+"}`);
+  if (targeting.genders) parts.push(`Gender ${Array.isArray(targeting.genders) && targeting.genders.includes(1) ? "men" : Array.isArray(targeting.genders) && targeting.genders.includes(2) ? "women" : "all"}`);
+  if (targeting.publisher_platforms) parts.push(`Platforms: ${(targeting.publisher_platforms as string[]).join(", ")}`);
+  if (targeting.flexible_spec) parts.push("Interest, behavior or demographic targeting applied");
+  return parts.length ? parts.join(" · ") : "Targeting configuration available";
+}
+
+function creativeSummary(value: unknown) {
+  if (!value || typeof value !== "object") return "No creative details";
+  const creative = value as Record<string, unknown>;
+  const pieces: string[] = [];
+  if (creative.title) pieces.push(`Headline: ${String(creative.title)}`);
+  if (creative.body) pieces.push(`Text: ${String(creative.body)}`);
+  if (creative.call_to_action_type) pieces.push(`CTA: ${String(creative.call_to_action_type)}`);
+  if (creative.name) pieces.push(`Name: ${String(creative.name)}`);
+  if (creative.thumbnail_url) pieces.push("Thumbnail available");
+  if (creative.video_id) pieces.push(`Video ${String(creative.video_id)}`);
+  return pieces.length ? pieces.join(" · ") : "Creative attached";
 }
 
 // Dashboard overview: live Meta KPIs, spend trend, and a compact operational queue.
@@ -214,7 +246,7 @@ export default function DashboardClient() {
                         <td>{detail(adset.optimization_goal)}</td>
                         <td>{detail(adset.billing_event)}</td>
                         <td>{number(Number(adset.daily_budget || adset.lifetime_budget || 0) / 100)} {currencyCode}</td>
-                        <td className={styles.wideCell}>{detail(adset.targeting)}</td>
+                        <td className={styles.wideCell}>{targetingSummary(adset.targeting)}</td>
                         <td>{detail(adset.issues_info)}</td>
                       </tr>
                     ))}
@@ -239,8 +271,8 @@ export default function DashboardClient() {
                         <td><span className={styles.statusPill}>{detail(ad.effective_status || ad.status)}</span></td>
                         <td>{detail(ad.campaign_id)}</td>
                         <td>{detail(ad.adset_id)}</td>
-                        <td className={styles.wideCell}>{detail(ad.creative)}</td>
-                        <td className={styles.wideCell}>{detail(ad.tracking_specs)}</td>
+                        <td className={styles.wideCell}>{creativeSummary(ad.creative)}</td>
+                        <td className={styles.wideCell}>{Array.isArray(ad.tracking_specs) ? `${ad.tracking_specs.length} tracking configuration${ad.tracking_specs.length === 1 ? "" : "s"}` : "No tracking configuration"}</td>
                         <td>{detail(ad.created_time)}</td>
                         <td>{detail(ad.updated_time)}</td>
                       </tr>
@@ -316,8 +348,8 @@ export default function DashboardClient() {
                   <svg viewBox="0 0 160 34" aria-hidden="true"><path d="M1 26 C25 22 42 26 61 18 S96 13 110 15 S137 6 159 8" /></svg>
                 </article>
                 <article>
-                  <div><span>Results</span><small>Link clicks</small></div>
-                  <strong>{totals ? number(totals.clicks) : "—"}</strong>
+                  <div><span>Leads</span><small>Lead submissions</small></div>
+                  <strong>{totals ? number(totals.leads || 0) : "—"}</strong>
                   <svg viewBox="0 0 160 34" aria-hidden="true"><path d="M1 23 C22 20 39 23 58 16 S89 14 105 10 S137 13 159 5" /></svg>
                 </article>
                 <article>
@@ -326,8 +358,8 @@ export default function DashboardClient() {
                   <svg viewBox="0 0 160 34" aria-hidden="true"><path d="M1 26 C24 23 44 20 62 21 S89 14 108 16 S138 8 159 11" /></svg>
                 </article>
                 <article>
-                  <div><span>CTR</span><small>Click-through rate</small></div>
-                  <strong>{totals ? `${totals.ctr.toFixed(2)}%` : "—"}</strong>
+                  <div><span>Cost per lead</span><small>From lead actions</small></div>
+                  <strong>{totals ? currency(totals.costPerLead || 0, currencyCode) : "—"}</strong>
                   <svg viewBox="0 0 160 34" aria-hidden="true"><path d="M1 24 C20 28 38 17 58 19 S87 10 109 13 S141 7 159 9" /></svg>
                 </article>
                 <article>

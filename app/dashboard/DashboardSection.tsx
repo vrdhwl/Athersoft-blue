@@ -38,6 +38,7 @@ function number(value: unknown) {
   return new Intl.NumberFormat("en-IN", { maximumFractionDigits: 2 }).format(numeric);
 }
 
+
 // Generic read-only section page: section prop selects the Meta report and table shape.
 export default function DashboardSection({ section }: { section: string }) {
   const router = useRouter();

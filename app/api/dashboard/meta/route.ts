@@ -28,11 +28,46 @@ export async function GET(request: NextRequest) {
 
   const range = request.nextUrl.searchParams.get("range") === "30d" ? 30 : 7;
   const section = request.nextUrl.searchParams.get("section") || "overview";
-  const endDate = new Date();
-  const startDate = new Date(endDate);
-  startDate.setUTCDate(endDate.getUTCDate() - (range - 1));
-  const formatDate = (date: Date) => date.toISOString().slice(0, 10);
   const graphBase = "https://graph.facebook.com/v25.0";
+
+  const minorUnitFields = [
+    "amount_spent",
+    "balance",
+    "spend_cap",
+    "min_daily_budget",
+  ];
+  const normalizeAccount = (account: Record<string, unknown>) => {
+    const normalized = { ...account };
+    for (const field of minorUnitFields) {
+      if (normalized[field] !== undefined && normalized[field] !== null) {
+        const value = Number(normalized[field]);
+        if (Number.isFinite(value)) normalized[field] = value / 100;
+      }
+    }
+    return normalized;
+  };
+  const actionCount = (row: Record<string, unknown>, leadOnly = true) => {
+    const actions = Array.isArray(row.actions)
+      ? (row.actions as Array<Record<string, unknown>>)
+      : [];
+    return actions.reduce((total, action) => {
+      const type = String(action.action_type || "");
+      const isLead = /lead/.test(type) || type === "onsite_conversion.lead";
+      if (!leadOnly || isLead) {
+        const value = Number(action.value || 0);
+        return total + (Number.isFinite(value) ? value : 0);
+      }
+      return total;
+    }, 0);
+  };
+  const costPerLead = (rows: Array<Record<string, unknown>>) => {
+    const leads = rows.reduce((total, row) => total + actionCount(row), 0);
+    const spend = rows.reduce((total, row) => {
+      const value = Number(row.spend || 0);
+      return total + (Number.isFinite(value) ? value : 0);
+    }, 0);
+    return leads > 0 ? spend / leads : 0;
+  };
 
   const metaFetch = (url: URL) =>
     fetch(url, {
@@ -72,10 +107,7 @@ export async function GET(request: NextRequest) {
           : "account",
   );
   insightsUrl.searchParams.set("time_increment", "1");
-  insightsUrl.searchParams.set(
-    "time_range",
-    JSON.stringify({ since: formatDate(startDate), until: formatDate(endDate) }),
-  );
+  insightsUrl.searchParams.set("date_preset", range === 30 ? "last_30d" : "last_7d");
   if (section === "audience") {
     insightsUrl.searchParams.set("breakdowns", "age,gender");
   }
@@ -83,6 +115,7 @@ export async function GET(request: NextRequest) {
   try {
     const accountResponse = await metaFetch(accountUrl);
     const accountPayload = (await accountResponse.json()) as Record<string, unknown> & MetaErrorPayload;
+    const normalizedAccount = normalizeAccount(accountPayload);
     if (!accountResponse.ok) {
       const metaError = accountPayload.error;
       const invalidToken =
@@ -104,18 +137,12 @@ export async function GET(request: NextRequest) {
       accountInsightsUrl.searchParams.set("fields", performanceFields);
       accountInsightsUrl.searchParams.set("level", "account");
       accountInsightsUrl.searchParams.set("time_increment", "1");
-      accountInsightsUrl.searchParams.set(
-        "time_range",
-        JSON.stringify({ since: formatDate(startDate), until: formatDate(endDate) }),
-      );
+      accountInsightsUrl.searchParams.set("date_preset", range === 30 ? "last_30d" : "last_7d");
 
       const breakdownBase = new URL(`${graphBase}/act_${accountId}/insights`);
       breakdownBase.searchParams.set("fields", performanceFields);
       breakdownBase.searchParams.set("level", "account");
-      breakdownBase.searchParams.set(
-        "time_range",
-        JSON.stringify({ since: formatDate(startDate), until: formatDate(endDate) }),
-      );
+      breakdownBase.searchParams.set("date_preset", range === 30 ? "last_30d" : "last_7d");
 
       const campaignUrl = new URL(`${graphBase}/act_${accountId}/campaigns`);
       campaignUrl.searchParams.set(
@@ -196,6 +223,13 @@ export async function GET(request: NextRequest) {
       const rows = Array.isArray(accountInsights.data)
         ? (accountInsights.data as Array<Record<string, unknown>>)
         : [];
+      console.info("[meta-insights]", {
+        range,
+        level: "account",
+        datePreset: range === 30 ? "last_30d" : "last_7d",
+        status: accountInsightsResponse.status,
+        response: accountInsights,
+      });
       const sum = (key: string) =>
         rows.reduce((total, row) => {
           const value = Number(row[key] ?? 0);
@@ -208,16 +242,19 @@ export async function GET(request: NextRequest) {
       const reach = sum("reach");
       const cpc = sum("cpc");
       const cpm = sum("cpm");
+      const leads = rows.reduce((total, row) => total + actionCount(row), 0);
 
       return NextResponse.json({
         configured: true,
-        account: accountPayload,
+        account: normalizedAccount,
         range,
         totals: {
           spend,
           impressions,
           clicks,
           reach,
+          leads,
+          costPerLead: costPerLead(rows),
           cpc: rows.length ? cpc / rows.length : 0,
           cpm: rows.length ? cpm / rows.length : 0,
           ctr: impressions ? (clicks / impressions) * 100 : 0,
@@ -274,7 +311,7 @@ export async function GET(request: NextRequest) {
       const pagesPayload = (await pagesResponse.json()) as Record<string, unknown> & MetaErrorPayload;
       return NextResponse.json({
         configured: true,
-        account: accountPayload,
+        account: normalizedAccount,
         range,
         pages: Array.isArray(pagesPayload.data)
           ? pagesPayload.data.map((page: Record<string, unknown>) => ({
@@ -293,7 +330,7 @@ export async function GET(request: NextRequest) {
     }
 
     if (section === "leads") {
-      let pageId = process.env.META_PAGE_ID?.trim();
+      let pageId = process.env.META_PAGE_ID?.trim() || "1497585216772566";
       let pageAccessToken = process.env.META_PAGE_ACCESS_TOKEN?.trim();
 
       // Lead endpoints require a Page Access Token. Discover it from the same
@@ -324,7 +361,7 @@ export async function GET(request: NextRequest) {
       if (!pageId) {
         return NextResponse.json({
           configured: true,
-          account: accountPayload,
+          account: normalizedAccount,
           range,
           forms: [],
           setup: "No accessible Facebook Page was found. Connect a Page to the Meta account with lead-form access.",
@@ -333,7 +370,7 @@ export async function GET(request: NextRequest) {
       if (!pageAccessToken) {
         return NextResponse.json({
           configured: true,
-          account: accountPayload,
+          account: normalizedAccount,
           range,
           forms: [],
           setup: "A Facebook Page is visible, but no Page Access Token was returned. Check Page and Lead Ads permissions.",
@@ -352,7 +389,7 @@ export async function GET(request: NextRequest) {
       const formsPayload = (await formsResponse.json()) as Record<string, unknown> & MetaErrorPayload;
       return NextResponse.json({
         configured: true,
-        account: accountPayload,
+        account: normalizedAccount,
         range,
         forms: Array.isArray(formsPayload.data) ? formsPayload.data : [],
         error: formsResponse.ok ? undefined : formsPayload.error?.message,
@@ -362,7 +399,7 @@ export async function GET(request: NextRequest) {
     if (section === "account") {
       return NextResponse.json({
         configured: true,
-        account: accountPayload,
+        account: normalizedAccount,
         range,
       });
     }
@@ -387,7 +424,7 @@ export async function GET(request: NextRequest) {
       const insightsPayload = (await insightsResponse.json()) as Record<string, unknown> & MetaErrorPayload;
       return NextResponse.json({
         configured: true,
-        account: accountPayload,
+        account: normalizedAccount,
         range,
         objects: Array.isArray(objectsPayload.data) ? objectsPayload.data : [],
         insights: Array.isArray(insightsPayload.data) ? insightsPayload.data : [],
@@ -410,6 +447,13 @@ export async function GET(request: NextRequest) {
     const rows = Array.isArray(insightsPayload.data)
       ? (insightsPayload.data as Array<Record<string, unknown>>)
       : [];
+    console.info("[meta-insights]", {
+      range,
+      level: section === "campaigns" ? "campaign" : section === "adsets" ? "adset" : section === "ads" ? "ad" : "account",
+      datePreset: range === 30 ? "last_30d" : "last_7d",
+      status: insightsResponse.status,
+      response: insightsPayload,
+    });
     const sum = (key: string) =>
       rows.reduce((total, row) => {
         const value = Number(row[key] ?? 0);
@@ -424,13 +468,15 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json({
       configured: true,
-      account: accountPayload,
+      account: normalizedAccount,
       range,
       totals: {
         spend,
         impressions,
         clicks,
         reach,
+        leads: rows.reduce((total, row) => total + actionCount(row), 0),
+        costPerLead: costPerLead(rows),
         cpc: rows.length ? cpc / rows.length : 0,
         cpm: rows.length ? cpm / rows.length : 0,
         ctr: impressions ? (clicks / impressions) * 100 : 0,
