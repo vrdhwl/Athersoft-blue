@@ -76,7 +76,12 @@ export async function GET(request: NextRequest) {
       leadActionPriority.find((type) => availableTypes.has(type)) ||
       Array.from(availableTypes).find((type) => type === "lead");
     const leads = actionType ? totalForType(actionType) : 0;
-    return { leads, actionType: actionType || null };
+    const breakdown = Array.from(availableTypes)
+      .filter((type) => /lead/.test(type))
+      .map((type) => ({ actionType: type, count: totalForType(type) }))
+      .filter((action) => action.count > 0)
+      .sort((a, b) => b.count - a.count);
+    return { leads, actionType: actionType || null, breakdown };
   };
   const costPerLead = (rows: Array<Record<string, unknown>>, leads: number) => {
     const spend = rows.reduce((total, row) => {
@@ -155,6 +160,14 @@ export async function GET(request: NextRequest) {
       accountInsightsUrl.searchParams.set("time_increment", "1");
       accountInsightsUrl.searchParams.set("date_preset", range === 30 ? "last_30d" : "last_7d");
 
+      const campaignInsightsUrl = new URL(`${graphBase}/act_${accountId}/insights`);
+      campaignInsightsUrl.searchParams.set(
+        "fields",
+        "campaign_id,campaign_name,objective,spend,actions,cost_per_action_type",
+      );
+      campaignInsightsUrl.searchParams.set("level", "campaign");
+      campaignInsightsUrl.searchParams.set("date_preset", range === 30 ? "last_30d" : "last_7d");
+
       const breakdownBase = new URL(`${graphBase}/act_${accountId}/insights`);
       breakdownBase.searchParams.set("fields", performanceFields);
       breakdownBase.searchParams.set("level", "account");
@@ -192,6 +205,7 @@ export async function GET(request: NextRequest) {
 
       const [
         accountInsightsResponse,
+        campaignInsightsResponse,
         campaignsResponse,
         adsetsResponse,
         adsResponse,
@@ -202,6 +216,7 @@ export async function GET(request: NextRequest) {
         pagesResponse,
       ] = await Promise.all([
         metaFetch(accountInsightsUrl),
+        metaFetch(campaignInsightsUrl),
         metaFetch(campaignUrl),
         metaFetch(adsetUrl),
         metaFetch(adsUrl),
@@ -216,6 +231,7 @@ export async function GET(request: NextRequest) {
         (await response.json()) as Record<string, unknown> & MetaErrorPayload;
       const [
         accountInsights,
+        campaignInsights,
         campaigns,
         adsets,
         ads,
@@ -226,6 +242,7 @@ export async function GET(request: NextRequest) {
         pages,
       ] = await Promise.all([
         json(accountInsightsResponse),
+        json(campaignInsightsResponse),
         json(campaignsResponse),
         json(adsetsResponse),
         json(adsResponse),
@@ -258,8 +275,44 @@ export async function GET(request: NextRequest) {
       const reach = sum("reach");
       const cpc = sum("cpc");
       const cpm = sum("cpm");
-      const { leads, actionType: leadActionType } = getLeadResults(rows);
-      console.info("[meta-lead-results]", { actionType: leadActionType, leads });
+      const campaignResultRows = Array.isArray(campaignInsights.data)
+        ? (campaignInsights.data as Array<Record<string, unknown>>)
+        : [];
+      console.info("[meta-campaign-insights]", {
+        range,
+        level: "campaign",
+        datePreset: range === 30 ? "last_30d" : "last_7d",
+        status: campaignInsightsResponse.status,
+        response: campaignInsights,
+      });
+
+      // Ads Manager reports results per campaign. Select one result type within each
+      // campaign, then sum those campaign totals to avoid account-level action overlap.
+      const leadBreakdown = campaignInsightsResponse.ok
+        ? campaignResultRows.map((row) => {
+            const result = getLeadResults([row]);
+            return {
+              campaignId: typeof row.campaign_id === "string" ? row.campaign_id : undefined,
+              campaignName: typeof row.campaign_name === "string" ? row.campaign_name : undefined,
+              objective: typeof row.objective === "string" ? row.objective : undefined,
+              actionType: result.actionType,
+              leads: result.leads,
+              reportedLeadActions: result.breakdown,
+            };
+          })
+        : [];
+      const accountLeadResult = getLeadResults(rows);
+      const leads = campaignInsightsResponse.ok
+        ? leadBreakdown.reduce((total, campaign) => total + campaign.leads, 0)
+        : accountLeadResult.leads;
+      const leadActionType = campaignInsightsResponse.ok
+        ? Array.from(new Set(leadBreakdown.map((campaign) => campaign.actionType).filter(Boolean))).join(", ") || null
+        : accountLeadResult.actionType;
+      console.info("[meta-lead-results]", {
+        source: campaignInsightsResponse.ok ? "campaign insights" : "account insights fallback",
+        leads,
+        leadBreakdown,
+      });
 
       return NextResponse.json({
         configured: true,
@@ -278,6 +331,7 @@ export async function GET(request: NextRequest) {
           ctr: impressions ? (clicks / impressions) * 100 : 0,
         },
         days: rows,
+        leadBreakdown,
         campaigns: Array.isArray(campaigns.data) ? campaigns.data : [],
         adsets: Array.isArray(adsets.data) ? adsets.data : [],
         ads: Array.isArray(ads.data) ? ads.data : [],

@@ -81,6 +81,12 @@
 .metrics article span { color: #716b73; font-size: 8px; text-transform: uppercase; letter-spacing: .07em; }
 .metrics article strong { align-self: end; font-family: Georgia, serif; font-size: clamp(22px, 2.2vw, 30px); letter-spacing: -.05em; }
 .metrics article small { color: #9b949c; font-size: 8px; }
+.leadMetric { position: relative; }
+.leadAudit { grid-column: 1 / -1; margin-top: 6px; border-top: 1px solid rgba(159,192,255,.09); padding-top: 5px; }
+.leadAudit summary { color: #9fc0ff; cursor: pointer; font-size: 7px; }
+.leadAudit > div { display: grid; gap: 3px; margin-top: 6px; }
+.leadAudit b { color: #edf4ff; font-size: 8px; }
+.leadAudit small { color: #94a6c2; font-size: 7px; line-height: 1.4; }
 .analysisGrid { display: grid; grid-template-columns: minmax(420px,1.35fr) minmax(260px,.75fr) minmax(220px,.55fr) minmax(220px,.55fr); gap: 8px; margin-top: 8px; }
 .chartCard, .funnelCard, .platformCard, .audienceCard, .healthCard, .countryCard, .pageCard, .entityCard {
   min-height: 250px;

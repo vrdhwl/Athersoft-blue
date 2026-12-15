@@ -43,6 +43,14 @@ type MetaResponse = {
   adsets?: Array<Record<string, unknown>>;
   ads?: Array<Record<string, unknown>>;
   pages?: Array<Record<string, unknown>>;
+  leadBreakdown?: Array<{
+    campaignId?: string;
+    campaignName?: string;
+    objective?: string;
+    actionType?: string | null;
+    leads: number;
+    reportedLeadActions: Array<{ actionType: string; count: number }>;
+  }>;
   warnings?: Record<string, string | undefined>;
 };
 
@@ -249,7 +257,28 @@ export default function DashboardClient() {
           <>
             <section className={styles.metrics} aria-label="Meta Ads totals">
               <article><span>Ad spend</span><strong>{totals ? currency(totals.spend, currencyCode) : "—"}</strong><small>Selected period</small></article>
-              <article><span>Leads</span><strong>{totals ? number(totals.leads || 0) : "—"}</strong><small>{totals?.leadActionType ? `Meta result · ${totals.leadActionType}` : "Lead submissions"}</small></article>
+              <article className={styles.leadMetric}>
+                <span>Leads</span>
+                <strong>{totals ? number(totals.leads || 0) : "—"}</strong>
+                <small>{totals?.leadActionType ? `Campaign result · ${totals.leadActionType}` : "Lead submissions"}</small>
+                {!!data?.leadBreakdown?.length && (
+                  <details className={styles.leadAudit}>
+                    <summary>How this total is counted</summary>
+                    {data.leadBreakdown.map((campaign) => (
+                      <div key={campaign.campaignId || campaign.campaignName}>
+                        <b>{campaign.campaignName || "Campaign"}: {number(campaign.leads)}</b>
+                        <small>Counted as {campaign.actionType || "no lead action"}</small>
+                        {campaign.reportedLeadActions.length > 1 && (
+                          <small>Other reported lead actions: {campaign.reportedLeadActions
+                            .filter((action) => action.actionType !== campaign.actionType)
+                            .map((action) => `${action.actionType} (${number(action.count)})`)
+                            .join(", ")}</small>
+                        )}
+                      </div>
+                    ))}
+                  </details>
+                )}
+              </article>
               <article><span>Cost / lead</span><strong>{totals ? currency(totals.costPerLead || 0, currencyCode) : "—"}</strong><small>Blended rate</small></article>
               <article><span>Reach</span><strong>{totals ? number(totals.reach) : "—"}</strong><small>Unique people</small></article>
               <article><span>Cost / click</span><strong>{totals ? currency(totals.cpc, currencyCode) : "—"}</strong><small>{totals ? number(totals.clicks) : 0} clicks</small></article>
