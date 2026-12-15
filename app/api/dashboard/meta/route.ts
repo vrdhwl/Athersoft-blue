@@ -92,7 +92,6 @@ export async function GET(request: NextRequest) {
       "actions","cost_per_action_type","action_values","purchase_roas","conversions","cost_per_conversion",
       "video_play_actions","video_p25_watched_actions","video_p50_watched_actions","video_p75_watched_actions","video_p100_watched_actions","video_avg_time_watched_actions",
       "quality_ranking","engagement_rate_ranking","conversion_rate_ranking",
-      "estimated_ad_recallers","estimated_ad_recallers_upper_bound","estimated_ad_recallers_lower_bound",
     ].join(",");
   const insightsUrl = new URL(`${graphBase}/act_${accountId}/insights`);
   insightsUrl.searchParams.set("fields", performanceFields);
