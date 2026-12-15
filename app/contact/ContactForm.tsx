@@ -79,13 +79,6 @@ ${name}`;
             <option>UI/UX and brand design</option>
             <option>Hosting and deployment</option>
             <option>Security and performance</option>
-            <option>Vulnerability assessment and penetration testing</option>
-            <option>ISO 27001 readiness</option>
-            <option>AI-assisted risk assessment</option>
-            <option>Phishing simulations and security awareness</option>
-            <option>Data privacy and protection</option>
-            <option>Security and compliance audits</option>
-            <option>Cybersecurity partner program</option>
             <option>Maintenance and technical support</option>
             <option>Not sure yet</option>
           </select>

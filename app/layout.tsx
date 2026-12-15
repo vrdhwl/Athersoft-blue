@@ -13,11 +13,11 @@ const geistSans = Geist({
 export const metadata: Metadata = {
   metadataBase: new URL("https://athersoft.vercel.app"),
   title: {
-    default: "Athersoft | Digital solutions & cybersecurity in India",
+    default: "Athersoft | Website & Software Development in India",
     template: "%s | Athersoft",
   },
   description:
-    "Websites, custom software and cybersecurity services for growing businesses. Athersoft helps teams build digital experiences, assess security risks and protect what matters.",
+    "Custom digital solutions built around how your business actually works. We listen, find the friction and bring the right pieces together—from first conversation through launch and support.",
   applicationName: "Athersoft",
   keywords: [
     "Athersoft",
@@ -28,13 +28,6 @@ export const metadata: Metadata = {
     "website maintenance",
     "hosting and deployment",
     "digital solutions",
-    "cybersecurity services India",
-    "vulnerability assessment and penetration testing",
-    "ISO 27001 readiness",
-    "AI-assisted security risk assessment",
-    "security awareness and phishing simulation",
-    "data privacy and compliance audits",
-    "cybersecurity partner program",
   ],
   alternates: {
     canonical: "/",
@@ -44,24 +37,24 @@ export const metadata: Metadata = {
     type: "website",
     url: "/",
     siteName: "Athersoft",
-    title: "Athersoft | Digital solutions & cybersecurity.",
+    title: "Athersoft | Software that fits your business.",
     description:
-      "Websites, custom software and cybersecurity services that help growing businesses build and operate with confidence.",
+      "Custom digital solutions, thoughtfully shaped around how your business works.",
     locale: "en_IN",
     images: [
       {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Athersoft — Digital solutions and cybersecurity.",
+        alt: "Athersoft — Software that fits your business.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Athersoft | Digital solutions & cybersecurity.",
+    title: "Athersoft | Software that fits your business.",
     description:
-      "Websites, custom software and cybersecurity services for growing businesses.",
+      "We listen, find the friction and build custom digital solutions around your business.",
     images: ["/opengraph-image"],
   },
   robots: {
