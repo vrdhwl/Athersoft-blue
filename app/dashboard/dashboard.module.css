@@ -217,3 +217,169 @@
   .entityRow { grid-template-columns: 1fr; }
   .rawDetails dl { grid-template-columns: 1fr; }
 }
+
+/* Private dashboard dark theme: all login-adjacent routes inherit this palette. */
+.shell {
+  background:
+    radial-gradient(circle at 92% 8%, rgba(119, 166, 255, .09), transparent 24rem),
+    #080e1b;
+  color: #edf4ff;
+  color-scheme: dark;
+}
+.compactHeader {
+  border-bottom-color: rgba(159, 192, 255, .12);
+  background: rgba(8, 14, 27, .92);
+}
+.brandMark > span,
+.assetMark {
+  background: #77a6ff;
+  color: #08101e;
+}
+.brandMark strong { color: #edf4ff; }
+.compactNav {
+  border-color: rgba(159, 192, 255, .12);
+  background: rgba(16, 29, 51, .82);
+}
+.compactNav a { color: #9fb0c9; }
+.compactNav a:hover,
+.compactNav .activeTab {
+  background: #77a6ff;
+  color: #08101e;
+}
+.signOut {
+  border-color: rgba(159, 192, 255, .14);
+  background: #101d33;
+  color: #becae0;
+}
+.greeting p,
+.metrics article small,
+.cardHead span,
+.cardHead small,
+.cardHead a,
+.chartDates,
+.platformBars small,
+.ageBars small,
+.ageBars b,
+.capGauge dt,
+.countryRow small,
+.assetDetails small,
+.entityRow small,
+.targetRow dt,
+.creativeRow p,
+.rawDetails summary small,
+.rawDetails dt,
+.table th,
+.table td,
+.socialCard dt,
+.detailGrid dt,
+.status,
+.setup p {
+  color: #94a6c2;
+}
+.greeting h1 { color: #edf4ff; }
+.greeting h1 span { color: #9fc0ff; }
+.ranges {
+  border-color: rgba(159, 192, 255, .12);
+  background: #101d33;
+}
+.ranges button { color: #94a6c2; }
+.ranges button[data-active="true"] {
+  background: #77a6ff;
+  color: #08101e;
+}
+.metrics article,
+.chartCard,
+.funnelCard,
+.platformCard,
+.audienceCard,
+.healthCard,
+.countryCard,
+.pageCard,
+.entityCard,
+.tableCard,
+.socialCard,
+.detailCard,
+.rawDetails,
+.setup {
+  border-color: rgba(159, 192, 255, .12);
+  background: rgba(13, 24, 44, .92);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .12);
+}
+.metrics article strong,
+.cardHead strong,
+.platformBars b,
+.platformBars strong,
+.ageBars b,
+.capGauge dd,
+.countryRow b,
+.assetDetails strong,
+.entityRow strong,
+.targetRow strong,
+.creativeRow strong,
+.rawDetails dd,
+.table td,
+.socialCard dd,
+.detailGrid dd {
+  color: #edf4ff;
+}
+.cardHead,
+.entityRow,
+.targetRow,
+.creativeRow,
+.rawDetails dl,
+.rawDetails dl div,
+.table th,
+.table td,
+.assetDetails dl div,
+.capGauge dl div {
+  border-color: rgba(159, 192, 255, .09);
+}
+.lineChart line { stroke: rgba(159, 192, 255, .08); }
+.lineChart polyline { stroke: #77a6ff; }
+.lineChart circle { fill: #77a6ff; stroke: #0d1a2d; }
+.funnelStep { background: #16243a; color: #c7d4e8; }
+.funnelStep:nth-child(2) { background: #1b2d49; }
+.funnelStep:nth-child(3) { background: #213a61; }
+.funnelStep:nth-child(4) { background: #77a6ff; color: #08101e; }
+.platformBars i,
+.ageBars i,
+.countryCode,
+.creativeThumb,
+.ring::before {
+  background: #1a2a43;
+}
+.platformBars i span,
+.ageBars i span {
+  background: #77a6ff;
+}
+.ring {
+  background: conic-gradient(#77a6ff 0 var(--progress), #26364f var(--progress) 360deg);
+}
+.ring strong,
+.ring small { color: #edf4ff; }
+.entityCard .cardHead a,
+.signOut,
+.rawDetails,
+.tableCard,
+.entityRow,
+.targetRow,
+.creativeRow {
+  border-color: rgba(159, 192, 255, .11);
+}
+.entityRow,
+.targetRow,
+.creativeRow,
+.table th,
+.countryCode,
+.assetMark {
+  background: #101d33;
+}
+.liveDot { background: #70c09f; box-shadow: 0 0 0 3px rgba(112,192,159,.12); }
+.statusPill { background: rgba(112, 192, 159, .12); color: #91d1b5; }
+.table th { background: #101d33; }
+.setup {
+  border-color: rgba(159, 192, 255, .12);
+  background: #101d33;
+}
+.setup span { color: #9fc0ff; }
+.setup h2 { color: #edf4ff; }

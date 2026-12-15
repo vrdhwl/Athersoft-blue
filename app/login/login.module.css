@@ -75,6 +75,8 @@
 }
 .card button:disabled { opacity: .65; cursor: wait; }
 .error { margin: 14px 0 0; color: #ff9e9e; font-size: 13px; }
+/* Private-route dark theme: color scheme stays independent of the public theme toggle. */
+.page { color-scheme: dark; }
 @media (max-width: 620px) {
   .page { place-items: start center; padding-top: 96px; }
   .brand { left: 24px; }
