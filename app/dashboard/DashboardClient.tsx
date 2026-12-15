@@ -141,6 +141,7 @@ export default function DashboardClient() {
           </section>
         ) : data?.error ? (
           <section className={styles.setup}>
+            {/* Keep internal Meta details hidden while showing a clear recovery message. */}
             <span>Meta connection</span>
             <h2>Couldn&apos;t refresh this view.</h2>
             <p>{data.error}</p>

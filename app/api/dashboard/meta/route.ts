@@ -27,7 +27,6 @@ export async function GET(request: NextRequest) {
 
   const accountUrl = new URL(`https://graph.facebook.com/v21.0/act_${accountId}`);
   accountUrl.searchParams.set("fields", "name,currency,account_status");
-  accountUrl.searchParams.set("access_token", token);
 
   const insightsUrl = new URL(`https://graph.facebook.com/v21.0/act_${accountId}/insights`);
   insightsUrl.searchParams.set(
@@ -40,19 +39,34 @@ export async function GET(request: NextRequest) {
     "time_range",
     JSON.stringify({ since: formatDate(startDate), until: formatDate(endDate) }),
   );
-  insightsUrl.searchParams.set("access_token", token);
 
   try {
     const [accountResponse, insightsResponse] = await Promise.all([
-      fetch(accountUrl, { cache: "no-store" }),
-      fetch(insightsUrl, { cache: "no-store" }),
+      // Authorization keeps the server secret out of query strings and response/request URLs.
+      fetch(accountUrl, {
+        cache: "no-store",
+        headers: { Authorization: `Bearer ${token}` },
+      }),
+      fetch(insightsUrl, {
+        cache: "no-store",
+        headers: { Authorization: `Bearer ${token}` },
+      }),
     ]);
 
     const accountPayload = await accountResponse.json();
     const insightsPayload = await insightsResponse.json();
     if (!accountResponse.ok) {
+      const metaError = accountPayload.error;
+      const invalidToken =
+        metaError?.code === 190 ||
+        /access token|oauth|cannot parse/i.test(metaError?.message || "");
       return NextResponse.json(
-        { configured: true, error: accountPayload.error?.message || "Meta account request failed" },
+        {
+          configured: true,
+          error: invalidToken
+            ? "The Meta connection needs a valid server-side access token."
+            : metaError?.message || "Meta account request failed",
+        },
         { status: 502 },
       );
     }
