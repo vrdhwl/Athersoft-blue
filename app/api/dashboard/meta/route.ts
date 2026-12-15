@@ -43,7 +43,7 @@ export async function GET(request: NextRequest) {
   const accountUrl = new URL(`${graphBase}/act_${accountId}`);
   accountUrl.searchParams.set(
     "fields",
-    "id,name,currency,account_status,business_name,amount_spent,balance,spend_cap,min_daily_budget,timezone_id,timezone_name,timezone_offset_hours_utc,disable_reason,age,capabilities,media_agency,partner,owner,rf_spec,brand_safety_content_severity_levels",
+    "id,name,currency,account_status,business_name,amount_spent,balance,spend_cap,min_daily_budget,timezone_id,timezone_name,timezone_offset_hours_utc,disable_reason,age,capabilities,media_agency,partner,owner",
   );
 
   const performanceFields =
