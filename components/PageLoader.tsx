@@ -4,10 +4,25 @@ import { useEffect } from "react";
 
 const MIN_TIME = 1000;
 const FALLBACK_TIME = 8000;
+const LOADER_SESSION_KEY = "athersoft-home-loader-shown";
 
-/** Full-screen branded loader; MIN_TIME and FALLBACK_TIME control its timing. */
+/** Shows the branded loader only for the first homepage document load in this tab. */
 export default function PageLoader() {
   useEffect(() => {
+    // A session marker prevents the loader from appearing after navigation or on page reload.
+    const shouldPlay =
+      window.location.pathname === "/" &&
+      sessionStorage.getItem(LOADER_SESSION_KEY) !== "true";
+    const loader = document.getElementById("loader");
+
+    if (!shouldPlay) {
+      document.body.classList.remove("loading");
+      loader?.classList.add("hide");
+      return;
+    }
+
+    sessionStorage.setItem(LOADER_SESSION_KEY, "true");
+
     const start = performance.now();
     let fallbackTimer = 0;
     let loadTimer = 0;
