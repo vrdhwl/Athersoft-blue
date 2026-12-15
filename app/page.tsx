@@ -350,24 +350,29 @@ export default function Home() {
               <div className="cybersecurity-heading">
                 <div>
                   <div className="eyebrow"><span /> Cybersecurity &amp; digital trust</div>
-                  <h2>Protect what matters.<br /><em>Build with confidence.</em></h2>
+                  <h2>A safer foundation<br /><em>for ambitious work.</em></h2>
                 </div>
                 <p>
-                  Distinct services for assessing risk, strengthening teams and protecting your
-                  digital environment—alongside the websites and software your business depends on.
+                  Practical ways to assess risk, protect sensitive information and help your people
+                  work more safely. Choose a focused review or bring the right services together.
                 </p>
               </div>
             </Reveal>
-            <div className="cybersecurity-grid">
+            <div className="cybersecurity-list">
               {cybersecurityServices.map((service, index) => (
                 <Reveal key={service.number} delay={index * 45}>
-                  <article className="cybersecurity-card">
-                    <div className="cybersecurity-card-top">
+                  <article className="cybersecurity-service-row">
+                    <div className="cybersecurity-service-id">
                       <span>{service.number}</span>
-                      <i aria-hidden="true" />
+                      <svg viewBox="0 0 40 44" fill="none" aria-hidden="true">
+                        <path d="M20 3 35 9v11c0 10-6 16-15 21C11 36 5 30 5 20V9l15-6Z" />
+                        <path d="m14 21 4 4 8-9" />
+                      </svg>
                     </div>
-                    <h3>{service.title}</h3>
-                    <p>{service.description}</p>
+                    <div className="cybersecurity-service-copy">
+                      <h3>{service.title}</h3>
+                      <p>{service.description}</p>
+                    </div>
                     <ul className="cybersecurity-service-items">
                       {service.items.map((item) => <li key={item}>{item}</li>)}
                     </ul>

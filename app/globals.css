@@ -889,109 +889,77 @@ html[data-theme="dark"] .cta-inner h2 { color: #eef3fb; }
   font-size: 14px;
   line-height: 1.85;
 }
-.cybersecurity-grid {
+.cybersecurity-list { border-bottom: 1px solid rgba(42, 74, 128, .18); }
+.cybersecurity-list > * { min-width: 0; }
+.cybersecurity-service-row {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid rgba(42, 74, 128, .18);
-  border-left: 1px solid rgba(42, 74, 128, .18);
-}
-.cybersecurity-grid > * { min-width: 0; }
-.cybersecurity-card {
-  min-height: 340px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  border-right: 1px solid rgba(42, 74, 128, .18);
-  border-bottom: 1px solid rgba(42, 74, 128, .18);
-  padding: 24px 25px 27px;
-  background: rgba(255, 255, 255, .48);
-  transition: background .2s ease, box-shadow .2s ease, transform .2s ease;
-}
-.cybersecurity-card:hover {
-  position: relative;
-  z-index: 1;
-  transform: translateY(-2px);
-  background: #fff;
-  box-shadow: 0 16px 34px rgba(30, 57, 98, .09);
-}
-.cybersecurity-card-top {
-  width: 100%;
-  display: flex;
+  grid-template-columns: 76px minmax(250px, 1.05fr) minmax(300px, .95fr);
   align-items: center;
-  justify-content: space-between;
-  margin-bottom: 23px;
+  gap: 26px;
+  min-height: 154px;
+  border-top: 1px solid rgba(42, 74, 128, .18);
+  padding: 25px 14px;
+  transition: background .2s ease;
 }
-.cybersecurity-card-top > span {
+.cybersecurity-service-row:hover { background: rgba(119, 166, 255, .045); }
+.cybersecurity-service-id { display: grid; justify-items: center; gap: 7px; }
+.cybersecurity-service-id > span {
   color: #315d9f;
   font-family: var(--font-display), Georgia, serif;
-  font-size: 23px;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
 }
-.cybersecurity-card-top i {
-  position: relative;
-  width: 27px;
-  height: 27px;
-  display: block;
-  border: 1px solid rgba(49, 93, 159, .4);
-  border-radius: 50%;
+.cybersecurity-service-id svg {
+  width: 34px;
+  height: 38px;
+  overflow: visible;
+  stroke: #6684b1;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
-.cybersecurity-card-top i::before,
-.cybersecurity-card-top i::after {
-  position: absolute;
-  inset: 50% auto auto 50%;
-  border-radius: 50%;
-  background: #4774b8;
-  content: "";
-  transform: translate(-50%, -50%);
-}
-.cybersecurity-card-top i::before { width: 9px; height: 9px; opacity: .8; }
-.cybersecurity-card-top i::after { width: 3px; height: 3px; background: #eef4ff; }
-.cybersecurity-card h3 {
-  max-width: 320px;
-  margin: 0 0 9px;
+.cybersecurity-service-id svg path:first-child { fill: rgba(119, 166, 255, .08); }
+.cybersecurity-service-id svg path:last-child { stroke: #4774b8; }
+.cybersecurity-service-copy { min-width: 0; }
+.cybersecurity-service-copy h3 {
+  margin: 0 0 7px;
   color: #17233a;
   font-family: var(--font-display), Georgia, serif;
-  font-size: 24px;
+  font-size: clamp(22px, 2.25vw, 29px);
   font-weight: 600;
   line-height: 1.08;
 }
-.cybersecurity-card p {
-  max-width: 360px;
+.cybersecurity-service-copy p {
+  max-width: 560px;
   margin: 0;
   color: #606d82;
   font-size: 12px;
-  line-height: 1.75;
+  line-height: 1.7;
 }
 .cybersecurity-service-items {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px 14px;
-  margin: 18px 0 0;
+  gap: 10px 24px;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 .cybersecurity-service-items li {
+  position: relative;
+  padding-left: 14px;
   color: #53637c;
-  font-size: 10px;
-  line-height: 1.45;
+  font-size: 11px;
+  line-height: 1.5;
 }
 .cybersecurity-service-items li::before {
-  margin-right: 7px;
-  color: #4774b8;
-  content: "—";
-}
-.cybersecurity-card:last-child {
-  grid-column: 1 / -1;
-  min-height: 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
-  gap: 0 36px;
-}
-.cybersecurity-card:last-child .cybersecurity-card-top { grid-column: 1 / -1; }
-.cybersecurity-card:last-child .cybersecurity-service-items {
-  grid-column: 2;
-  grid-row: 2 / span 2;
-  align-self: center;
-  margin: 0;
+  position: absolute;
+  top: .55em;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #6388c3;
+  content: "";
 }
 .partner-callout {
   display: grid;
@@ -1074,36 +1042,46 @@ html[data-theme="dark"] .cybersecurity-section {
   border-color: rgba(119, 166, 255, .18);
 }
 html[data-theme="dark"] .cybersecurity-heading h2,
-html[data-theme="dark"] .cybersecurity-card h3 { color: #e4eaf3; }
+html[data-theme="dark"] .cybersecurity-service-copy h3 { color: #e4eaf3; }
 html[data-theme="dark"] .cybersecurity-heading h2 em { color: #a9c5ff; }
 html[data-theme="dark"] .cybersecurity-heading > p,
-html[data-theme="dark"] .cybersecurity-card p { color: #aab6c8; }
+html[data-theme="dark"] .cybersecurity-service-copy p { color: #aab6c8; }
 html[data-theme="dark"] .cybersecurity-service-items li { color: #b7c5d9; }
-html[data-theme="dark"] .cybersecurity-grid,
-html[data-theme="dark"] .cybersecurity-card { border-color: rgba(119, 166, 255, .17); }
-html[data-theme="dark"] .cybersecurity-card { background: rgba(25, 35, 50, .72); }
-html[data-theme="dark"] .cybersecurity-card:hover { background: #1b293c; }
-html[data-theme="dark"] .cybersecurity-card-top > span { color: #a9c5ff; }
-html[data-theme="dark"] .cybersecurity-card-top i { border-color: rgba(159, 192, 255, .42); }
-html[data-theme="dark"] .cybersecurity-service-items li::before { color: #9fc0ff; }
+html[data-theme="dark"] .cybersecurity-list,
+html[data-theme="dark"] .cybersecurity-service-row { border-color: rgba(119, 166, 255, .17); }
+html[data-theme="dark"] .cybersecurity-service-row:hover { background: rgba(119, 166, 255, .06); }
+html[data-theme="dark"] .cybersecurity-service-id > span { color: #a9c5ff; }
+html[data-theme="dark"] .cybersecurity-service-id svg { stroke: #9ab0d4; }
+html[data-theme="dark"] .cybersecurity-service-id svg path:first-child { fill: rgba(119, 166, 255, .12); }
+html[data-theme="dark"] .cybersecurity-service-id svg path:last-child { stroke: #9fc0ff; }
+html[data-theme="dark"] .cybersecurity-service-items li::before { background: #9fc0ff; }
 @media (max-width: 900px) {
   .cybersecurity-heading { grid-template-columns: 1fr 1fr; gap: 28px; }
-  .cybersecurity-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cybersecurity-service-row { grid-template-columns: 56px minmax(190px, 1fr) minmax(220px, .95fr); gap: 18px; }
+  .cybersecurity-service-items { gap: 8px 14px; }
   .partner-callout { gap: 25px; }
 }
 @media (max-width: 720px) {
   .cybersecurity-heading { grid-template-columns: 1fr; gap: 18px; margin-bottom: 34px; }
   .cybersecurity-heading h2 { font-size: clamp(42px, 10vw, 58px); }
-  .cybersecurity-grid { grid-template-columns: 1fr; }
-  .cybersecurity-section { margin-top: 44px; padding-top: 42px; }
-  .cybersecurity-card { min-height: 0; padding: 21px; }
-  .cybersecurity-card:last-child { grid-column: auto; display: flex; }
-  .cybersecurity-card:last-child .cybersecurity-service-items { margin-top: 18px; }
-  .cybersecurity-card-top { margin-bottom: 16px; }
+  .cybersecurity-section { margin-top: 44px; padding-top: 38px; }
+  .cybersecurity-service-row { grid-template-columns: 52px minmax(0, 1fr); gap: 12px 16px; min-height: 0; padding: 22px 4px; }
+  .cybersecurity-service-id { grid-column: 1; grid-row: 1 / span 2; align-self: start; gap: 4px; }
+  .cybersecurity-service-id svg { width: 30px; height: 34px; }
+  .cybersecurity-service-copy { grid-column: 2; }
+  .cybersecurity-service-copy h3 { font-size: 24px; }
+  .cybersecurity-service-items { grid-column: 2; }
   .cybersecurity-service-items { gap: 8px 10px; }
   .partner-callout { grid-template-columns: 1fr; gap: 24px; margin-top: 38px; padding: 25px 22px; }
   .partner-copy h3 { font-size: 38px; }
   .partner-details { border-top: 1px solid rgba(159, 192, 255, .2); border-left: 0; padding: 20px 0 0; }
+}
+@media (max-width: 420px) {
+  .cybersecurity-service-row { grid-template-columns: 42px minmax(0, 1fr); gap: 10px; }
+  .cybersecurity-service-id > span { font-size: 15px; }
+  .cybersecurity-service-id svg { width: 27px; height: 31px; }
+  .cybersecurity-service-copy h3 { font-size: 22px; }
+  .cybersecurity-service-items { grid-template-columns: 1fr; gap: 7px; }
 }
 
 @media (max-width: 720px) {
