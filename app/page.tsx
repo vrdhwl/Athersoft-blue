@@ -363,7 +363,7 @@ export default function Home() {
                 <Reveal key={service.number} delay={index * 45}>
                   <article className="cybersecurity-service-row">
                     <div className="cybersecurity-service-id">
-                      <span>{service.number}</span>
+                      
                       <svg viewBox="0 0 40 44" fill="none" aria-hidden="true">
                         <path d="M20 3 35 9v11c0 10-6 16-15 21C11 36 5 30 5 20V9l15-6Z" />
                         <path d="m14 21 4 4 8-9" />
