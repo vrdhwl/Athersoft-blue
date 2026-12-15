@@ -32,7 +32,7 @@ export async function GET(request: NextRequest) {
   const startDate = new Date(endDate);
   startDate.setUTCDate(endDate.getUTCDate() - (range - 1));
   const formatDate = (date: Date) => date.toISOString().slice(0, 10);
-  const graphBase = "https://graph.facebook.com/v21.0";
+  const graphBase = "https://graph.facebook.com/v25.0";
 
   const metaFetch = (url: URL) =>
     fetch(url, {
@@ -43,11 +43,22 @@ export async function GET(request: NextRequest) {
   const accountUrl = new URL(`${graphBase}/act_${accountId}`);
   accountUrl.searchParams.set(
     "fields",
-    "id,name,currency,account_status,business_name,amount_spent,balance,spend_cap,min_daily_budget",
+    "id,name,currency,account_status,business_name,amount_spent,balance,spend_cap,min_daily_budget,timezone_id,timezone_name,timezone_offset_hours_utc,disable_reason,age,capabilities,media_agency,partner,owner,rf_spec,brand_safety_content_severity_levels",
   );
 
   const performanceFields =
-    "campaign_name,adset_name,ad_name,spend,impressions,clicks,unique_clicks,ctr,unique_ctr,cpc,cpm,cpp,frequency,reach,inline_link_clicks,inline_post_engagement,actions,action_values,cost_per_action_type";
+    [
+      "account_id","account_name","campaign_id","campaign_name","adset_id","adset_name","ad_id","ad_name",
+      "objective","date_start","date_stop",
+      "spend","impressions","reach","frequency","cpm","cpp",
+      "clicks","ctr","cpc","unique_clicks","unique_ctr","cost_per_unique_click",
+      "inline_link_clicks","inline_link_click_ctr","cost_per_inline_link_click",
+      "outbound_clicks","outbound_clicks_ctr",
+      "actions","cost_per_action_type","action_values","purchase_roas","conversions","cost_per_conversion",
+      "video_play_actions","video_p25_watched_actions","video_p50_watched_actions","video_p75_watched_actions","video_p100_watched_actions","video_avg_time_watched_actions",
+      "quality_ranking","engagement_rate_ranking","conversion_rate_ranking",
+      "estimated_ad_recallers","estimated_ad_recallers_upper_bound","estimated_ad_recallers_lower_bound",
+    ].join(",");
   const insightsUrl = new URL(`${graphBase}/act_${accountId}/insights`);
   insightsUrl.searchParams.set("fields", performanceFields);
   insightsUrl.searchParams.set(
@@ -86,6 +97,171 @@ export async function GET(request: NextRequest) {
         },
         { status: 502 },
       );
+    }
+
+    if (section === "full") {
+      const accountInsightsUrl = new URL(`${graphBase}/act_${accountId}/insights`);
+      accountInsightsUrl.searchParams.set("fields", performanceFields);
+      accountInsightsUrl.searchParams.set("level", "account");
+      accountInsightsUrl.searchParams.set("time_increment", "1");
+      accountInsightsUrl.searchParams.set(
+        "time_range",
+        JSON.stringify({ since: formatDate(startDate), until: formatDate(endDate) }),
+      );
+
+      const breakdownBase = new URL(`${graphBase}/act_${accountId}/insights`);
+      breakdownBase.searchParams.set("fields", performanceFields);
+      breakdownBase.searchParams.set("level", "account");
+      breakdownBase.searchParams.set(
+        "time_range",
+        JSON.stringify({ since: formatDate(startDate), until: formatDate(endDate) }),
+      );
+
+      const campaignUrl = new URL(`${graphBase}/act_${accountId}/campaigns`);
+      campaignUrl.searchParams.set(
+        "fields",
+        "id,name,status,effective_status,objective,bid_strategy,budget_remaining,daily_budget,lifetime_budget,configured_status,start_time,stop_time,created_time,updated_time,buying_type,special_ad_categories,special_ad_category_country,bid_amount,spend_cap,issues_info",
+      );
+      const adsetUrl = new URL(`${graphBase}/act_${accountId}/adsets`);
+      adsetUrl.searchParams.set(
+        "fields",
+        "id,name,status,effective_status,campaign_id,daily_budget,lifetime_budget,budget_remaining,bid_strategy,bid_amount,billing_event,optimization_goal,targeting,start_time,end_time,created_time,updated_time,configured_status,issues_info,attribution_spec,pacing_type,promoted_object",
+      );
+      const adsUrl = new URL(`${graphBase}/act_${accountId}/ads`);
+      adsUrl.searchParams.set(
+        "fields",
+        "id,name,status,effective_status,campaign_id,adset_id,creative{id,name,title,body,call_to_action_type,thumbnail_url,image_url,video_id,object_story_spec,asset_feed_spec,product_set_id,effective_object_story_id},configured_status,created_time,updated_time,tracking_specs,conversion_specs",
+      );
+      const pagesUrl = new URL(`${graphBase}/me/accounts`);
+      pagesUrl.searchParams.set(
+        "fields",
+        "id,name,category,fan_count,followers_count,link,verification_status,tasks,about,website,phone,location,emails,access_token,instagram_business_account{id,username,name,profile_picture_url,followers_count,follows_count,media_count,biography,website}",
+      );
+
+      const demographicsUrl = new URL(breakdownBase);
+      demographicsUrl.searchParams.set("breakdowns", "age,gender");
+      const countryUrl = new URL(breakdownBase);
+      countryUrl.searchParams.set("breakdowns", "country");
+      const placementUrl = new URL(breakdownBase);
+      placementUrl.searchParams.set("breakdowns", "publisher_platform,platform_position");
+      const deviceUrl = new URL(breakdownBase);
+      deviceUrl.searchParams.set("breakdowns", "device_platform");
+
+      const [
+        accountInsightsResponse,
+        campaignsResponse,
+        adsetsResponse,
+        adsResponse,
+        demographicsResponse,
+        countryResponse,
+        placementResponse,
+        deviceResponse,
+        pagesResponse,
+      ] = await Promise.all([
+        metaFetch(accountInsightsUrl),
+        metaFetch(campaignUrl),
+        metaFetch(adsetUrl),
+        metaFetch(adsUrl),
+        metaFetch(demographicsUrl),
+        metaFetch(countryUrl),
+        metaFetch(placementUrl),
+        metaFetch(deviceUrl),
+        metaFetch(pagesUrl),
+      ]);
+
+      const json = async (response: Response) =>
+        (await response.json()) as Record<string, unknown> & MetaErrorPayload;
+      const [
+        accountInsights,
+        campaigns,
+        adsets,
+        ads,
+        demographics,
+        countries,
+        placements,
+        devices,
+        pages,
+      ] = await Promise.all([
+        json(accountInsightsResponse),
+        json(campaignsResponse),
+        json(adsetsResponse),
+        json(adsResponse),
+        json(demographicsResponse),
+        json(countryResponse),
+        json(placementResponse),
+        json(deviceResponse),
+        json(pagesResponse),
+      ]);
+
+      const rows = Array.isArray(accountInsights.data)
+        ? (accountInsights.data as Array<Record<string, unknown>>)
+        : [];
+      const sum = (key: string) =>
+        rows.reduce((total, row) => {
+          const value = Number(row[key] ?? 0);
+          return total + (Number.isFinite(value) ? value : 0);
+        }, 0);
+
+      const spend = sum("spend");
+      const impressions = sum("impressions");
+      const clicks = sum("clicks");
+      const reach = sum("reach");
+      const cpc = sum("cpc");
+      const cpm = sum("cpm");
+
+      return NextResponse.json({
+        configured: true,
+        account: accountPayload,
+        range,
+        totals: {
+          spend,
+          impressions,
+          clicks,
+          reach,
+          cpc: rows.length ? cpc / rows.length : 0,
+          cpm: rows.length ? cpm / rows.length : 0,
+          ctr: impressions ? (clicks / impressions) * 100 : 0,
+        },
+        days: rows,
+        campaigns: Array.isArray(campaigns.data) ? campaigns.data : [],
+        adsets: Array.isArray(adsets.data) ? adsets.data : [],
+        ads: Array.isArray(ads.data) ? ads.data : [],
+        breakdowns: {
+          demographics: Array.isArray(demographics.data) ? demographics.data : [],
+          countries: Array.isArray(countries.data) ? countries.data : [],
+          placements: Array.isArray(placements.data) ? placements.data : [],
+          devices: Array.isArray(devices.data) ? devices.data : [],
+        },
+        pages: Array.isArray(pages.data)
+          ? pages.data.map((page: Record<string, unknown>) => ({
+              id: page.id,
+              name: page.name,
+              category: page.category,
+              fan_count: page.fan_count,
+              followers_count: page.followers_count,
+              link: page.link,
+              verification_status: page.verification_status,
+              tasks: page.tasks,
+              about: page.about,
+              website: page.website,
+              phone: page.phone,
+              location: page.location,
+              emails: page.emails,
+              instagram: page.instagram_business_account,
+            }))
+          : [],
+        warnings: {
+          accountInsights: accountInsightsResponse.ok ? undefined : accountInsights.error?.message,
+          campaigns: campaignsResponse.ok ? undefined : campaigns.error?.message,
+          adsets: adsetsResponse.ok ? undefined : adsets.error?.message,
+          ads: adsResponse.ok ? undefined : ads.error?.message,
+          demographics: demographicsResponse.ok ? undefined : demographics.error?.message,
+          countries: countryResponse.ok ? undefined : countries.error?.message,
+          placements: placementResponse.ok ? undefined : placements.error?.message,
+          devices: deviceResponse.ok ? undefined : devices.error?.message,
+          pages: pagesResponse.ok ? undefined : pages.error?.message,
+        },
+      });
     }
 
     if (section === "social") {

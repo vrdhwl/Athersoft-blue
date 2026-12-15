@@ -30,6 +30,17 @@ type MetaResponse = {
     ctr: number;
   };
   days?: MetaDay[];
+  breakdowns?: {
+    demographics?: Array<Record<string, unknown>>;
+    countries?: Array<Record<string, unknown>>;
+    placements?: Array<Record<string, unknown>>;
+    devices?: Array<Record<string, unknown>>;
+  };
+  campaigns?: Array<Record<string, unknown>>;
+  adsets?: Array<Record<string, unknown>>;
+  ads?: Array<Record<string, unknown>>;
+  pages?: Array<Record<string, unknown>>;
+  warnings?: Record<string, string | undefined>;
 };
 
 const navSections = [
@@ -55,6 +66,12 @@ function currency(value: number, code = "INR") {
   }).format(value);
 }
 
+function detail(value: unknown) {
+  if (value === undefined || value === null || value === "") return "—";
+  if (typeof value === "object") return JSON.stringify(value);
+  return String(value);
+}
+
 // Dashboard overview: live Meta KPIs, spend trend, and a compact operational queue.
 export default function DashboardClient() {
   const router = useRouter();
@@ -65,7 +82,7 @@ export default function DashboardClient() {
 
   useEffect(() => {
     let active = true;
-    fetch(`/api/dashboard/meta?range=${range}`, { cache: "no-store" })
+    fetch(`/api/dashboard/meta?section=full&range=${range}`, { cache: "no-store" })
       .then(async (response) => {
         const payload = await response.json();
         if (response.status === 401) {
@@ -144,6 +161,136 @@ export default function DashboardClient() {
                 </button>
               ))}
             </div>
+          </section>
+          <section className={styles.detailStack} aria-label="Full Meta reporting details">
+            <details className={styles.detailPanel} open>
+              <summary>
+                <span>Campaign detail</span>
+                <small>{data?.campaigns?.length || 0} campaigns</small>
+              </summary>
+              <div className={styles.tableWrap}>
+                <table className={styles.table}>
+                  <thead>
+                    <tr>
+                      <th>Name</th><th>Status</th><th>Objective</th><th>Budget</th>
+                      <th>Remaining</th><th>Dates</th><th>Buying</th><th>Issues</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {(data?.campaigns || []).map((campaign) => (
+                      <tr key={String(campaign.id)}>
+                        <td>{detail(campaign.name)}<small>{detail(campaign.id)}</small></td>
+                        <td><span className={styles.statusPill}>{detail(campaign.effective_status || campaign.status)}</span></td>
+                        <td>{detail(campaign.objective)}</td>
+                        <td>{number(Number(campaign.daily_budget || campaign.lifetime_budget || 0) / 100)} {currencyCode}</td>
+                        <td>{number(Number(campaign.budget_remaining || 0) / 100)} {currencyCode}</td>
+                        <td>{detail(campaign.start_time)}<small>{detail(campaign.stop_time)}</small></td>
+                        <td>{detail(campaign.buying_type)}</td>
+                        <td>{detail(campaign.issues_info)}</td>
+                      </tr>
+                    ))}
+                    {!(data?.campaigns || []).length && <tr><td colSpan={8}>No campaigns returned.</td></tr>}
+                  </tbody>
+                </table>
+              </div>
+            </details>
+
+            <details className={styles.detailPanel}>
+              <summary>
+                <span>Ad sets & targeting</span>
+                <small>{data?.adsets?.length || 0} ad sets</small>
+              </summary>
+              <div className={styles.tableWrap}>
+                <table className={styles.table}>
+                  <thead>
+                    <tr><th>Name</th><th>Status</th><th>Campaign</th><th>Optimization</th><th>Billing</th><th>Budget</th><th>Targeting</th><th>Issues</th></tr>
+                  </thead>
+                  <tbody>
+                    {(data?.adsets || []).map((adset) => (
+                      <tr key={String(adset.id)}>
+                        <td>{detail(adset.name)}<small>{detail(adset.id)}</small></td>
+                        <td><span className={styles.statusPill}>{detail(adset.effective_status || adset.status)}</span></td>
+                        <td>{detail(adset.campaign_id)}</td>
+                        <td>{detail(adset.optimization_goal)}</td>
+                        <td>{detail(adset.billing_event)}</td>
+                        <td>{number(Number(adset.daily_budget || adset.lifetime_budget || 0) / 100)} {currencyCode}</td>
+                        <td className={styles.wideCell}>{detail(adset.targeting)}</td>
+                        <td>{detail(adset.issues_info)}</td>
+                      </tr>
+                    ))}
+                    {!(data?.adsets || []).length && <tr><td colSpan={8}>No ad sets returned.</td></tr>}
+                  </tbody>
+                </table>
+              </div>
+            </details>
+
+            <details className={styles.detailPanel}>
+              <summary>
+                <span>Ads & creatives</span>
+                <small>{data?.ads?.length || 0} ads</small>
+              </summary>
+              <div className={styles.tableWrap}>
+                <table className={styles.table}>
+                  <thead><tr><th>Name</th><th>Status</th><th>Campaign</th><th>Ad set</th><th>Creative</th><th>Tracking</th><th>Created</th><th>Updated</th></tr></thead>
+                  <tbody>
+                    {(data?.ads || []).map((ad) => (
+                      <tr key={String(ad.id)}>
+                        <td>{detail(ad.name)}<small>{detail(ad.id)}</small></td>
+                        <td><span className={styles.statusPill}>{detail(ad.effective_status || ad.status)}</span></td>
+                        <td>{detail(ad.campaign_id)}</td>
+                        <td>{detail(ad.adset_id)}</td>
+                        <td className={styles.wideCell}>{detail(ad.creative)}</td>
+                        <td className={styles.wideCell}>{detail(ad.tracking_specs)}</td>
+                        <td>{detail(ad.created_time)}</td>
+                        <td>{detail(ad.updated_time)}</td>
+                      </tr>
+                    ))}
+                    {!(data?.ads || []).length && <tr><td colSpan={8}>No ads returned.</td></tr>}
+                  </tbody>
+                </table>
+              </div>
+            </details>
+
+            <details className={styles.detailPanel}>
+              <summary><span>Account & connected assets</span><small>Configuration and social</small></summary>
+              <dl className={styles.detailGrid}>
+                {Object.entries(data?.account || {}).map(([key, value]) => (
+                  <div key={key}><dt>{key.replaceAll("_", " ")}</dt><dd>{detail(value)}</dd></div>
+                ))}
+                {(data?.pages || []).map((page) => (
+                  <div key={String(page.id)}>
+                    <dt>{detail(page.name)} page</dt>
+                    <dd>{detail(page.category)} · {number(Number(page.followers_count || page.fan_count || 0))} followers · {detail(page.verification_status)}</dd>
+                    {typeof page.instagram === "object" && page.instagram !== null && (
+                      <small>{detail((page.instagram as Record<string, unknown>).username)} · {detail((page.instagram as Record<string, unknown>).media_count)} media</small>
+                    )}
+                  </div>
+                ))}
+              </dl>
+            </details>
+
+            <details className={styles.detailPanel}>
+              <summary><span>Audience, location & placement</span><small>Available breakdowns</small></summary>
+              <div className={styles.breakdownGrid}>
+                {([
+                  ["Age & gender", data?.breakdowns?.demographics],
+                  ["Country", data?.breakdowns?.countries],
+                  ["Placement", data?.breakdowns?.placements],
+                  ["Device", data?.breakdowns?.devices],
+                ] as const).map(([label, rows]) => (
+                  <article key={label}>
+                    <span>{label}</span>
+                    {rows?.slice(0, 12).map((row, index) => (
+                      <div key={index}>
+                        <b>{detail(row.age || row.country || row.publisher_platform || row.device_platform || row.gender || "Other")}</b>
+                        <small>{number(Number(row.impressions || 0))} impressions · {number(Number(row.clicks || 0))} clicks · {number(Number(row.spend || 0))} spend</small>
+                      </div>
+                    ))}
+                    {!rows?.length && <p>No data in this granularity.</p>}
+                  </article>
+                ))}
+              </div>
+            </details>
           </section>
 
           {loading ? (
