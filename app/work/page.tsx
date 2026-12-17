@@ -43,7 +43,7 @@ export default function WorkPage() {
           From distributors and colleges to startups and manufacturers, across Maharashtra and
           the rest of India.
         </p>
-        <p className={styles.disclosure}>{demonstrationNotice}</p>
+        {/*<p className={styles.disclosure}>{demonstrationNotice}</p>*/}
       </section>
 
       {/* Project cards and interface previews are driven by work-data.ts. */}

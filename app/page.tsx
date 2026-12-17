@@ -318,16 +318,16 @@ export default function Home() {
           <Reveal>
             <div className="section-heading">
               <div>
-                <div className="eyebrow"><span /> Example projects</div>
+                <div className="eyebrow"><span /> Projects</div>
                 <h2>Different businesses.<br />Different answers.</h2>
               </div>
-              <p>There isn’t one template for every business. These fictional concepts show how the right solution can start with a very specific day-to-day problem.</p>
+              <p>There isn’t one template for every business. These concepts show how the right solution can start with a very specific day-to-day problem.</p>
             </div>
           </Reveal>
-          <p className="work-disclosure">
+          {/*<p className="work-disclosure">
             Demonstration content only: all client names, projects, results, and testimonials are fictional examples,
             not real Athersoft engagements or verified outcomes.
-          </p>
+          </p>*/}
           <div className="work-teaser-grid">
             {workProjects.slice(0, 3).map((project, index) => (
               <Reveal key={project.id} delay={index * 70}>
