@@ -370,6 +370,144 @@ a { color: inherit; text-decoration: none; }
   letter-spacing: -.035em;
 }
 .section-heading > p { max-width: 390px; color: var(--muted); line-height: 1.8; margin: 0 0 5px; font-size: 14px; }
+.build-section-heading {
+  align-items: end;
+  margin-bottom: 30px;
+}
+.build-section-intro .eyebrow { margin-bottom: 12px; }
+.build-section-intro > p {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(24px, 2.4vw, 34px);
+  font-weight: 500;
+  line-height: 1.1;
+}
+.build-section-description { max-width: 430px !important; }
+/* "We build" word marquee: three full-width lanes with alternating solid/outline words. */
+.build-word-art {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  overflow: hidden;
+  margin: 0 0 0px;
+  padding: 28px 0;
+  border-top: 1px solid rgba(43, 75, 127, .16);
+  border-bottom: 1px solid rgba(43, 75, 127, .16);
+}
+.build-word-art::before {
+  /* soft glow behind the lanes */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 50% 90% at 50% 50%, rgba(119,166,255,.14), transparent 70%);
+}
+.build-word-lanes { position: relative; z-index: 1; display: grid; gap: 6px; min-width: 0; }
+
+.build-art-title {
+  color: #4774b8;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(52px, 7.5vw, 104px);
+  font-weight: 700;
+  line-height: .85;
+  letter-spacing: -.075em;
+  white-space: nowrap;
+}
+.build-art-title span { display: block; color: #4774b8; font-style: italic; font-weight: 600; }
+
+.build-word-lane {
+  min-width: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%);
+}
+.build-word-track {
+  display: flex;
+  width: max-content;
+  animation: build-words-scroll 40s linear infinite;
+  will-change: transform;
+}
+.build-word-lane-2 .build-word-track { animation-direction: reverse; animation-duration: 52s; }
+.build-word-lane-3 .build-word-track { animation-duration: 46s; }
+.build-word-lane:hover .build-word-track { animation-play-state: paused; }
+
+.build-word-group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: clamp(22px, 2.6vw, 40px);
+  padding-right: clamp(22px, 2.6vw, 40px);
+}
+.build-word {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(22px, 2.6vw, 40px);
+  color: #4774b8;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(30px, 3.6vw, 52px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -.03em;
+  white-space: nowrap;
+}
+/* small diamond separator after every word */
+.build-word::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  flex: 0 0 auto;
+  background: currentColor;
+  opacity: .55;
+  transform: rotate(45deg);
+}
+.build-word:nth-child(6n + 2) { color: #c4698a; }
+.build-word:nth-child(6n + 3) { color: #4fa595; }
+.build-word:nth-child(6n + 4) { color: #d19246; }
+.build-word:nth-child(6n + 5) { color: #8d73c4; }
+.build-word:nth-child(6n)     { color: #3f94b8; }
+
+/* middle lane: lighter italic, softer, brightens on hover */
+.build-word-lane-2 .build-word {
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -.02em;
+  opacity: .8;
+  transition: opacity .3s ease;
+}
+.build-word-lane-2 .build-word:hover { opacity: 1; }
+
+/* dark theme: slightly brighter so it pops on #121923 */
+html[data-theme="dark"] .build-word-art { border-color: rgba(119,166,255,.18); }
+html[data-theme="dark"] .build-art-title,
+html[data-theme="dark"] .build-art-title span { color: #6f9bea; }
+html[data-theme="dark"] .build-word { color: #6f9bea; }
+html[data-theme="dark"] .build-word:nth-child(6n + 2) { color: #e07aa0; }
+html[data-theme="dark"] .build-word:nth-child(6n + 3) { color: #62c2ae; }
+html[data-theme="dark"] .build-word:nth-child(6n + 4) { color: #eaa857; }
+html[data-theme="dark"] .build-word:nth-child(6n + 5) { color: #a98ae6; }
+html[data-theme="dark"] .build-word:nth-child(6n)     { color: #56b4da; }
+
+
+/* eyebrow in this section should match the blue accent, not the old gold */
+.services-section .eyebrow { color: #526b98; }
+html[data-theme="dark"] .services-section .eyebrow { color: #a9c5ff; }
+
+@keyframes build-words-scroll { to { transform: translateX(-50%); } }
+
+@media (max-width: 720px) {
+  .build-word-art { margin-bottom: 40px; padding: 20px 0; gap: 6px; }
+  .build-art-title { font-size: clamp(48px, 15vw, 80px); }
+  .build-word { font-size: clamp(28px, 8vw, 40px); }
+  .build-word-track { animation-duration: 55s; }
+  .build-word-lane-2 .build-word-track { animation-duration: 65s; }
+  .build-word-lane-3 .build-word-track { animation-duration: 60s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .build-word-track { animation-duration: 120s; }
+}
 /* What-we-do list, including abstract count markers and per-service illustrations. */
 .services-section, .selected-work { background: var(--ivory); }
 .services-list { border-bottom: 1px solid var(--rule); }
@@ -675,6 +813,8 @@ footer { position: relative; z-index: 2; background: transparent; color: var(--i
   .proof-grid div:last-child { border-bottom: 0; }
   .section { padding: 96px 0; }
   .section-heading { align-items: flex-start; flex-direction: column; gap: 20px; margin-bottom: 42px; }
+  .build-section-heading { gap: 12px; margin-bottom: 24px; }
+
   .section-heading h2, .approach-heading h2, .cta-inner h2 { font-size: clamp(48px, 11vw, 64px); }
   .service-row {
     grid-template-columns: 54px minmax(0, 1fr);
@@ -682,6 +822,7 @@ footer { position: relative; z-index: 2; background: transparent; color: var(--i
     min-height: 0;
     padding: 24px 4px;
   }
+
   .service-marker { grid-column: 1; grid-row: 1 / 4; align-self: start; width: 52px; height: 52px; margin-top: 0; }
   .service-marker svg { width: 48px; height: 48px; }
   .service-copy { grid-column: 2; }

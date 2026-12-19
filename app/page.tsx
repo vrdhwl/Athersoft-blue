@@ -46,6 +46,12 @@ const services = [
   },
 ] as const;
 
+const buildWordLanes = [
+  ["Websites", "Landing pages", "E-commerce", "Online stores", "Web apps", "Mobile apps", "Client portals", "Marketplaces"],
+  ["Business software", "Dashboards", "CRMs", "Booking systems", "Learning platforms", "SaaS products", "Internal tools", "Customer apps"],
+  ["APIs", "Automations", "Payment flows", "Inventory systems", "Data platforms", "AI tools", "Cloud products", "Digital experiences"],
+] as const;
+
 const process = [
   ["Listen first", "We learn how your business works today, where things get stuck and what you want to make easier."],
   ["Join the dots", "Together, we map the important steps and shape a solution around the people who will use it."],
@@ -260,14 +266,32 @@ export default function Home() {
       <section className="section services-section" id="services">
         <div className="container">
           <Reveal>
-            <div className="section-heading">
-              <div>
+            <div className="section-heading build-section-heading">
+              <div className="build-section-intro">
                 <div className="eyebrow"><span /> What we do</div>
-                <h2>From “this is a hassle”<br />to “that just works.”</h2>
+                <h2 className="sr-only">What we build</h2>
+                <p>Digital ideas, made useful.</p>
               </div>
-              <p>We bring the right pieces together for your needs. You don’t have to arrive knowing the technical answer—that’s something we can work out together.</p>
+              <div className="build-art-title" aria-hidden="true"><span>WE BUILD</span></div>
             </div>
           </Reveal>
+          <div className="build-word-art" aria-hidden="true">
+            <div className="build-word-lanes">
+              {buildWordLanes.map((lane, index) => (
+                <div className={`build-word-lane build-word-lane-${index + 1}`} key={index}>
+                  <div className="build-word-track">
+                    {[0, 1].map((copy) => (
+                      <div className="build-word-group" key={copy}>
+                        {lane.map((word, wordIndex) => (
+                          <span className="build-word" key={`${word}-${wordIndex}`}>{word}</span>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
           <div className="services-list">
             {services.map((service, index) => (
               <Reveal key={service.number} delay={index * 45}>
