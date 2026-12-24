@@ -65,9 +65,9 @@ const structuredData = {
   "@graph": [
     {
       "@type": ["Organization", "ProfessionalService"],
-      "@id": "https://athersoft.vercel.app/#organization",
+      "@id": "https://www.athersoft.com/#organization",
       name: "Athersoft",
-      url: "https://athersoft.vercel.app",
+      url: "https://www.athersoft.com",
       description:
         "Athersoft works with businesses to understand day-to-day friction and build custom digital solutions around how they actually work.",
       slogan: "Your Vision, Engineered.",
@@ -88,10 +88,10 @@ const structuredData = {
     },
     {
       "@type": "WebSite",
-      "@id": "https://athersoft.vercel.app/#website",
-      url: "https://athersoft.vercel.app",
+      "@id": "https://www.athersoft.com/#website",
+      url: "https://www.athersoft.com",
       name: "Athersoft",
-      publisher: { "@id": "https://athersoft.vercel.app/#organization" },
+      publisher: { "@id": "https://www.athersoft.com/#organization" },
       inLanguage: "en-IN",
     },
   ],

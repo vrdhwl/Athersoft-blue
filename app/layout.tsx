@@ -11,7 +11,7 @@ const geistSans = Geist({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://athersoft.vercel.app"),
+  metadataBase: new URL("https://www.athersoft.com"),
   title: {
     default: "Athersoft | Website & Software Development in India",
     template: "%s | Athersoft",
