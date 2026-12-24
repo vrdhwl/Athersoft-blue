@@ -148,7 +148,7 @@ export default function PrivacyPolicyPage() {
           <h2>Questions about privacy?</h2>
           <p>
             Contact Athersoft at{" "}
-            <a href="mailto:vrdhwl@gmail.com">vrdhwl@gmail.com</a>.
+            <a href="mailto:info@athersoft.com">info@athersoft.com</a>.
           </p>
         </section>
       </article>

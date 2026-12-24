@@ -44,7 +44,7 @@ export default function ContactPage() {
             Maybe a process takes too many steps, customers keep getting stuck, or your tools don’t talk to each other. A few details help us understand what’s going on. We’ll discuss a sensible next step and agree on pricing after discovery.
           </p>
           <p className={styles.directEmail}>
-            Prefer email? <a href="mailto:vrdhwl@gmail.com">vrdhwl@gmail.com</a>
+            Prefer email? <a href="mailto:info@athersoft.com">info@athersoft.com</a>
           </p>
         </div>
         <ContactForm />

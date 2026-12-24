@@ -113,7 +113,7 @@ export default function TermsPage() {
           </p>
           <p>
             Questions about these terms? Email{" "}
-            <a href="mailto:vrdhwl@gmail.com">vrdhwl@gmail.com</a>.
+            <a href="mailto:info@athersoft.com">info@athersoft.com</a>.
           </p>
         </section>
       </article>

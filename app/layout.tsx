@@ -4,6 +4,7 @@ import MotionEffects from "../components/MotionEffects";
 import PageLoader from "../components/PageLoader";
 import SmoothScroll from "../components/SmoothScroll";
 import "./globals.css";
+import { Analytics } from "@vercel/analytics/next";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -129,6 +130,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <MotionEffects />
         <SmoothScroll />
         {children}
+        
+<Analytics />
       </body>
     </html>
   );
