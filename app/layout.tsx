@@ -132,6 +132,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SmoothScroll />
         {children}
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
