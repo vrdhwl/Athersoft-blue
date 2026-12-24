@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://athersoft.vercel.app/sitemap.xml",
+    sitemap: "https://www.athersoft.com/sitemap.xml",
   };
 }
